@@ -6,7 +6,8 @@ const FILE_EXTENSION = /\.(pdf|docx?|xlsx?|zip)$/i;
 export function isExternalUrl(href: string, siteHost?: string): boolean {
 	const match = /^(?:https?:)?\/\/([^/?#]+)/i.exec(href.trim());
 	if (!match) return false;
-	return siteHost ? match[1].toLowerCase() !== siteHost.toLowerCase() : true;
+	const host = match[1] ?? "";
+	return siteHost ? host.toLowerCase() !== siteHost.toLowerCase() : true;
 }
 
 /**
@@ -18,7 +19,7 @@ export function linkArrow(href: string, options: { detail?: boolean; siteHost?: 
 	const target = href.trim();
 	if (/^(mailto|tel):/i.test(target)) return "";
 	if (options.detail || isExternalUrl(target, options.siteHost)) return "↗";
-	if (FILE_EXTENSION.test(target.split(/[?#]/)[0])) return "↗";
+	if (FILE_EXTENSION.test(target.split(/[?#]/)[0] ?? "")) return "↗";
 	return "→";
 }
 

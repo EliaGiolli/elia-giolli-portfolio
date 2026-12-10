@@ -11,8 +11,8 @@ export async function GET(context: APIContext) {
 	return rss({
 		title: `${BLOG_NAME} · Blog`,
 		description: SITE_DESCRIPTION,
-		// `site` from astro.config.mjs: @astrojs/rss needs it to build absolute links.
-		site: context.site!,
+		// `site` from astro.config.mjs (the request origin as a fallback): @astrojs/rss needs it for absolute links.
+		site: context.site ?? context.url.origin,
 		customData: "<language>it-IT</language>",
 		items: posts.map((post) => ({
 			title: post.data.title,

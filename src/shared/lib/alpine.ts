@@ -1,6 +1,4 @@
-// @ts-expect-error Alpine is used at runtime and its package has no declarations.
 import Alpine from "alpinejs";
-// @ts-expect-error The plugin ships without type declarations, like Alpine itself.
 import intersect from "@alpinejs/intersect";
 
 import { loadGoogleAnalytics, readConsent, saveConsent, type ConsentChoice } from "../../helpers/analyticsConsent";

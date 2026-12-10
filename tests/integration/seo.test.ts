@@ -40,7 +40,7 @@ describe("robots.txt", () => {
 describe("sitemap", () => {
 	const index = readDist("sitemap-index.xml");
 	const sitemap = readDist("sitemap-0.xml");
-	const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+	const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].flatMap((match) => (match[1] ? [match[1]] : []));
 
 	it("indexes the page sitemap", () => {
 		expect(index).toContain(`<loc>${SITE}/sitemap-0.xml</loc>`);

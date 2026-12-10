@@ -5,7 +5,7 @@ import { existsInDist, loadPage, pages } from "./utils/dist";
 function targetFile(href: string): string | null {
 	if (!href.startsWith("/") || href.startsWith("//")) return null;
 
-	const path = href.split("#")[0].split("?")[0];
+	const path = href.split(/[#?]/)[0] ?? "";
 	if (path === "/") return "index.html";
 	if (/\.[a-z0-9]+$/i.test(path)) return path.slice(1);
 	return `${path.replace(/^\/|\/$/g, "")}/index.html`;

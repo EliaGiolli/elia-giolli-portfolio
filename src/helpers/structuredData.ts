@@ -28,7 +28,7 @@ interface BlogPostingSchemaInput {
 	description: string;
 	author: string;
 	pubDate: Date;
-	updatedDate?: Date;
+	updatedDate?: Date | undefined;
 	tags: string[];
 	url: string;
 	imageUrl: string;

@@ -39,7 +39,7 @@ describe("readingTime", () => {
 	});
 
 	it("rejects a non-positive reading speed", () => {
-		expect(() => readingTime(words(10), 0)).toThrowError(RangeError);
-		expect(() => readingTime(words(10), -5)).toThrowError(RangeError);
+		expect(() => readingTime(words(10), 0)).toThrow(RangeError);
+		expect(() => readingTime(words(10), -5)).toThrow(RangeError);
 	});
 });

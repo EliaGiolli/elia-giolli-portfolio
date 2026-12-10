@@ -22,7 +22,7 @@ test.describe("first visit", () => {
 		await banner(page).getByRole("button", { name: "Accetta" }).click();
 		await expect(banner(page)).toBeHidden();
 		await expect.poll(() => googleRequests.length).toBeGreaterThan(0);
-		expect(googleRequests[0].url()).toContain("gtag/js?id=G-P6B0WQEQ3H");
+		expect(googleRequests[0]?.url()).toContain("gtag/js?id=G-P6B0WQEQ3H");
 		expect(await storedConsent(page)).toBe("granted");
 
 		await page.reload();

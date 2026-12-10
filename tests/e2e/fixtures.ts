@@ -31,7 +31,9 @@ export const test = base.extend<Fixtures>({
 
 	page: async ({ page, consent }, use) => {
 		if (consent) {
-			await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [CONSENT_KEY, consent] as const);
+			await page.addInitScript(([key, value]) => {
+				localStorage.setItem(key, value);
+			}, [CONSENT_KEY, consent] as const);
 		}
 		await use(page);
 	},

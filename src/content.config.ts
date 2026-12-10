@@ -23,8 +23,8 @@ const caseStudiesCollection = defineCollection({
             label: z.string().min(1),
             value: z.string().optional(),
         })).max(6).default([]),
-        githubUrl: z.string().url().optional(),
-        liveUrl: z.string().url().optional(),
+        githubUrl: z.url().optional(),
+        liveUrl: z.url().optional(),
         draft: z.boolean().default(false),
     })
 });
@@ -42,12 +42,12 @@ const blogCollection = defineCollection({
         author: z.string().default("Elia Giolli"),
         tags: z.array(z.string()),
         // The LinkedIn post this article was repurposed into, once published there.
-        linkedinUrl: z.string().url().optional(),
+        linkedinUrl: z.url().optional(),
         cover: image().optional(),
         coverAlt: z.string().optional(),
         draft: z.boolean().default(false),
     }).refine((data) => !data.cover || Boolean(data.coverAlt?.trim()), {
-        message: "A cover image needs its coverAlt description",
+        error: "A cover image needs its coverAlt description",
         path: ["coverAlt"],
     })
 });

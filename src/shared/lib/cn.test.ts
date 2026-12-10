@@ -28,7 +28,7 @@ describe("cn with the design system scale", () => {
 
 	it("knows every type size defined in the theme", () => {
 		const css = readFileSync(new URL("../../styles/global.css", import.meta.url), "utf8");
-		const themeSizes = [...css.matchAll(/^\s*--text-([a-z-]+?):/gm)].map((match) => match[1]).filter((name) => !name.includes("--"));
+		const themeSizes = [...css.matchAll(/^\s*--text-([a-z-]+?):/gm)].flatMap((match) => (match[1] && !match[1].includes("--") ? [match[1]] : []));
 
 		expect([...DESIGN_SYSTEM_TEXT_SIZES].sort()).toEqual([...themeSizes].sort());
 	});

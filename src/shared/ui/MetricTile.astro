@@ -5,7 +5,7 @@ import { formatMetricValue } from "../../helpers/metrics";
 // on a dashed border; with real data the tile becomes solid.
 interface Props {
 	label: string;
-	value?: string | number | null;
+	value?: string | number | null | undefined;
 }
 
 const { label, value } = Astro.props;

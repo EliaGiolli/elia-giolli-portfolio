@@ -10,10 +10,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "lint": "astro sync && eslint .",
+    "lint:fix": "astro sync && eslint . --fix",
+    "typecheck": "astro check",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "astro build && playwright test",
-    "test": "npm run test:unit && npm run test:integration && npm run test:e2e"
+    "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "check": "npm run lint && npm run typecheck && npm run test:unit"
   },
   "dependencies": {
     "@alpinejs/intersect": "^3.17.4",
@@ -32,10 +36,20 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/typography": "^0.5.20",
+    "@types/alpinejs": "^3.17.0",
+    "@types/alpinejs__intersect": "^3.13.4",
     "@types/jsdom": "^30.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "globals": "^17.15.0",
     "jsdom": "^29.1.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.0.3"
   }
 }

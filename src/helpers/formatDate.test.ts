@@ -16,7 +16,7 @@ describe("formatDate", () => {
 	});
 
 	it("rejects an invalid date", () => {
-		expect(() => formatDate("non è una data")).toThrowError(RangeError);
+		expect(() => formatDate("non è una data")).toThrow(RangeError);
 	});
 });
 
@@ -31,7 +31,7 @@ describe("formatShortDate", () => {
 	});
 
 	it("rejects an invalid date", () => {
-		expect(() => formatShortDate("domani")).toThrowError(RangeError);
-		expect(() => formatShortDate(new Date(Number.NaN))).toThrowError(RangeError);
+		expect(() => formatShortDate("domani")).toThrow(RangeError);
+		expect(() => formatShortDate(new Date(Number.NaN))).toThrow(RangeError);
 	});
 });

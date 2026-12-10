@@ -64,7 +64,7 @@ describe("buildIndexItems", () => {
 
 	it("rejects empty labels and trims the others", () => {
 		expect(() => buildIndexItems([{ id: "about", label: "   " }])).toThrow(/empty label/);
-		expect(buildIndexItems([{ id: "about", label: "  Chi sono " }])[0].label).toBe("Chi sono");
+		expect(buildIndexItems([{ id: "about", label: "  Chi sono " }])[0]?.label).toBe("Chi sono");
 	});
 });
 

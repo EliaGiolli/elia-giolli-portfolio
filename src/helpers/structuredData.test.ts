@@ -73,7 +73,7 @@ describe("buildBlogPostingSchema", () => {
 	});
 
 	it("serialises to valid JSON for the ld+json script", () => {
-		expect(() => JSON.parse(JSON.stringify(buildBlogPostingSchema(post)))).not.toThrow();
+		expect((): unknown => JSON.parse(JSON.stringify(buildBlogPostingSchema(post)))).not.toThrow();
 	});
 });
 
