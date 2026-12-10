@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Elia Giolli">
+  <rect width="48" height="48" rx="12" fill="#0b1324"/>
+  <g fill="none" stroke-width="4.5" stroke-linecap="round">
+    <path d="M13 15h14" stroke="#e6eaf5"/>
+    <path d="M13 24h22" stroke="#86a8ff"/>
+    <path d="M13 33h9" stroke="#e6eaf5"/>
+  </g>
+</svg>

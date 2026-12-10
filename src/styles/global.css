@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Tailwind v4 is configured in CSS: no tailwind.config.js. This file only holds configuration
+   (@theme tokens, @plugin, @custom-variant) and element defaults in @layer base. Components are
+   styled with utilities; long-form Markdown uses the Typography plugin (see Prose.astro). */
+
+/* Design system tokens (source: UI-rebrand/design-system/tailwind-theme.css).
+   They generate utilities such as bg-bg, bg-surface, text-text-body, text-accent,
+   rounded-card, shadow-card, font-mono, text-name, max-w-page, basis-column-left. */
+@theme {
+	--color-bg: #0b1324;
+	--color-surface: #131d36;
+	--color-surface-2: #1a2a52;
+	--color-line: #2b3a61;
+	--color-toc-line: #4a5778;
+	--color-text: #e6eaf5;
+	--color-text-body: #97a3c2;
+	--color-text-muted: #7a87a8;
+	--color-accent: #86a8ff;
+	--color-accent-strong: #4b56d2;
+	--color-paper: #eef1f8;
+	--color-ink: #0b1324;
+
+	--font-sans: "Figtree", system-ui, sans-serif;
+	--font-mono: "DM Mono", ui-monospace, monospace;
+
+	/* Type scale. The design system "body" style is exposed as text-lead,
+	   so it does not read like the text-body colour. */
+	--text-name: 50px;
+	--text-name--line-height: 1.05;
+	--text-name--letter-spacing: -0.03em;
+	--text-name--font-weight: 700;
+	--text-role: 20px;
+	--text-role--line-height: 1.4;
+	--text-role--font-weight: 600;
+	--text-card-title: 19px;
+	--text-card-title--line-height: 1.35;
+	--text-card-title--font-weight: 600;
+	--text-lead: 17px;
+	--text-lead--line-height: 1.7;
+	--text-card-body: 16px;
+	--text-card-body--line-height: 1.65;
+	--text-small: 14px;
+	--text-small--line-height: 1.6;
+	--text-chip: 13px;
+	--text-chip--line-height: 1.4;
+	--text-chip--font-weight: 500;
+	--text-toc: 12px;
+	--text-toc--line-height: 1.4;
+	--text-toc--letter-spacing: 0.15em;
+	--text-toc--font-weight: 700;
+	--text-meta: 12px;
+	--text-meta--line-height: 1.5;
+	--text-metric: 15px;
+	--text-metric--line-height: 1.4;
+	--text-metric--font-weight: 500;
+
+	--radius-logo: 12px;
+	--radius-tile: 14px;
+	--radius-card: 18px;
+	--radius-pill: 9999px;
+
+	--shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+	--shadow-logo: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
+
+	--breakpoint-lg: 1024px;
+	--container-page: 1200px;
+	--container-column-left: 420px;
+	--container-column-right: 560px;
+}
+
+/* Windows too short for the fixed homepage column at full spacing (e.g. a small laptop or a
+   browser with toolbars): `short:` tightens it. */
+@custom-variant short (@media (max-height: 920px));
+
+/* Figtree and DM Mono are loaded with <link> + preconnect in BaseHead.astro: an @import here would
+   chain the font request behind this stylesheet and delay the first render (LCP). */
+
+/* Element defaults, in the base layer so utilities always win over them. */
+@layer base {
+	:root {
+		font-family: var(--font-sans);
+		color: var(--color-text-body);
+		background: var(--color-bg);
+		color-scheme: dark;
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	::selection {
+		background: var(--color-accent);
+		color: var(--color-bg);
+	}
+
+	/* Focus is always visible: a 2px ring in the accent colour. */
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+
+	/* Alpine.js: hide x-cloak elements until Alpine has initialised them. */
+	[x-cloak] {
+		display: none !important;
+	}
+
+	/* Transitions are 200ms colour/opacity/shadow changes: switch them all off for reduced motion. */
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+		}
+	}
+
+	/* Print: the light palette of the design system (paper, ink, accent-strong). Utilities read these
+	   theme variables, so every page prints dark on white; components add print:hidden / print:shadow-none. */
+	@media print {
+		:root {
+			--color-bg: #ffffff;
+			--color-surface: #ffffff;
+			--color-surface-2: var(--color-paper);
+			--color-line: #c9d0e0;
+			--color-toc-line: #8a94ad;
+			--color-text: var(--color-ink);
+			--color-text-body: #2b3550;
+			--color-text-muted: #4a5778;
+			--color-accent: var(--color-accent-strong);
+			color-scheme: light;
+			print-color-adjust: exact;
+		}
+	}
+}

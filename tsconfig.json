@@ -1,0 +1,17 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "UI-rebrand",
+    ".playwright-mcp",
+    "test-results",
+    "playwright-report"
+  ],
+  "compilerOptions": {
+    "jsx": "preserve"
+  }
+}

@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import { publishedEntries } from "../../helpers";
+import ArrowLink from "../../shared/ui/ArrowLink.astro";
+import EmptyState from "../../shared/ui/EmptyState.astro";
+import ListCardList from "../../shared/ui/ListCardList.astro";
+import HomeSection from "../home/HomeSection.astro";
+import PostListItem from "./PostListItem.astro";
+
+// The homepage blog is a preview: each article has its own page.
+const LATEST_POSTS = 3;
+const posts = publishedEntries(await getCollection("blog"), import.meta.env.DEV).slice(0, LATEST_POSTS);
+---
+
+<HomeSection id="blog" label="Blog">
+	{posts.length > 0 ? (
+		<>
+			<ListCardList>
+				{posts.map((post) => <PostListItem post={post} />)}
+			</ListCardList>
+			<ArrowLink label="Tutti gli articoli" href="/blog/" />
+		</>
+	) : (
+		<EmptyState message="Il primo articolo è in arrivo." />
+	)}
+</HomeSection>
