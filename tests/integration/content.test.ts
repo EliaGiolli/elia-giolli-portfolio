@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { loadPage, pages } from "./utils/dist";
 
-const text = (element: Element | null | undefined) => element?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+const text = (element: Element | null | undefined) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
 
 // What a screen reader announces: the text without decorative, aria-hidden parts (the arrows).
 const accessibleText = (element: Element | null | undefined) => {
 	const clone = element?.cloneNode(true) as Element | undefined;
-	clone?.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => hidden.remove());
+	clone?.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => {
+		hidden.remove();
+	});
 	return text(clone);
 };
 

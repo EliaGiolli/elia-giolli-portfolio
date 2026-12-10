@@ -55,7 +55,7 @@ describe("readConsent / saveConsent", () => {
 		});
 
 		expect(readConsent(KEY)).toBeNull();
-		expect(() => saveConsent(KEY, "granted")).not.toThrow();
+		expect(() => { saveConsent(KEY, "granted"); }).not.toThrow();
 	});
 });
 
@@ -68,8 +68,8 @@ describe("loadGoogleAnalytics", () => {
 
 		const scripts = document.querySelectorAll<HTMLScriptElement>(GTAG_SELECTOR);
 		expect(scripts).toHaveLength(1);
-		expect(scripts[0].src).toBe("https://www.googletagmanager.com/gtag/js?id=G-TEST123");
-		expect(scripts[0].async).toBe(true);
+		expect(scripts[0]?.src).toBe("https://www.googletagmanager.com/gtag/js?id=G-TEST123");
+		expect(scripts[0]?.async).toBe(true);
 	});
 
 	it("sets every consent to denied first, then grants analytics only", async () => {

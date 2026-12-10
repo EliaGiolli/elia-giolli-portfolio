@@ -12,7 +12,7 @@ test.describe("homepage index", () => {
 			["Competenze", "skills"],
 			["Contatti", "contact"],
 			["Chi sono", "about"],
-		]) {
+		] as const) {
 			const entry = index.getByRole("link", { name: label });
 			await entry.click();
 			await expect(page).toHaveURL(new RegExp(`#${id}$`));

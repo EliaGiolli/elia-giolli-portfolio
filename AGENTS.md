@@ -43,3 +43,9 @@ Never write custom CSS classes in `src/styles/global.css`. Tailwind v4 is config
 ## Typography
 - font-sans - Figtree (all text)
 - font-mono - DM Mono (dates, index numbers, metric values only)
+## Checks
+CI (`.github/workflows/ci.yml`) runs on every PR: `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`.
+Run `npm run check` (lint + typecheck + unit tests) before every commit. The tsconfig is `astro/tsconfigs/strictest`: no `any`, no non-null assertions (`!`), no `@ts-expect-error` without a reason.
+
+## Agent skills
+`.claude/skills/` holds vendored third-party skills (sources and commits in `.claude/skills/README.md`): `astro-dev`, `vitest`, `playwright-best-practices`, `web-design-guidelines`. Use `web-design-guidelines` to review each finished section; where its rules disagree with the design system, the design system wins.

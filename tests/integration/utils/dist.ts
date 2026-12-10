@@ -55,7 +55,7 @@ export const pages: Page[] = htmlFiles(distDir).map((file) => loadPage(toRoute(f
 export const indexablePages = pages.filter((page) => page.route !== "/404.html");
 
 export function jsonLd(document: Document): Array<Record<string, unknown>> {
-	return [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent ?? ""));
+	return [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent) as Record<string, unknown>);
 }
 
 export function meta(document: Document, selector: string): string | null {

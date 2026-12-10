@@ -14,7 +14,7 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 	it("starts with a skip link that targets the main content", () => {
 		const skip = document.querySelector('a[href="#main-content"]');
 
-		expect(skip?.textContent?.trim()).toBe("Vai al contenuto principale");
+		expect(skip?.textContent.trim()).toBe("Vai al contenuto principale");
 		expect(document.getElementById("main-content")?.tagName).toBe("MAIN");
 	});
 
@@ -22,7 +22,8 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 		const levels = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((heading) => Number(heading.tagName[1]));
 
 		levels.forEach((level, index) => {
-			if (index > 0) expect(level - levels[index - 1], `${route}: h${levels[index - 1]} → h${level}`).toBeLessThanOrEqual(1);
+			const previous = levels[index - 1];
+			if (previous !== undefined) expect(level - previous, `${route}: h${previous} → h${level}`).toBeLessThanOrEqual(1);
 		});
 	});
 
@@ -43,7 +44,7 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 
 	it("gives every link an accessible name", () => {
 		for (const link of document.querySelectorAll("a[href]")) {
-			const name = (link.getAttribute("aria-label") ?? link.textContent ?? "").trim() || link.querySelector("img")?.getAttribute("alt");
+			const name = (link.getAttribute("aria-label") ?? link.textContent).trim() || link.querySelector("img")?.getAttribute("alt");
 
 			expect(name, link.outerHTML).toBeTruthy();
 		}

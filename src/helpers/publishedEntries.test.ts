@@ -21,7 +21,7 @@ describe("publishedEntries", () => {
 
 	it("sorts newest first", () => {
 		expect(publishedEntries(entries).map((item) => item.id)).toEqual(["new", "middle", "old"]);
-		expect(publishedEntries(entries, true)[0].id).toBe("draft");
+		expect(publishedEntries(entries, true)[0]?.id).toBe("draft");
 	});
 
 	it("does not mutate the original array", () => {

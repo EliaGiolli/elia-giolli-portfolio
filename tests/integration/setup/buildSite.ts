@@ -17,6 +17,6 @@ export default function buildSite(): void {
 		});
 	} catch (error) {
 		const details = error && typeof error === "object" && "stderr" in error ? String(error.stderr) : String(error);
-		throw new Error(`Astro build failed before the integration tests.\n${details}`);
+		throw new Error(`Astro build failed before the integration tests.\n${details}`, { cause: error });
 	}
 }

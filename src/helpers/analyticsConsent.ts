@@ -10,7 +10,7 @@ type Gtag = (...args: unknown[]) => void;
 
 declare global {
 	interface Window {
-		dataLayer: unknown[];
+		dataLayer?: unknown[];
 		gtag?: Gtag;
 	}
 }
@@ -34,12 +34,12 @@ export function saveConsent(storageKey: string, choice: ConsentChoice): void {
 }
 
 function ensureGtag(): Gtag {
-	window.dataLayer = window.dataLayer ?? [];
+	const dataLayer = (window.dataLayer ??= []);
 	if (!window.gtag) {
 		window.gtag = function gtag() {
 			// gtag.js expects the Arguments object itself, not an array.
 			// eslint-disable-next-line prefer-rest-params
-			window.dataLayer.push(arguments);
+			dataLayer.push(arguments);
 		};
 		window.gtag("consent", "default", {
 			ad_storage: "denied",
