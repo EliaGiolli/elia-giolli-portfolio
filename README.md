@@ -58,7 +58,7 @@ npx astro dev --background   # http://localhost:4321
 | `npx astro dev --background` · `stop` · `status` · `logs` | Dev server in the background |
 | `npm run build` | Production build in `dist/` |
 | `npm run preview` | Serves the local build |
-| `npm run lint` · `npm run lint:fix` | ESLint, with or without automatic fixes |
+| `npm run lint` · `npm run lint:fix` | `astro sync` (generated types), then ESLint, with or without automatic fixes |
 | `npm run typecheck` | `astro check` |
 | `npm run check` | Lint + typecheck + unit tests: run it before every commit |
 | `npm test` | Unit, integration and end-to-end tests |

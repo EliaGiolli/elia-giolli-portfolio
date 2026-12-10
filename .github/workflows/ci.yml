@@ -28,6 +28,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # `npm run lint` first runs `astro sync`: type-aware rules need the generated
+      # types of astro:content and image imports, which a fresh checkout lacks.
       - name: Lint (ESLint, typescript-eslint strict, Astro and a11y rules)
         run: npm run lint
       - name: Typecheck (astro check, strictest tsconfig)
