@@ -8,6 +8,7 @@ test.describe("homepage index", () => {
 		const index = page.getByRole("navigation", { name: "Index" });
 
 		for (const [label, id] of [
+			["Projects", "projects"],
 			["Case studies", "case-studies"],
 			["Skills", "skills"],
 			["Contact", "contact"],

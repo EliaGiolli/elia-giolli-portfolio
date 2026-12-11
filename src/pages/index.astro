@@ -1,6 +1,7 @@
 ---
 import HomeLayout from "../core/layouts/HomeLayout.astro";
 import AboutSection from "../features/about/AboutSection.astro";
+import ProjectsSection from "../features/projects/ProjectsSection.astro";
 import CaseStudiesSection from "../features/case-studies/CaseStudiesSection.astro";
 import SkillsSection from "../features/skills/SkillsSection.astro";
 import CertificatesSection from "../features/certificates/CertificatesSection.astro";
@@ -27,6 +28,7 @@ const personSchema = buildPersonSchema({
 
 	{/* Same order as HOME_SECTIONS: the index numbers follow it. */}
 	<AboutSection />
+	<ProjectsSection />
 	<CaseStudiesSection />
 	<SkillsSection />
 	<CertificatesSection />

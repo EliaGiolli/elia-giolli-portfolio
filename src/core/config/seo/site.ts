@@ -29,6 +29,7 @@ export const CONTACT_LINK = { key: "nav.contact", href: "/#contact" } as const s
 // Homepage sections, in reading order: they feed the index (01–06) and the section anchors.
 export const HOME_SECTIONS = [
 	{ id: "about", key: "section.about" },
+	{ id: "projects", key: "section.projects" },
 	{ id: "case-studies", key: "section.caseStudies" },
 	{ id: "skills", key: "section.skills" },
 	{ id: "certificates", key: "section.certificates" },

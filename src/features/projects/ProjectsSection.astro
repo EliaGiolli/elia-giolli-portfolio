@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import { useTranslations } from "../../shared/helpers";
+import HomeSection from "../../shared/components/layout/HomeSection.astro";
+import ListCardList from "../../shared/ui/ListCardList.astro";
+import ProjectListItem from "./ProjectListItem.astro";
+import { featuredProjects } from "./projectEntries";
+
+// Homepage section 02: the featured projects, NexCoin first (frontmatter `order`).
+const t = useTranslations(Astro.currentLocale);
+const projects = featuredProjects(await getCollection("projects"), import.meta.env.DEV);
+---
+
+<HomeSection id="projects" label={t("section.projects")}>
+	<ListCardList as="ul">
+		{projects.map((project) => <ProjectListItem project={project} />)}
+	</ListCardList>
+</HomeSection>

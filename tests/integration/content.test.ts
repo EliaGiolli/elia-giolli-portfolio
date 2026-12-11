@@ -16,14 +16,14 @@ describe("homepage", () => {
 	it("renders the sections in index order", () => {
 		const ids = [...document.querySelectorAll("main > section")].map((section) => section.id);
 
-		expect(ids).toEqual(["about", "case-studies", "skills", "certificates", "contact"]);
+		expect(ids).toEqual(["about", "projects", "case-studies", "skills", "certificates", "contact"]);
 	});
 
 	it("numbers the index and points each entry at its section", () => {
 		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')];
 
-		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#case-studies", "#skills", "#certificates", "#contact"]);
-		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05"]);
+		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#projects", "#case-studies", "#skills", "#certificates", "#contact"]);
+		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05", "06"]);
 	});
 
 	it("labels every section with an h2 named like its index entry", () => {
@@ -31,6 +31,20 @@ describe("homepage", () => {
 		const labels = [...document.querySelectorAll("main > section")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
 
 		expect(labels).toEqual(entries);
+	});
+
+	it("lists the six featured projects, NexCoin first", () => {
+		const titles = [...document.querySelectorAll("#projects h3")].map(text);
+
+		expect(titles).toEqual(["NexCoin", "Shelfspot", "ClockWise", "Zenith Dashboard", "VeggieVibes", "Portfolio v1 — Angular 21"]);
+	});
+
+	it("gives each project card its year, status and technology chips", () => {
+		const card = document.querySelector("#projects h3")?.closest("li");
+		const chips = [...(card?.querySelectorAll("ul li") ?? [])].map(text);
+
+		expect(text(card?.querySelector("p"))).toBe("2026 Live demo");
+		expect(chips).toEqual(["Next.js", "Better Auth", "PostgreSQL", "Playwright"]);
 	});
 
 	it("shows the empty state while there is no case study, without a link to the list", () => {

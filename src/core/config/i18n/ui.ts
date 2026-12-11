@@ -21,6 +21,7 @@ export const ui = {
 
 		// Homepage sections: the index entries and the section headings
 		"section.about": "About",
+		"section.projects": "Projects",
 		"section.caseStudies": "Case studies",
 		"section.skills": "Skills",
 		"section.certificates": "Certifications",
@@ -66,6 +67,11 @@ export const ui = {
 
 		// Skills section
 		"skills.cvLink": "Full CV",
+
+		// Projects
+		"projects.status.liveDemo": "Live demo",
+		"projects.status.codeOnly": "Code only",
+		"projects.status.inProgress": "In progress",
 
 		// Case studies
 		"caseStudies.empty": "The first case study is in progress: I'll publish it as soon as I have the data to tell it.",
