@@ -1,8 +1,8 @@
 export const AUTHOR_NAME = "Elia Giolli"
 export const SITE_NAME = "Elia Giolli"
-export const SITE_TAGLINE = "Da front-end developer a Technical SEO & Analytics specialist"
-export const JOB_TITLE = "Technical SEO & Analytics specialist"
-export const SITE_DESCRIPTION = "Elia Giolli: da front-end developer a Technical SEO & Analytics specialist. Core Web Vitals, HTML semantico, dati strutturati, Google Analytics 4 e Search Console."
+export const SITE_TAGLINE = "Front-end Developer (Angular, React, Next.js)"
+export const JOB_TITLE = "Front-end Developer"
+export const SITE_DESCRIPTION = "Front-end developer building accessible, fast and tested interfaces with Angular, React and Next.js. Projects, code and contact."
 export const SITE_LOCALE = "it_IT"
 
 export const OG_IMAGE_PATH = "/og-image.png"
@@ -31,7 +31,7 @@ export const HOME_SECTIONS = [
 	{ id: "contact", label: "Contatti" },
 ] as const
 
-export const HOME_INTRO = "Da front-end developer a SEO: aiuto i siti a farsi trovare e a capire cosa succede quando qualcuno arriva."
+export const HOME_INTRO = "I build accessible, well-tested interfaces with Angular, React and Next.js. Even when I only own the front end, I think about the API contract, the auth flow and the data behind each screen."
 
 // Text links, not logos: the design system has no icon set.
 export const SOCIAL_LINKS = [

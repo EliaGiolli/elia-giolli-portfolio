@@ -4,8 +4,8 @@ import { buildBreadcrumbSchema, buildPersonSchema } from "./structuredData";
 describe("buildPersonSchema", () => {
 	const person = {
 		name: "Elia Giolli",
-		jobTitle: "Technical SEO & Analytics specialist",
-		description: "Da front-end developer a SEO.",
+		jobTitle: "Front-end Developer",
+		description: "Front-end developer building accessible interfaces.",
 		url: "https://example.test/",
 		sameAs: ["https://www.linkedin.com/in/eliagiolli/", "https://github.com/EliaGiolli"],
 		knowsAbout: ["Technical SEO", "Google Analytics 4"],

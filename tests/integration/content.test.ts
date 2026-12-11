@@ -8,8 +8,9 @@ describe("homepage", () => {
 
 	it("uses the name as the only h1, followed by the role and the positioning", () => {
 		expect(text(document.querySelector("h1"))).toBe("Elia Giolli");
-		expect(text(document.querySelector("header"))).toContain("Technical SEO & Analytics specialist");
-		expect(text(document.querySelector("header"))).toContain("Da front-end developer a SEO");
+		expect(text(document.querySelector("header"))).toContain("Front-end Developer");
+		expect(text(document.querySelector("header"))).toContain("I build accessible, well-tested interfaces with Angular, React and Next.js.");
+		expect(text(document.querySelector("header"))).not.toMatch(/SEO|Analytics/);
 	});
 
 	it("renders the sections in index order", () => {
@@ -88,7 +89,7 @@ describe("CV", () => {
 	it("uses the shared tagline and lists the Semrush and HubSpot certifications", () => {
 		const page = text(loadPage("/cv/").document.body);
 
-		expect(page).toContain("Da front-end developer a Technical SEO & Analytics specialist");
+		expect(page).toContain("Front-end Developer (Angular, React, Next.js)");
 		expect(page).toContain("Digital Marketing Certified");
 		expect(page).toContain("SEO Crash Course with Brian Dean");
 	});

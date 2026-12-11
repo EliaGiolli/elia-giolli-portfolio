@@ -98,10 +98,10 @@ describe("page titles", () => {
 		expect(new Set(titles).size).toBe(titles.length);
 	});
 
-	it("use the Italian headline, not the old 'turned' wording", () => {
+	it("use the front-end headline on the homepage, not the old 'turned' wording", () => {
 		const home = loadPage("/");
 
-		expect(home.document.title).toBe("Elia Giolli · Da front-end developer a Technical SEO & Analytics specialist");
+		expect(home.document.title).toBe("Elia Giolli — Front-end Developer (Angular, React, Next.js)");
 		expect(indexablePages.some((page) => page.html.includes("turned"))).toBe(false);
 	});
 });

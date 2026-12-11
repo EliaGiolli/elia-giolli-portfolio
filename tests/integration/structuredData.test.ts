@@ -24,7 +24,7 @@ describe("homepage Person", () => {
 
 	it("describes Elia with the clean job title", () => {
 		expect(person?.name).toBe("Elia Giolli");
-		expect(person?.jobTitle).toBe("Technical SEO & Analytics specialist");
+		expect(person?.jobTitle).toBe("Front-end Developer");
 	});
 
 	it("points to the site", () => {
