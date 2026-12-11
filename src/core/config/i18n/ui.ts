@@ -1,0 +1,123 @@
+// Every interface string of the site, by language. Components read them through
+// useTranslations() (src/shared/helpers/i18n/translations.ts), never as literals.
+// Phase 10 adds "it", "es" and "ru" here: a missing key falls back to English.
+// Placeholders in braces ({title}) are filled in by t(key, values).
+// Role and technology names stay in English in every language.
+
+export const languages = {
+	en: "English",
+} as const;
+
+export const defaultLang = "en";
+
+export const ui = {
+	en: {
+		// Meta
+		"meta.description": "Front-end developer building accessible, fast and tested interfaces with Angular, React and Next.js. Projects, code and contact.",
+
+		// Homepage header
+		"home.intro":
+			"I build accessible, well-tested interfaces with Angular, React and Next.js. Even when I only own the front end, I think about the API contract, the auth flow and the data behind each screen.",
+
+		// Homepage sections: the index entries and the section headings
+		"section.about": "About",
+		"section.caseStudies": "Case studies",
+		"section.skills": "Skills",
+		"section.certificates": "Certifications",
+		"section.contact": "Contact",
+
+		// Navigation
+		"nav.about": "About",
+		"nav.caseStudies": "Case studies",
+		"nav.cv": "CV",
+		"nav.contact": "Contact",
+		"nav.main": "Main navigation",
+		"nav.mobile": "Mobile navigation",
+		"nav.openMenu": "Open the navigation menu",
+		"nav.index": "Index",
+		"nav.breadcrumb": "Breadcrumb",
+		"nav.skipLink": "Skip to main content",
+		"nav.brandHome": "Elia Giolli, homepage",
+		"nav.home": "Home",
+
+		// Links
+		"link.newTab": "(opens in a new tab)",
+		"social.label": "Profiles and contacts",
+		"social.linkedin": "LinkedIn",
+		"social.github": "GitHub",
+		"social.email": "Email",
+
+		// Footer
+		"footer.credits": "Designed and built by Elia Giolli with Astro and Tailwind CSS.",
+		"footer.code": "Code on GitHub",
+		"footer.links": "Footer links",
+		"footer.privacy": "Privacy",
+		"footer.cookiePreferences": "Cookie preferences",
+
+		// Cookie banner
+		"cookie.title": "Anonymous statistics, only if you agree",
+		"cookie.text": "I use Google Analytics 4 to see which content is useful. No cookie is set until you accept.",
+		"cookie.privacyLink": "Privacy and cookies",
+		"cookie.accept": "Accept",
+		"cookie.decline": "Decline",
+
+		// Shared UI
+		"ui.tags": "Tags",
+
+		// Skills section
+		"skills.cvLink": "Full CV",
+
+		// Case studies
+		"caseStudies.empty": "The first case study is in progress: I'll publish it as soon as I have the data to tell it.",
+		"caseStudies.all": "All case studies",
+		"caseStudies.pageTitle": "Case studies",
+		"caseStudies.pageDescription": "Case studies by Elia Giolli: technical problems from my front-end projects, told as challenge, approach and result.",
+		"caseStudies.pageKicker": "Documented work",
+		"caseStudies.pageDek": "Technical problems from my projects, told as challenge, approach and result.",
+		"caseStudies.listLabel": "Case studies list",
+		"caseStudies.kicker": "Case study",
+		"caseStudies.draft": "{title} (draft)",
+		"caseStudies.tagsLabel": "Case study skills",
+		"caseStudies.metrics": "Metrics",
+		"caseStudies.metricsOf": "Metrics for {title}",
+		"caseStudies.measuredResults": "Measured results",
+		"caseStudies.metricPlaceholder": "[coming soon]",
+		"caseStudies.stepsLabel": "The case study in three steps",
+		"caseStudies.challenge": "Challenge",
+		"caseStudies.approach": "Approach",
+		"caseStudies.result": "Result",
+		"caseStudies.fullTitle": "The full case study",
+		"caseStudies.liveSite": "Live site",
+		"caseStudies.repository": "GitHub repository",
+
+		// Contact (copy from the marketing note)
+		"contact.intro":
+			"I'm looking for <strong>front-end developer</strong> roles (Angular, React or Next.js), anywhere in Italy or the EU, and I'm <strong>available now</strong>. The fastest way to reach me is LinkedIn: send me a connection request with a short note. You can also write me an email or use the form below.",
+		"contact.name": "Name",
+		"contact.namePlaceholder": "Your name",
+		"contact.email": "Email",
+		"contact.emailPlaceholder": "name@company.com",
+		"contact.subject": "Subject",
+		"contact.subjectPlaceholder": "Job opportunity, collaboration...",
+		"contact.message": "Message",
+		"contact.messagePlaceholder": "Briefly describe the context...",
+		"contact.submit": "Send message",
+		"contact.submitting": "Sending...",
+		"contact.statusSending": "Sending your message...",
+		"contact.statusMailto": "Your email client will open to finish sending.",
+		"contact.statusSuccess": "Thanks, I'll get back to you within 48 hours. In the meantime, let's connect on LinkedIn.",
+		"contact.statusError": "Something went wrong. Please write me at {email} or on LinkedIn.",
+
+		// 404
+		"notFound.title": "Page not found",
+		"notFound.description": "The page you are looking for doesn't exist or has moved.",
+		"notFound.kicker": "Error 404",
+		"notFound.heading": "404 · Page not found",
+		"notFound.text": "The page you are looking for doesn't exist or has moved. You might like the case studies.",
+		"notFound.home": "Back to the homepage",
+		"notFound.caseStudies": "Go to the case studies",
+	},
+} as const;
+
+export type Lang = keyof typeof ui;
+export type UiKey = keyof (typeof ui)[typeof defaultLang];

@@ -1,6 +1,6 @@
 import { CONSENT_KEY, expect, test } from "./fixtures";
 
-const banner = (page: import("@playwright/test").Page) => page.getByRole("dialog", { name: "Statistiche anonime, solo se vuoi" });
+const banner = (page: import("@playwright/test").Page) => page.getByRole("dialog", { name: "Anonymous statistics, only if you agree" });
 const storedConsent = (page: import("@playwright/test").Page) => page.evaluate((key) => localStorage.getItem(key), CONSENT_KEY);
 
 test.describe("first visit", () => {
@@ -10,16 +10,16 @@ test.describe("first visit", () => {
 		await page.goto("/");
 
 		await expect(banner(page)).toBeVisible();
-		await expect(banner(page).getByRole("link", { name: "Privacy e cookie" })).toHaveAttribute("href", "/privacy");
+		await expect(banner(page).getByRole("link", { name: "Privacy and cookies" })).toHaveAttribute("href", "/privacy");
 		await page.waitForLoadState("networkidle");
 		expect(googleRequests).toHaveLength(0);
 		expect(await storedConsent(page)).toBeNull();
 	});
 
-	test("loads Google Analytics only after Accetta, and remembers it", async ({ page, googleRequests }) => {
+	test("loads Google Analytics only after Accept, and remembers it", async ({ page, googleRequests }) => {
 		await page.goto("/");
 
-		await banner(page).getByRole("button", { name: "Accetta" }).click();
+		await banner(page).getByRole("button", { name: "Accept" }).click();
 		await expect(banner(page)).toBeHidden();
 		await expect.poll(() => googleRequests.length).toBeGreaterThan(0);
 		expect(googleRequests[0]?.url()).toContain("gtag/js?id=G-P6B0WQEQ3H");
@@ -29,10 +29,10 @@ test.describe("first visit", () => {
 		await expect(banner(page)).toBeHidden();
 	});
 
-	test("keeps Google out after Rifiuta, across pages", async ({ page, googleRequests }) => {
+	test("keeps Google out after Decline, across pages", async ({ page, googleRequests }) => {
 		await page.goto("/");
 
-		await banner(page).getByRole("button", { name: "Rifiuta" }).click();
+		await banner(page).getByRole("button", { name: "Decline" }).click();
 		await expect(banner(page)).toBeHidden();
 		expect(await storedConsent(page)).toBe("denied");
 
@@ -59,10 +59,10 @@ test.describe("changing your mind", () => {
 		await page.goto("/");
 		await expect(banner(page)).toBeHidden();
 
-		await page.getByRole("contentinfo").getByRole("button", { name: "Preferenze cookie" }).click();
+		await page.getByRole("contentinfo").getByRole("button", { name: "Cookie preferences" }).click();
 		await expect(banner(page)).toBeVisible();
 
-		await banner(page).getByRole("button", { name: "Accetta" }).click();
+		await banner(page).getByRole("button", { name: "Accept" }).click();
 		expect(await storedConsent(page)).toBe("granted");
 	});
 });

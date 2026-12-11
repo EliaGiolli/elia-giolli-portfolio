@@ -1,5 +1,8 @@
 ---
-import { ANALYTICS_ID as measurementId } from "../../../core/config/analytics";
+import { useTranslations } from "../../helpers";
+import { ANALYTICS_ID as measurementId } from "../../../core/config/seo/analytics";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 {measurementId && (
@@ -14,10 +17,10 @@ import { ANALYTICS_ID as measurementId } from "../../../core/config/analytics";
 		aria-describedby="cookie-consent-text"
 		class="fixed inset-x-4 bottom-4 z-60 print:hidden mx-auto max-w-2xl rounded-card bg-surface p-5 text-text-body shadow-card ring-1 ring-line sm:p-6"
 	>
-		<h2 id="cookie-consent-title" class="text-card-title text-text">Statistiche anonime, solo se vuoi</h2>
+		<h2 id="cookie-consent-title" class="text-card-title text-text">{t("cookie.title")}</h2>
 		<p id="cookie-consent-text" class="mt-2 text-small">
-			Uso Google Analytics 4 per capire quali contenuti sono utili. Nessun cookie viene installato finché non accetti.{" "}
-			<a href="/privacy" class="font-semibold text-accent underline underline-offset-4 hover:text-text">Privacy e cookie</a>
+			{t("cookie.text")}{" "}
+			<a href="/privacy" class="font-semibold text-accent underline underline-offset-4 hover:text-text">{t("cookie.privacyLink")}</a>
 		</p>
 		{/* Same weight for both choices: refusing must be as easy as accepting. */}
 		<div class="mt-4 flex flex-wrap gap-3">
@@ -26,14 +29,14 @@ import { ANALYTICS_ID as measurementId } from "../../../core/config/analytics";
 				x-on:click="choose('granted')"
 				class="min-h-11 cursor-pointer rounded-pill border border-toc-line px-5 text-small font-semibold text-text transition-colors duration-200 hover:border-accent hover:text-accent"
 			>
-				Accetta
+				{t("cookie.accept")}
 			</button>
 			<button
 				type="button"
 				x-on:click="choose('denied')"
 				class="min-h-11 cursor-pointer rounded-pill border border-toc-line px-5 text-small font-semibold text-text transition-colors duration-200 hover:border-accent hover:text-accent"
 			>
-				Rifiuta
+				{t("cookie.decline")}
 			</button>
 		</div>
 	</div>

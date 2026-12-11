@@ -152,7 +152,7 @@ Feature-based: each area of the site has its own folder with the code, logic and
 │   ├── content/            # Markdown content
 │   ├── content.config.ts   # Zod schemas of the collections
 │   ├── core/
-│   │   ├── config/         # site constants, analytics ID, i18n
+│   │   ├── config/         # seo/ (site constants, analytics ID), i18n/ (UI dictionary)
 │   │   └── layouts/
 │   ├── features/           # one folder per site section
 │   ├── pages/              # routes, robots.txt

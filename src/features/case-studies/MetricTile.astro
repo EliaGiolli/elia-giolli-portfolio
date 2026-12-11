@@ -1,4 +1,5 @@
 ---
+import { useTranslations } from "../../shared/helpers";
 import { formatMetricValue } from "./metrics";
 
 // One measured number (Search Console, GA4, PageSpeed). Without a value it shows the placeholder
@@ -9,7 +10,8 @@ interface Props {
 }
 
 const { label, value } = Astro.props;
-const { text, filled } = formatMetricValue(value);
+const t = useTranslations(Astro.currentLocale);
+const { text, filled } = formatMetricValue(value, t("caseStudies.metricPlaceholder"));
 ---
 
 <div

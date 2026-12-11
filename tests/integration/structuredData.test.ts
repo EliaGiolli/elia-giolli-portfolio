@@ -58,7 +58,7 @@ describe.each([
 
 	it("matches the visible breadcrumbs", () => {
 		// The crumb name lives in the link (or in the current page span); the separator is decorative.
-		const visible = [...loadPage(route).document.querySelectorAll('nav[aria-label="Percorso"] li')].map((li) =>
+		const visible = [...loadPage(route).document.querySelectorAll('nav[aria-label="Breadcrumb"] li')].map((li) =>
 			li.querySelector("a, [aria-current]")?.textContent.trim(),
 		);
 

@@ -1,24 +1,25 @@
 ---
 import { getCollection } from "astro:content";
-import { publishedEntries } from "../../shared/helpers";
+import { publishedEntries, useTranslations } from "../../shared/helpers";
 import ArrowLink from "../../shared/ui/ArrowLink.astro";
 import EmptyState from "./EmptyState.astro";
 import ListCardList from "../../shared/ui/ListCardList.astro";
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import CaseStudyListItem from "./CaseStudyListItem.astro";
 
+const t = useTranslations(Astro.currentLocale);
 const caseStudies = publishedEntries(await getCollection("caseStudies"), import.meta.env.DEV);
 ---
 
-<HomeSection id="case-studies" label="Case study">
+<HomeSection id="case-studies" label={t("section.caseStudies")}>
 	{caseStudies.length > 0 ? (
 		<>
 			<ListCardList>
 				{caseStudies.map((caseStudy) => <CaseStudyListItem caseStudy={caseStudy} />)}
 			</ListCardList>
-			<ArrowLink label="Tutti i case study" href="/case-studies/" />
+			<ArrowLink label={t("caseStudies.all")} href="/case-studies/" />
 		</>
 	) : (
-		<EmptyState message="Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo." />
+		<EmptyState message={t("caseStudies.empty")} />
 	)}
 </HomeSection>

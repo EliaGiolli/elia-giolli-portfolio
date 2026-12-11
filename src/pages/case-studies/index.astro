@@ -2,36 +2,37 @@
 import { getCollection } from "astro:content";
 import MainLayout from "../../core/layouts/MainLayout.astro";
 import CaseStudyListItem from "../../features/case-studies/CaseStudyListItem.astro";
-import { publishedEntries } from "../../shared/helpers";
+import { publishedEntries, useTranslations } from "../../shared/helpers";
 import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
 import PageContainer from "../../shared/components/layout/PageContainer.astro";
 import PageHeader from "../../shared/components/layout/PageHeader.astro";
 import EmptyState from "../../features/case-studies/EmptyState.astro";
 import ListCardList from "../../shared/ui/ListCardList.astro";
 
+const t = useTranslations(Astro.currentLocale);
 const caseStudies = publishedEntries(await getCollection("caseStudies"), import.meta.env.DEV);
 ---
 
 <MainLayout
-	title="Case study"
-	description="Case study di Elia Giolli: problemi tecnici dei miei progetti front-end, raccontati come sfida, approccio e risultato."
+	title={t("caseStudies.pageTitle")}
+	description={t("caseStudies.pageDescription")}
 >
 	<PageHeader
-		kicker="Lavori documentati"
-		title="Case study"
-		dek="Problemi tecnici dei miei progetti, raccontati come sfida, approccio e risultato."
+		kicker={t("caseStudies.pageKicker")}
+		title={t("caseStudies.pageTitle")}
+		dek={t("caseStudies.pageDek")}
 	>
-		<Breadcrumbs slot="before" items={[{ name: "Home", href: "/" }, { name: "Case studies", href: "/case-studies/" }]} />
+		<Breadcrumbs slot="before" items={[{ name: t("nav.home"), href: "/" }, { name: t("nav.caseStudies"), href: "/case-studies/" }]} />
 	</PageHeader>
 
-	<PageContainer as="section" aria-label="Elenco dei case studies">
+	<PageContainer as="section" aria-label={t("caseStudies.listLabel")}>
 		<div class="max-w-3xl">
 			{caseStudies.length > 0 ? (
 				<ListCardList>
 					{caseStudies.map((caseStudy) => <CaseStudyListItem caseStudy={caseStudy} headingLevel="h2" />)}
 				</ListCardList>
 			) : (
-				<EmptyState message="Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo." />
+				<EmptyState message={t("caseStudies.empty")} />
 			)}
 		</div>
 	</PageContainer>

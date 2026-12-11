@@ -4,8 +4,8 @@ test.describe("case studies", () => {
 	test("shows the empty state while there is no case study", async ({ page }) => {
 		await page.goto("/case-studies/");
 
-		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Case study");
-		await expect(page.getByText("Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo.")).toBeVisible();
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Case studies");
+		await expect(page.getByText("The first case study is in progress: I'll publish it as soon as I have the data to tell it.")).toBeVisible();
 	});
 });
 
@@ -29,9 +29,9 @@ test.describe("contact form", () => {
 	test("blocks an empty submission with native validation", async ({ page }) => {
 		await page.goto("/#contact");
 
-		await page.getByRole("button", { name: "Invia messaggio" }).click();
+		await page.getByRole("button", { name: "Send message" }).click();
 		await expect(page).toHaveURL(/#contact$/);
-		expect(await page.getByLabel("Nome").evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
+		expect(await page.getByLabel("Name").evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
 	});
 
 	test("rejects a malformed email", async ({ page }) => {

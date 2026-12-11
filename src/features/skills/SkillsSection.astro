@@ -1,18 +1,20 @@
 ---
-import { formatIndexNumber } from "../../shared/helpers";
+import { formatIndexNumber, useTranslations } from "../../shared/helpers";
 import { joinInline } from "./inlineList";
 import ArrowLink from "../../shared/ui/ArrowLink.astro";
 import ListCard from "../../shared/ui/ListCard.astro";
 import ListCardList from "../../shared/ui/ListCardList.astro";
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import { skillGroups } from "./skills";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
-<HomeSection id="skills" label="Competenze">
+<HomeSection id="skills" label={t("section.skills")}>
 	<ListCardList as="ul">
 		{skillGroups.map((group, index) => (
 			<ListCard meta={formatIndexNumber(index + 1)} title={group.title} description={joinInline(group.items)} />
 		))}
 	</ListCardList>
-	<ArrowLink label="Curriculum completo" href="/cv/" detail />
+	<ArrowLink label={t("skills.cvLink")} href="/cv/" detail />
 </HomeSection>

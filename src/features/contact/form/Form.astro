@@ -5,10 +5,12 @@ interface Props {
 	serviceId?: string;
 	templateId?: string;
 	publicKey?: string;
+	/** Status texts for the client script, as JSON: the script has no access to the dictionary. */
+	messages?: string;
 	class?: string;
 }
 
-const { id, action = "mailto:eliagiolli22@gmail.com", serviceId = "", templateId = "", publicKey = "", class: extraClass } = Astro.props;
+const { id, action = "mailto:eliagiolli22@gmail.com", serviceId = "", templateId = "", publicKey = "", messages = "{}", class: extraClass } = Astro.props;
 ---
 
 <form
@@ -20,6 +22,7 @@ const { id, action = "mailto:eliagiolli22@gmail.com", serviceId = "", templateId
 	data-service-id={serviceId}
 	data-template-id={templateId}
 	data-public-key={publicKey}
+	data-messages={messages}
 	novalidate={Boolean(serviceId && templateId && publicKey)}
 >
 	<slot />

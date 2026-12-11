@@ -3,8 +3,21 @@ import Form from "./form/Form.astro";
 import Input from "./form/Input.astro";
 import Textarea from "./form/Textarea.astro";
 import ArrowLink from "../../shared/ui/ArrowLink.astro";
-import { CONTACT_EMAIL } from "../../core/config/site";
+import { CONTACT_EMAIL } from "../../core/config/seo/site";
+import { useTranslations } from "../../shared/helpers";
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
+
+const t = useTranslations(Astro.currentLocale);
+
+// The client script below only swaps these texts in: they come from the dictionary like every other.
+const messages = JSON.stringify({
+	submit: t("contact.submit"),
+	submitting: t("contact.submitting"),
+	sending: t("contact.statusSending"),
+	mailto: t("contact.statusMailto"),
+	success: t("contact.statusSuccess"),
+	error: t("contact.statusError", { email: CONTACT_EMAIL }),
+});
 
 const emailJs = {
 	serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID ?? "",
@@ -13,27 +26,25 @@ const emailJs = {
 };
 ---
 
-<HomeSection id="contact" label="Contatti">
-	<div class="text-lead">
-		<p>
-			Cerco opportunità come <strong class="font-medium text-text">SEO specialist junior</strong>, <strong class="font-medium text-text">Technical SEO</strong> e <strong class="font-medium text-text">web analyst</strong>, in Italia o in contesti internazionali. Scrivimi anche solo per confrontarci.
-		</p>
+<HomeSection id="contact" label={t("section.contact")}>
+	<div class="text-lead [&_strong]:font-medium [&_strong]:text-text">
+		<p set:html={t("contact.intro")} />
 		<ArrowLink label={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} />
 	</div>
 
-	<Form id="contact-form" serviceId={emailJs.serviceId} templateId={emailJs.templateId} publicKey={emailJs.publicKey} class="mt-8 grid gap-5">
+	<Form id="contact-form" serviceId={emailJs.serviceId} templateId={emailJs.templateId} publicKey={emailJs.publicKey} messages={messages} class="mt-8 grid gap-5">
 		<div class="grid gap-5 sm:grid-cols-2">
-			<Input name="from_name" label="Nome" placeholder="Il tuo nome" autocomplete="name" required />
-			<Input name="reply_to" label="Email" type="email" placeholder="nome@azienda.it" autocomplete="email" required />
+			<Input name="from_name" label={t("contact.name")} placeholder={t("contact.namePlaceholder")} autocomplete="name" required />
+			<Input name="reply_to" label={t("contact.email")} type="email" placeholder={t("contact.emailPlaceholder")} autocomplete="email" required />
 		</div>
-		<Input name="subject" label="Oggetto" placeholder="Opportunità di lavoro, collaborazione..." required />
-		<Textarea name="message" label="Messaggio" placeholder="Descrivi brevemente il contesto..." required />
+		<Input name="subject" label={t("contact.subject")} placeholder={t("contact.subjectPlaceholder")} required />
+		<Textarea name="message" label={t("contact.message")} placeholder={t("contact.messagePlaceholder")} required />
 		<div class="flex flex-wrap items-center gap-4">
 			<button
 				type="submit"
 				class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill bg-accent px-6 font-semibold text-bg transition-colors duration-200 hover:bg-text disabled:cursor-wait disabled:opacity-70"
 			>
-				<span data-submit-label>Invia messaggio</span>
+				<span data-submit-label>{t("contact.submit")}</span>
 				<span aria-hidden="true">→</span>
 			</button>
 			<p id="contact-status" class="text-small text-text-muted" role="status" aria-live="polite"></p>
@@ -44,9 +55,20 @@ const emailJs = {
 <script>
 	import emailjs from "@emailjs/browser";
 
+	interface ContactMessages {
+		submit?: string;
+		submitting?: string;
+		sending?: string;
+		mailto?: string;
+		success?: string;
+		error?: string;
+	}
+
 	const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
 
 	forms.forEach((form) => {
+		const messages = JSON.parse(form.dataset.messages ?? "{}") as ContactMessages;
+
 		form.addEventListener("submit", async (event) => {
 			const serviceId = form.dataset.serviceId;
 			const templateId = form.dataset.templateId;
@@ -56,7 +78,7 @@ const emailJs = {
 			const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
 			if (!serviceId || !templateId || !publicKey) {
-				if (status) status.textContent = "Si aprirà il tuo client email per completare l'invio.";
+				if (status) status.textContent = messages.mailto ?? "";
 				return;
 			}
 
@@ -64,18 +86,18 @@ const emailJs = {
 			// With EmailJS on, native validation is off (novalidate): check the fields before sending.
 			if (!form.reportValidity()) return;
 
-			if (status) status.textContent = "Invio in corso...";
-			if (submitLabel) submitLabel.textContent = "Invio...";
+			if (status) status.textContent = messages.sending ?? "";
+			if (submitLabel) submitLabel.textContent = messages.submitting ?? "";
 			if (submitButton) submitButton.disabled = true;
 
 			try {
 				await emailjs.sendForm(serviceId, templateId, form, { publicKey });
 				form.reset();
-				if (status) status.textContent = "Messaggio inviato. Grazie, ti risponderò presto.";
+				if (status) status.textContent = messages.success ?? "";
 			} catch {
-				if (status) status.textContent = "Invio non riuscito. Puoi scrivermi direttamente via email.";
+				if (status) status.textContent = messages.error ?? "";
 			} finally {
-				if (submitLabel) submitLabel.textContent = "Invia messaggio";
+				if (submitLabel) submitLabel.textContent = messages.submit ?? "";
 				if (submitButton) submitButton.disabled = false;
 			}
 		});

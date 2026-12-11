@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { formatShortDate, toIsoDate } from "../../shared/helpers";
+import { formatShortDate, toIsoDate, useTranslations } from "../../shared/helpers";
 import ListCard from "../../shared/ui/ListCard.astro";
 import MetricList from "./MetricList.astro";
 import MetricTile from "./MetricTile.astro";
@@ -13,19 +13,20 @@ interface Props {
 
 const { caseStudy, headingLevel = "h3" } = Astro.props;
 const { id, data } = caseStudy;
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <ListCard
 	meta={formatShortDate(data.pubDate)}
 	datetime={toIsoDate(data.pubDate)}
-	title={data.draft ? `${data.title} (bozza)` : data.title}
+	title={data.draft ? t("caseStudies.draft", { title: data.title }) : data.title}
 	href={`/case-studies/${id}/`}
 	description={data.description}
 	tags={data.tags}
 	headingLevel={headingLevel}
 >
 	{data.metrics.length > 0 && (
-		<MetricList label={`Metriche di ${data.title}`}>
+		<MetricList label={t("caseStudies.metricsOf", { title: data.title })}>
 			{data.metrics.map((metric) => <MetricTile label={metric.label} value={metric.value} />)}
 		</MetricList>
 	)}

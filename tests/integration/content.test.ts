@@ -20,14 +20,14 @@ describe("homepage", () => {
 	});
 
 	it("numbers the index and points each entry at its section", () => {
-		const entries = [...document.querySelectorAll('nav[aria-label="Indice"] a')];
+		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')];
 
 		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#case-studies", "#skills", "#certificates", "#contact"]);
 		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05"]);
 	});
 
 	it("labels every section with an h2 named like its index entry", () => {
-		const entries = [...document.querySelectorAll('nav[aria-label="Indice"] a')].map((link) => text(link.lastElementChild));
+		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')].map((link) => text(link.lastElementChild));
 		const labels = [...document.querySelectorAll("main > section")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
 
 		expect(labels).toEqual(entries);
@@ -36,7 +36,7 @@ describe("homepage", () => {
 	it("shows the empty state while there is no case study, without a link to the list", () => {
 		const section = document.getElementById("case-studies");
 
-		expect(text(section)).toContain("Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo.");
+		expect(text(section)).toContain("The first case study is in progress: I'll publish it as soon as I have the data to tell it.");
 		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
 	});
 
@@ -48,6 +48,20 @@ describe("homepage", () => {
 		for (const link of document.querySelectorAll("#certificates h3 a")) {
 			expect(link.getAttribute("href")).toMatch(/^(https:\/\/|\/_astro\/.+\.webp$)/);
 		}
+	});
+
+	it("looks for front-end roles in the contact section, with no SEO left", () => {
+		const intro = text(document.querySelector("#contact p"));
+
+		expect(intro).toContain("I'm looking for front-end developer roles (Angular, React or Next.js)");
+		expect(intro).not.toMatch(/SEO|analyst/i);
+	});
+
+	it("hands the form status texts to the client script from the dictionary", () => {
+		const messages = JSON.parse(document.querySelector<HTMLElement>("#contact-form")?.dataset.messages ?? "{}") as Record<string, string>;
+
+		expect(messages.success).toBe("Thanks, I'll get back to you within 48 hours. In the meantime, let's connect on LinkedIn.");
+		expect(messages.error).toBe("Something went wrong. Please write me at eliagiolli22@gmail.com or on LinkedIn.");
 	});
 
 	it("keeps the contact form with its required fields", () => {
@@ -74,14 +88,14 @@ describe("analytics and GDPR", () => {
 		const { document } = loadPage("/");
 		const footer = document.querySelector("footer");
 
-		expect(text(footer?.querySelector("button"))).toBe("Preferenze cookie");
+		expect(text(footer?.querySelector("button"))).toBe("Cookie preferences");
 		expect(footer?.querySelector('a[href="/privacy"]')).not.toBeNull();
 	});
 });
 
 describe("case studies page", () => {
 	it("shows the empty state while there is no case study", () => {
-		expect(text(loadPage("/case-studies/").document.querySelector("main"))).toContain("Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo.");
+		expect(text(loadPage("/case-studies/").document.querySelector("main"))).toContain("The first case study is in progress: I'll publish it as soon as I have the data to tell it.");
 	});
 });
 

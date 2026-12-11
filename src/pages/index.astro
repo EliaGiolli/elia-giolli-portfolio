@@ -6,15 +6,16 @@ import SkillsSection from "../features/skills/SkillsSection.astro";
 import CertificatesSection from "../features/certificates/CertificatesSection.astro";
 import ContactMe from "../features/contact/ContactMe.astro";
 import JsonLd from "../shared/components/seo/JsonLd.astro";
-import { buildPersonSchema } from "../shared/helpers";
-import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION } from "../core/config/site";
+import { buildPersonSchema, useTranslations } from "../shared/helpers";
+import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL } from "../core/config/seo/site";
 
+const t = useTranslations(Astro.currentLocale);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 
 const personSchema = buildPersonSchema({
 	name: AUTHOR_NAME,
 	jobTitle: JOB_TITLE,
-	description: SITE_DESCRIPTION,
+	description: t("meta.description"),
 	url: siteUrl.href,
 	sameAs: [LINKEDIN_URL, GITHUB_URL],
 	knowsAbout: ["Angular", "React", "Next.js", "TypeScript", "Accessibility", "Testing"],

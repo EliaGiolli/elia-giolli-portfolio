@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 import MainLayout from "../../core/layouts/MainLayout.astro";
 import CaseStudySteps from "../../features/case-studies/CaseStudySteps.astro";
-import { publishedEntries } from "../../shared/helpers";
+import { publishedEntries, useTranslations } from "../../shared/helpers";
 import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
 import PageContainer from "../../shared/components/layout/PageContainer.astro";
 import PageHeader from "../../shared/components/layout/PageHeader.astro";
@@ -24,22 +24,23 @@ export async function getStaticPaths() {
 const { caseStudy } = Astro.props;
 const { data } = caseStudy;
 const { Content } = await render(caseStudy);
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <MainLayout title={data.title} description={data.description} ogType="article" publishedTime={data.pubDate}>
 	<article aria-labelledby="page-title">
-		<PageHeader kicker="Case study" title={data.title} dek={data.description} width="prose">
+		<PageHeader kicker={t("caseStudies.kicker")} title={data.title} dek={data.description} width="prose">
 			<Breadcrumbs
 				slot="before"
 				items={[
-					{ name: "Home", href: "/" },
-					{ name: "Case studies", href: "/case-studies/" },
+					{ name: t("nav.home"), href: "/" },
+					{ name: t("nav.caseStudies"), href: "/case-studies/" },
 					{ name: data.title, href: `/case-studies/${caseStudy.id}/` },
 				]}
 			/>
-			<ChipList tags={data.tags} label="Competenze del case study" class="mt-6" />
+			<ChipList tags={data.tags} label={t("caseStudies.tagsLabel")} class="mt-6" />
 			{data.metrics.length > 0 && (
-				<MetricList label="Risultati misurati">
+				<MetricList label={t("caseStudies.measuredResults")}>
 					{data.metrics.map((metric) => <MetricTile label={metric.label} value={metric.value} />)}
 				</MetricList>
 			)}
@@ -49,11 +50,11 @@ const { Content } = await render(caseStudy);
 			<CaseStudySteps challenge={data.challenge} approach={data.approach} result={data.result} />
 
 			<section class="mt-16 border-t border-line pt-10" aria-labelledby="documentation-title">
-				<h2 id="documentation-title" class="text-[28px] leading-tight font-bold tracking-[-0.02em] text-text">Il case study completo</h2>
+				<h2 id="documentation-title" class="text-[28px] leading-tight font-bold tracking-[-0.02em] text-text">{t("caseStudies.fullTitle")}</h2>
 				{(data.liveUrl || data.githubUrl) && (
 					<div class="mt-2 flex flex-wrap gap-x-6">
-						{data.liveUrl && <ArrowLink label="Sito live" href={data.liveUrl} class="mt-0" />}
-						{data.githubUrl && <ArrowLink label="Repository GitHub" href={data.githubUrl} class="mt-0" />}
+						{data.liveUrl && <ArrowLink label={t("caseStudies.liveSite")} href={data.liveUrl} class="mt-0" />}
+						{data.githubUrl && <ArrowLink label={t("caseStudies.repository")} href={data.githubUrl} class="mt-0" />}
 					</div>
 				)}
 				<Prose class="mt-8">
@@ -61,7 +62,7 @@ const { Content } = await render(caseStudy);
 				</Prose>
 			</section>
 
-			<ArrowLink label="Tutti i case study" href="/case-studies/" class="mt-12" />
+			<ArrowLink label={t("caseStudies.all")} href="/case-studies/" class="mt-12" />
 		</PageContainer>
 	</article>
 </MainLayout>

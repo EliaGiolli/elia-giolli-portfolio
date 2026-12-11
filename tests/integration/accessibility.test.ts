@@ -16,7 +16,7 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 	it("starts with a skip link that targets the main content", () => {
 		const skip = document.querySelector('a[href="#main-content"]');
 
-		expect(skip?.textContent.trim()).toBe("Vai al contenuto principale");
+		expect(skip?.textContent.trim()).toBe("Skip to main content");
 		expect(document.getElementById("main-content")?.tagName).toBe("MAIN");
 	});
 
@@ -72,7 +72,7 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 describe("navigation", () => {
 	it("marks the case studies link as the current page on the case studies route", () => {
 		const caseStudies = pages.find((page) => page.route === "/case-studies/");
-		const link = caseStudies?.document.querySelector('nav[aria-label="Navigazione principale"] a[href="/case-studies/"]');
+		const link = caseStudies?.document.querySelector('nav[aria-label="Main navigation"] a[href="/case-studies/"]');
 
 		expect(link?.getAttribute("aria-current")).toBe("page");
 	});

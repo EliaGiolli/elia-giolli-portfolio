@@ -1,6 +1,7 @@
 export * from './analytics/analyticsConsent';
 export * from './content/formatDate';
 export * from './content/publishedEntries';
+export * from './i18n/translations';
 export * from './navigation/indexNav';
 export * from './navigation/links';
 export * from './navigation/navigation';

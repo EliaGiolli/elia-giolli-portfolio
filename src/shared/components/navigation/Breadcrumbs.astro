@@ -1,5 +1,5 @@
 ---
-import { buildBreadcrumbSchema } from "../../helpers";
+import { buildBreadcrumbSchema, useTranslations } from "../../helpers";
 import JsonLd from "../seo/JsonLd.astro";
 
 interface Crumb {
@@ -12,11 +12,12 @@ interface Props {
 }
 
 const { items } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const schema = buildBreadcrumbSchema(items.map((item) => ({ name: item.name, url: new URL(item.href, siteUrl).href })));
 ---
 
-<nav aria-label="Percorso" class="text-small text-text-muted">
+<nav aria-label={t("nav.breadcrumb")} class="text-small text-text-muted">
 	<ol class="flex list-none flex-wrap items-center gap-x-2 p-0">
 		{items.map((item, index) => {
 			const isLast = index === items.length - 1;

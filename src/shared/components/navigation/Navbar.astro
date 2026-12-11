@@ -2,7 +2,10 @@
 import BrandLink from "./BrandLink.astro";
 import NavLink from "./NavLink.astro";
 
-import { CONTACT_LINK, NAV_LINKS } from "../../../core/config/site";
+import { useTranslations } from "../../helpers";
+import { CONTACT_LINK, NAV_LINKS } from "../../../core/config/seo/site";
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <header
@@ -14,19 +17,19 @@ import { CONTACT_LINK, NAV_LINKS } from "../../../core/config/site";
 		<div class="flex min-h-18 items-center justify-between gap-4">
 			<BrandLink />
 
-			<nav class="hidden md:block" aria-label="Navigazione principale">
+			<nav class="hidden md:block" aria-label={t("nav.main")}>
 				<ul class="flex list-none items-center p-0">
 					{NAV_LINKS.map((link) => (
-						<li><NavLink href={link.href}>{link.label}</NavLink></li>
+						<li><NavLink href={link.href}>{t(link.key)}</NavLink></li>
 					))}
-					<li><NavLink href={CONTACT_LINK.href} variant="cta">{CONTACT_LINK.label}</NavLink></li>
+					<li><NavLink href={CONTACT_LINK.href} variant="cta">{t(CONTACT_LINK.key)}</NavLink></li>
 				</ul>
 			</nav>
 
 			<button
 				type="button"
 				class="inline-flex size-11 cursor-pointer items-center justify-center rounded-tile text-text transition-colors duration-200 hover:bg-surface md:hidden"
-				aria-label="Apri il menu di navigazione"
+				aria-label={t("nav.openMenu")}
 				:aria-expanded="open.toString()"
 				aria-controls="mobile-navigation"
 				x-on:click="open = !open"
@@ -46,13 +49,13 @@ import { CONTACT_LINK, NAV_LINKS } from "../../../core/config/site";
 			x-show="open"
 			x-transition.origin.top.duration.200ms
 			@click.outside="open = false"
-			aria-label="Navigazione mobile"
+			aria-label={t("nav.mobile")}
 		>
 			<ul class="m-0 flex list-none flex-col gap-1 p-0">
 				{NAV_LINKS.map((link) => (
-					<li><NavLink href={link.href} variant="mobile" @click="open = false">{link.label}</NavLink></li>
+					<li><NavLink href={link.href} variant="mobile" @click="open = false">{t(link.key)}</NavLink></li>
 				))}
-				<li><NavLink href={CONTACT_LINK.href} variant="mobile-cta" @click="open = false">{CONTACT_LINK.label}</NavLink></li>
+				<li><NavLink href={CONTACT_LINK.href} variant="mobile-cta" @click="open = false">{t(CONTACT_LINK.key)}</NavLink></li>
 			</ul>
 		</nav>
 	</div>

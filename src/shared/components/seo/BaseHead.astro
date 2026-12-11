@@ -1,15 +1,14 @@
 ---
-import { buildCanonicalUrl, buildPageTitle } from "../../helpers";
+import { buildCanonicalUrl, buildPageTitle, useTranslations } from "../../helpers";
 import {
 	GOOGLE_SITE_VERIFICATION,
 	OG_IMAGE_HEIGHT,
 	OG_IMAGE_PATH,
 	OG_IMAGE_WIDTH,
-	SITE_DESCRIPTION,
 	SITE_LOCALE,
 	SITE_NAME,
 	SITE_TAGLINE,
-} from "../../../core/config/site";
+} from "../../../core/config/seo/site";
 
 export interface SeoProps {
 	title?: string;
@@ -25,7 +24,7 @@ type Props = SeoProps;
 
 const {
 	title = `${SITE_NAME} — ${SITE_TAGLINE}`,
-	description = SITE_DESCRIPTION,
+	description = useTranslations(Astro.currentLocale)("meta.description"),
 	ogType = "website",
 	ogImage = OG_IMAGE_PATH,
 	publishedTime,
