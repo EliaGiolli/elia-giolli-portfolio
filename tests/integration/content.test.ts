@@ -40,6 +40,16 @@ describe("homepage", () => {
 		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
 	});
 
+	it("opens the skills with the front-end stack and keeps SEO as a quality, with no analytics", () => {
+		const section = document.getElementById("skills");
+		const titles = [...(section?.querySelectorAll("h3") ?? [])].map(text);
+
+		expect(titles[0]).toBe("Front-end stack");
+		expect(titles.at(-1)).toBe("Quality built in");
+		expect(text(section)).toContain("Angular · React · Next.js · TypeScript");
+		expect(text(section)).not.toMatch(/analytics|Google|Cisco/i);
+	});
+
 	it("lists only the Cisco certificates, each one linking to its proof", () => {
 		const titles = [...document.querySelectorAll("#certificates h3")].map(text);
 

@@ -3,11 +3,11 @@ import { joinInline } from "./inlineList";
 
 describe("joinInline", () => {
 	it("separates the items with a middle dot", () => {
-		expect(joinInline(["Core Web Vitals", "HTML semantico", "Schema.org"])).toBe("Core Web Vitals · HTML semantico · Schema.org");
+		expect(joinInline(["Angular", "React", "Next.js"])).toBe("Angular · React · Next.js");
 	});
 
 	it("returns a single item unchanged and an empty list as an empty string", () => {
-		expect(joinInline(["GA4"])).toBe("GA4");
+		expect(joinInline(["Angular"])).toBe("Angular");
 		expect(joinInline([])).toBe("");
 	});
 
