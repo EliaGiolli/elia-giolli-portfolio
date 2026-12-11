@@ -109,12 +109,20 @@ describe("case studies page", () => {
 	});
 });
 
-describe("CV", () => {
-	it("uses the shared tagline and lists the Semrush and HubSpot certifications", () => {
-		const page = text(loadPage("/cv/").document.body);
+describe("old SEO positioning", () => {
+	// /cv keeps its SEO content until phase 4 rewrites it; SEO stays only as a quality ("Technical SEO").
+	const rewritten = pages.filter((page) => page.route !== "/cv/");
+	const oldWording = /SEO specialist|analytics specialist|web analyst|Semrush|HubSpot|marketing/i;
 
-		expect(page).toContain("Front-end Developer (Angular, React, Next.js)");
-		expect(page).toContain("Digital Marketing Certified");
-		expect(page).toContain("SEO Crash Course with Brian Dean");
+	it.each(rewritten.map((page) => [page.route, page] as const))("is gone from %s, head included", (_route, { document }) => {
+		const description = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
+
+		expect(`${document.title} ${description} ${text(document.body)}`).not.toMatch(oldWording);
+	});
+});
+
+describe("CV", () => {
+	it("uses the shared tagline", () => {
+		expect(text(loadPage("/cv/").document.body)).toContain("Front-end Developer (Angular, React, Next.js)");
 	});
 });

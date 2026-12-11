@@ -97,7 +97,7 @@ test.describe("keyboard access", () => {
 
 test.describe("404", () => {
 	test("answers an unknown URL with the not-found page", async ({ page }) => {
-		const response = await page.goto("/questa-pagina-non-esiste/");
+		const response = await page.goto("/this-page-does-not-exist/");
 
 		expect(response?.status()).toBe(404);
 		await expect(page.getByRole("heading", { level: 1 })).toHaveText("404 · Page not found");
