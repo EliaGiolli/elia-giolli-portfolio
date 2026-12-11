@@ -7,7 +7,7 @@ import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
 import PageContainer from "../../shared/components/layout/PageContainer.astro";
 import PageHeader from "../../shared/components/layout/PageHeader.astro";
 import EmptyState from "../../features/case-studies/EmptyState.astro";
-import ListCardList from "../../shared/ui/ListCardList.astro";
+import ListCardList from "../../shared/components/ui/ListCardList.astro";
 
 const t = useTranslations(Astro.currentLocale);
 const caseStudies = publishedEntries(await getCollection("caseStudies"), import.meta.env.DEV);
