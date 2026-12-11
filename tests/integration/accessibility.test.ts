@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { pages } from "./utils/dist";
 
 describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML of %s", (route, { document }) => {
-	it("is declared in Italian", () => {
-		expect(document.documentElement.getAttribute("lang")).toBe("it");
+	it("is declared in English, except the pages still written only in Italian", () => {
+		const italianOnly = ["/privacy/", "/cv/"];
+
+		expect(document.documentElement.getAttribute("lang")).toBe(italianOnly.includes(route) ? "it" : "en");
 	});
 
 	it("has exactly one h1 and one main landmark", () => {

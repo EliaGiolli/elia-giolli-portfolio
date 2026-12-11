@@ -3,7 +3,7 @@ export const SITE_NAME = "Elia Giolli"
 export const SITE_TAGLINE = "Front-end Developer (Angular, React, Next.js)"
 export const JOB_TITLE = "Front-end Developer"
 export const SITE_DESCRIPTION = "Front-end developer building accessible, fast and tested interfaces with Angular, React and Next.js. Projects, code and contact."
-export const SITE_LOCALE = "it_IT"
+export const SITE_LOCALE = "en_US"
 
 export const OG_IMAGE_PATH = "/og-image.png"
 export const OG_IMAGE_WIDTH = 1200
