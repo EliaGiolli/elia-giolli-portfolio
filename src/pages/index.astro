@@ -1,15 +1,15 @@
 ---
 import { getImage } from "astro:assets";
 import HomeLayout from "../core/layouts/HomeLayout.astro";
-import AboutSection from "../features/home/AboutSection.astro";
+import AboutSection from "../features/about/AboutSection.astro";
 import CaseStudiesSection from "../features/case-studies/CaseStudiesSection.astro";
 import SkillsSection from "../features/skills/SkillsSection.astro";
 import CertificatesSection from "../features/certificates/CertificatesSection.astro";
 import ContactMe from "../features/contact/ContactMe.astro";
-import JsonLd from "../shared/components/JsonLd.astro";
+import JsonLd from "../shared/components/seo/JsonLd.astro";
 import { buildPersonSchema } from "../shared/helpers";
 import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION } from "../core/config/site";
-import profilePhoto from "../features/home/assets/foto-elia.jpg";
+import profilePhoto from "../features/about/assets/foto-elia.jpg";
 
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 // The photo is not on the page any more: it stays as the Person image for search engines.

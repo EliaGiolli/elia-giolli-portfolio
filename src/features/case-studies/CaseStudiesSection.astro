@@ -2,9 +2,9 @@
 import { getCollection } from "astro:content";
 import { publishedEntries } from "../../shared/helpers";
 import ArrowLink from "../../shared/ui/ArrowLink.astro";
-import EmptyState from "../../shared/ui/EmptyState.astro";
+import EmptyState from "./EmptyState.astro";
 import ListCardList from "../../shared/ui/ListCardList.astro";
-import HomeSection from "../home/HomeSection.astro";
+import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import CaseStudyListItem from "./CaseStudyListItem.astro";
 
 const caseStudies = publishedEntries(await getCollection("caseStudies"), import.meta.env.DEV);

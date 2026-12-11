@@ -3,10 +3,10 @@ import { getCollection } from "astro:content";
 import MainLayout from "../../core/layouts/MainLayout.astro";
 import CaseStudyListItem from "../../features/case-studies/CaseStudyListItem.astro";
 import { publishedEntries } from "../../shared/helpers";
-import Breadcrumbs from "../../shared/components/Breadcrumbs.astro";
-import PageContainer from "../../shared/components/PageContainer.astro";
-import PageHeader from "../../shared/components/PageHeader.astro";
-import EmptyState from "../../shared/ui/EmptyState.astro";
+import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
+import PageContainer from "../../shared/components/layout/PageContainer.astro";
+import PageHeader from "../../shared/components/layout/PageHeader.astro";
+import EmptyState from "../../features/case-studies/EmptyState.astro";
 import ListCardList from "../../shared/ui/ListCardList.astro";
 
 const caseStudies = publishedEntries(await getCollection("caseStudies"), import.meta.env.DEV);

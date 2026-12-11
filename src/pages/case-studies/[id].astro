@@ -3,14 +3,14 @@ import { getCollection, render } from "astro:content";
 import MainLayout from "../../core/layouts/MainLayout.astro";
 import CaseStudySteps from "../../features/case-studies/CaseStudySteps.astro";
 import { publishedEntries } from "../../shared/helpers";
-import Breadcrumbs from "../../shared/components/Breadcrumbs.astro";
-import PageContainer from "../../shared/components/PageContainer.astro";
-import PageHeader from "../../shared/components/PageHeader.astro";
-import Prose from "../../shared/components/Prose.astro";
+import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
+import PageContainer from "../../shared/components/layout/PageContainer.astro";
+import PageHeader from "../../shared/components/layout/PageHeader.astro";
+import Prose from "../../shared/components/layout/Prose.astro";
 import ArrowLink from "../../shared/ui/ArrowLink.astro";
 import ChipList from "../../shared/ui/ChipList.astro";
-import MetricList from "../../shared/ui/MetricList.astro";
-import MetricTile from "../../shared/ui/MetricTile.astro";
+import MetricList from "../../features/case-studies/MetricList.astro";
+import MetricTile from "../../features/case-studies/MetricTile.astro";
 
 export async function getStaticPaths() {
 	const caseStudies = publishedEntries(await getCollection("caseStudies"), import.meta.env.DEV);

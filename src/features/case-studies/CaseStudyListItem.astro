@@ -2,8 +2,8 @@
 import type { CollectionEntry } from "astro:content";
 import { formatShortDate, toIsoDate } from "../../shared/helpers";
 import ListCard from "../../shared/ui/ListCard.astro";
-import MetricList from "../../shared/ui/MetricList.astro";
-import MetricTile from "../../shared/ui/MetricTile.astro";
+import MetricList from "./MetricList.astro";
+import MetricTile from "./MetricTile.astro";
 
 // A case study in a list (homepage, /case-studies/): date, title, description, metrics, tags.
 interface Props {

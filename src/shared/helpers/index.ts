@@ -1,6 +1,5 @@
 export * from './analytics/analyticsConsent';
 export * from './content/formatDate';
-export * from './content/metrics';
 export * from './content/publishedEntries';
 export * from './navigation/indexNav';
 export * from './navigation/links';

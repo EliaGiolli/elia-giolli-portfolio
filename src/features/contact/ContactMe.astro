@@ -1,10 +1,10 @@
 ---
-import Form from "../../shared/forms/Form.astro";
-import Input from "../../shared/forms/Input.astro";
-import Textarea from "../../shared/forms/Textarea.astro";
+import Form from "./form/Form.astro";
+import Input from "./form/Input.astro";
+import Textarea from "./form/Textarea.astro";
 import ArrowLink from "../../shared/ui/ArrowLink.astro";
 import { CONTACT_EMAIL } from "../../core/config/site";
-import HomeSection from "../home/HomeSection.astro";
+import HomeSection from "../../shared/components/layout/HomeSection.astro";
 
 const emailJs = {
 	serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID ?? "",

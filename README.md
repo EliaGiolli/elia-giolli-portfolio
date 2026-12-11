@@ -156,7 +156,7 @@ Feature-based: each area of the site has its own folder with the code, logic and
 │   │   └── layouts/
 │   ├── features/           # one folder per site section
 │   ├── pages/              # routes, robots.txt
-│   ├── shared/             # components, ui, forms, lib (Alpine bootstrap)
+│   ├── shared/             # components (layout, navigation, profile, seo), ui, lib (Alpine bootstrap)
 │   │   └── helpers/        # pure logic by topic + *.test.ts
 │   ├── styles/global.css   # Tailwind and design tokens
 │   └── env.d.ts            # types of the environment variables
