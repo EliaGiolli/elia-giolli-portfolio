@@ -3,7 +3,7 @@ import { join, relative, resolve, sep } from "node:path";
 import { JSDOM } from "jsdom";
 
 export const distDir = resolve(import.meta.dirname, "../../../dist");
-export const SITE = "https://elia-giolli-portfolio-astro.vercel.app";
+export const SITE = "https://elia-giolli-portfolio.vercel.app";
 
 export interface Page {
 	/** Route as a visitor sees it: "/", "/blog/", "/404.html". */

@@ -30,8 +30,8 @@ describe("buildCanonicalUrl", () => {
 	});
 
 	it("uses the configured site origin, not the request origin", () => {
-		const production = new URL("https://elia-giolli-portfolio-astro.vercel.app");
+		const production = new URL("https://elia-giolli-portfolio.vercel.app");
 
-		expect(buildCanonicalUrl("/cv", production).href).toBe("https://elia-giolli-portfolio-astro.vercel.app/cv/");
+		expect(buildCanonicalUrl("/cv", production).href).toBe("https://elia-giolli-portfolio.vercel.app/cv/");
 	});
 });

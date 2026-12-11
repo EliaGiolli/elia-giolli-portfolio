@@ -7,7 +7,7 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   // Production origin: canonical URLs, Open Graph, sitemap, robots.txt and the RSS feed
   // are all built from it. Update it if the site moves to a custom domain.
-  site: "https://elia-giolli-portfolio-astro.vercel.app",
+  site: "https://elia-giolli-portfolio.vercel.app",
 
   // Prefetches internal links on hover, so navigating between pages feels instant.
   prefetch: true,
