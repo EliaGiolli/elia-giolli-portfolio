@@ -1,13 +1,11 @@
 import { expect, test } from "./fixtures";
 
 test.describe("case studies", () => {
-	test("opens the audit from its title", async ({ page }) => {
+	test("shows the empty state while there is no case study", async ({ page }) => {
 		await page.goto("/case-studies/");
 
-		await page.getByRole("link", { name: "Audit SEO tecnico del mio portfolio" }).click();
-		await expect(page).toHaveURL(/\/case-studies\/audit-seo-tecnico-portfolio\/$/);
-		await expect(page.getByRole("heading", { name: "Sfida" })).toBeVisible();
-		await expect(page.getByRole("heading", { name: "Il case study completo" })).toBeVisible();
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Case study");
+		await expect(page.getByText("Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo.")).toBeVisible();
 	});
 });
 

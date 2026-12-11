@@ -68,9 +68,9 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 });
 
 describe("navigation", () => {
-	it("marks the case studies link as the current page on case study routes", () => {
-		const caseStudy = pages.find((page) => page.route === "/case-studies/audit-seo-tecnico-portfolio/");
-		const link = caseStudy?.document.querySelector('nav[aria-label="Navigazione principale"] a[href="/case-studies/"]');
+	it("marks the case studies link as the current page on the case studies route", () => {
+		const caseStudies = pages.find((page) => page.route === "/case-studies/");
+		const link = caseStudies?.document.querySelector('nav[aria-label="Navigazione principale"] a[href="/case-studies/"]');
 
 		expect(link?.getAttribute("aria-current")).toBe("page");
 	});

@@ -38,7 +38,6 @@ describe("homepage Person", () => {
 
 describe.each([
 	["/case-studies/", ["Home", "Case studies"]],
-	["/case-studies/audit-seo-tecnico-portfolio/", ["Home", "Case studies", "Audit SEO tecnico del mio portfolio"]],
 	["/privacy/", ["Home", "Privacy e cookie"]],
 ])("BreadcrumbList on %s", (route, names) => {
 	const breadcrumb = byType(route, "BreadcrumbList");

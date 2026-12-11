@@ -32,26 +32,11 @@ describe("homepage", () => {
 		expect(labels).toEqual(entries);
 	});
 
-	it("links the case study", () => {
-		const hrefs = [...document.querySelectorAll("a")].map((link) => link.getAttribute("href"));
+	it("shows the empty state while there is no case study, without a link to the list", () => {
+		const section = document.getElementById("case-studies");
 
-		expect(hrefs).toContain("/case-studies/audit-seo-tecnico-portfolio/");
-	});
-
-	it("shows the case study metrics as placeholders until real data exists", () => {
-		const tiles = [...document.querySelectorAll("#case-studies [data-metric-filled]")];
-
-		expect(tiles.map((tile) => text(tile.querySelector("dt")))).toEqual(["Impressioni", "Pagine indicizzate", "LCP mobile"]);
-		for (const tile of tiles) {
-			expect(text(tile.querySelector("dd"))).toBe("[in arrivo]");
-			expect(tile.getAttribute("data-metric-filled")).toBe("false");
-		}
-	});
-
-	it("dates the cards in short Italian format with a machine-readable datetime", () => {
-		const date = document.querySelector('#case-studies time[datetime="2026-10-06"]');
-
-		expect(text(date)).toBe("6 ott 2026");
+		expect(text(section)).toContain("Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo.");
+		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
 	});
 
 	it("lists only the Cisco certificates, each one linking to its proof", () => {
@@ -93,18 +78,9 @@ describe("analytics and GDPR", () => {
 	});
 });
 
-describe("case study", () => {
-	const { document } = loadPage("/case-studies/audit-seo-tecnico-portfolio/");
-
-	it("shows the challenge, approach and result steps", () => {
-		const steps = document.querySelector('[aria-label="Il case study in tre passaggi"]');
-
-		expect([...(steps?.querySelectorAll("h2") ?? [])].map(text)).toEqual(["Sfida", "Approccio", "Risultato"]);
-		expect([...(steps?.querySelectorAll("li > p:first-child") ?? [])].map(text)).toEqual(["01", "02", "03"]);
-	});
-
-	it("renders the full Markdown write-up", () => {
-		expect(text(document.querySelector(".prose"))).toContain("Perché partire dal mio sito");
+describe("case studies page", () => {
+	it("shows the empty state while there is no case study", () => {
+		expect(text(loadPage("/case-studies/").document.querySelector("main"))).toContain("Il primo case study è in lavorazione: lo pubblico appena ho i dati per raccontarlo.");
 	});
 });
 
