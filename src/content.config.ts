@@ -1,6 +1,36 @@
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
+import { CORE_TECHS } from "./core/config/projects";
+
+const projectsCollection = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+    schema: z.object({
+        title: z.string().min(1),
+        // One line on what the project does: card copy and meta description.
+        description: z.string().min(1),
+        // Drives the ?tech= filter.
+        coreTech: z.enum(CORE_TECHS),
+        // The 2–4 chips on the card; the project page lists the whole stack.
+        technologies: z.array(z.string().min(1)).min(2).max(4),
+        stack: z.array(z.string().min(1)).min(1),
+        role: z.string().min(1),
+        year: z.number().int().min(2020),
+        // The project page, in reading order: problem → solution → highlights → lessons.
+        problem: z.string().min(1),
+        solution: z.string().min(1),
+        highlights: z.array(z.string().min(1)).min(3).max(4),
+        // "What I would do differently". Optional: only where there is a real story to tell.
+        lessons: z.string().min(1).optional(),
+        githubUrl: z.url(),
+        demoUrl: z.url().optional(),
+        inProgress: z.boolean().default(false),
+        // Shown on the homepage; `order` sorts every list (1 = first).
+        featured: z.boolean().default(false),
+        order: z.number().int().positive(),
+        draft: z.boolean().default(false),
+    }),
+});
 
 const caseStudiesCollection = defineCollection({
     loader: glob({
@@ -30,5 +60,6 @@ const caseStudiesCollection = defineCollection({
 });
 
 export const collections = {
+    projects: projectsCollection,
     caseStudies: caseStudiesCollection,
 }
