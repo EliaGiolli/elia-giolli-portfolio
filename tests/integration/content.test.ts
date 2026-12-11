@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { loadPage, pages } from "./utils/dist";
 
 const text = (element: Element | null | undefined) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
+// A card title without the decorative arrow of its link.
+const title = (element: Element | null | undefined) => text(element).replace(/\s*[→↗]$/, "");
 
 describe("homepage", () => {
 	const { document } = loadPage("/");
@@ -34,7 +36,7 @@ describe("homepage", () => {
 	});
 
 	it("lists the six featured projects, NexCoin first", () => {
-		const titles = [...document.querySelectorAll("#projects h3")].map(text);
+		const titles = [...document.querySelectorAll("#projects h3")].map(title);
 
 		expect(titles).toEqual(["NexCoin", "Shelfspot", "ClockWise", "Zenith Dashboard", "VeggieVibes", "Portfolio v1 — Angular 21"]);
 	});
@@ -45,6 +47,7 @@ describe("homepage", () => {
 
 		expect(text(card?.querySelector("p"))).toBe("2026 Live demo");
 		expect(chips).toEqual(["Next.js", "Better Auth", "PostgreSQL", "Playwright"]);
+		expect(card?.querySelector("h3 a")?.getAttribute("href")).toBe("/projects/nexcoin/");
 	});
 
 	it("ends the projects section with a link to all nine", () => {
@@ -150,10 +153,10 @@ describe("CV", () => {
 describe("projects page", () => {
 	const { document } = loadPage("/projects/");
 	const cards = [...document.querySelectorAll("main h2")].map((heading) => heading.closest("li"));
-	const status = (title: string) => text(cards.find((card) => text(card?.querySelector("h2")) === title)?.querySelector("p"));
+	const status = (name: string) => text(cards.find((card) => title(card?.querySelector("h2")) === name)?.querySelector("p"));
 
 	it("lists all nine projects in order, NexCoin first and JobTracker last", () => {
-		expect(cards.map((card) => text(card?.querySelector("h2")))).toEqual([
+		expect(cards.map((card) => title(card?.querySelector("h2")))).toEqual([
 			"NexCoin",
 			"Shelfspot",
 			"ClockWise",
@@ -170,5 +173,55 @@ describe("projects page", () => {
 		expect(status("NexCoin")).toBe("2026 Live demo");
 		expect(status("Performonitoring — Dashboard")).toBe("2026 Code only");
 		expect(status("JobTracker")).toBe("2026 In progress");
+	});
+});
+
+describe("project page", () => {
+	const page = (id: string) => loadPage(`/projects/${id}/`).document;
+	const sectionTitles = (document: Document) => [...document.querySelectorAll("main section h2")].map(text);
+	const nexcoin = page("nexcoin");
+
+	it("opens with year, role and status, the name as h1 and the tagline", () => {
+		const header = nexcoin.querySelector("main header");
+
+		expect(text(header?.querySelector("p"))).toBe("2026 · Solo developer · Live demo");
+		expect(text(nexcoin.querySelector("h1"))).toBe("NexCoin");
+		expect(text(header)).toContain("A cryptocurrency dashboard on the Next.js 16 App Router");
+	});
+
+	it("links the live demo and the code, both in a new tab", () => {
+		const links = [...(nexcoin.querySelector("main header")?.querySelectorAll("a") ?? [])];
+
+		expect(links.map((link) => link.getAttribute("href"))).toEqual(["https://dashboard-crypto-next.vercel.app", "https://github.com/EliaGiolli/dashboard-crypto-next"]);
+		expect(links.every((link) => link.getAttribute("target") === "_blank")).toBe(true);
+	});
+
+	it("shows the screenshot with a written alternative", () => {
+		expect(nexcoin.querySelector("main img")?.getAttribute("alt")).toBe("Screenshot of NexCoin");
+	});
+
+	it("tells what it does, the highlights and what I would do differently, in this order", () => {
+		expect(sectionTitles(nexcoin)).toEqual(["What it does", "Technical highlights", "What I would do differently"]);
+		expect(nexcoin.getElementById("highlights")?.closest("section")?.querySelectorAll("ol li")).toHaveLength(5);
+	});
+
+	it("points to the next project", () => {
+		const next = nexcoin.querySelector('nav[aria-label="More projects"] a[href="/projects/shelfspot/"]');
+
+		expect(text(next)).toContain("Shelfspot");
+	});
+
+	it("leaves out the demo button and the lessons when a project has neither", () => {
+		const performonitoring = page("performonitoring-dashboard");
+
+		expect(text(performonitoring.querySelector("main header p"))).toBe("2026 · Solo developer · Code only");
+		expect(text(performonitoring.querySelector("main header"))).not.toContain("Live demo");
+		expect(sectionTitles(performonitoring)).toEqual(["What it does", "Technical highlights"]);
+	});
+
+	it("has no next project after the last one", () => {
+		const links = page("jobtracker").querySelectorAll('nav[aria-label="More projects"] a');
+
+		expect([...links].map((link) => link.getAttribute("href"))).toEqual(["/projects/"]);
 	});
 });

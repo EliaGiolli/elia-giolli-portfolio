@@ -11,7 +11,7 @@ summary:
   - "It shares a TypeScript monorepo with its API, so it validates incoming Socket.IO events with the same Zod schemas the server uses to validate requests."
   - "It runs locally on Windows, so there is no hosted demo."
 highlights:
-  - "Recharts graphs fed over `socket.io-client`, with every live event checked against the shared Zod schemas before it reaches state."
+  - "Recharts graphs fed over socket.io-client, with every live event checked against the shared Zod schemas before it reaches state."
   - "TanStack Query for server data, Zustand for client state and TanStack Table for the process list and the log."
   - "Accessible by design: keyboard-only use, a screen-reader summary and a table view for every chart, and 44px touch targets, checked with axe in unit tests and in a real browser through Playwright."
   - "Destructive actions go through a confirm dialog, results and threshold alerts arrive as toasts, and the interface is built on shadcn/ui and Radix with dark and light themes."

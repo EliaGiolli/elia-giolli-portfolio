@@ -4,8 +4,10 @@ import { CORE_TECHS } from "../config/projects";
 // Frontmatter of a project (src/content/projects/*.md).
 export const projectSchema = z.object({
 	title: z.string().min(1),
-	// One line on what the project does: card copy and meta description.
-	description: z.string().min(1),
+	// One line on what the project does: card copy and meta description, so 170 characters at most.
+	description: z.string().min(1).max(170),
+	// A longer line under the title of the project page; the description stands in without it.
+	tagline: z.string().min(1).optional(),
 	// Drives the ?tech= filter.
 	coreTech: z.enum(CORE_TECHS),
 	// The 2–4 chips on the card; the project page lists the whole stack.

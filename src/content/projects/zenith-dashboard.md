@@ -11,9 +11,9 @@ summary:
   - "There is no backend, and that is deliberate: an HTTP interceptor supplies mock responses, so the app is built against the HttpClient it would really use rather than around a fake service."
 highlights:
   - "Two interceptors carry the infrastructure: one mocks the API, the other centralises error handling, leaving components free of both concerns."
-  - "Custom directives for the parts that are easy to get wrong: a modal a11y directive for native `<dialog>` elements, and a status-badge directive for server state."
+  - "Custom directives for the parts that are easy to get wrong: a modal a11y directive for native <dialog> elements, and a status-badge directive for server state."
   - "Zod validates server payloads at runtime, so mock and real data are held to the same contract."
-  - "Light and dark themes built on CSS custom properties with contrast checked in both, and form errors announced through `role=\"alert\"` and `aria-live`."
+  - "Light and dark themes built on CSS custom properties with contrast checked in both, and form errors announced through role=\"alert\" and aria-live."
 githubUrl: "https://github.com/EliaGiolli/zenith-dashboard-angular"
 demoUrl: "https://zenith-dashboard-angular.vercel.app"
 featured: true

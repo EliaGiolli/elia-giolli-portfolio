@@ -42,6 +42,7 @@ describe("homepage Person", () => {
 
 describe.each([
 	["/projects/", ["Home", "Projects"]],
+	["/projects/nexcoin/", ["Home", "Projects", "NexCoin"]],
 	["/case-studies/", ["Home", "Case studies"]],
 	["/privacy/", ["Home", "Privacy e cookie"]],
 ])("BreadcrumbList on %s", (route, names) => {

@@ -1,0 +1,15 @@
+---
+// One block of a project page (What it does, Technical highlights, ...): a small uppercase h2
+// and its content.
+interface Props {
+	id: string;
+	title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section aria-labelledby={id} class="mt-14 flex flex-col gap-4 first-of-type:mt-16">
+	<h2 id={id} class="text-[13px] font-bold tracking-[0.15em] text-text uppercase">{title}</h2>
+	<slot />
+</section>

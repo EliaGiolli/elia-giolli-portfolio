@@ -1,6 +1,7 @@
 ---
 title: "NexCoin"
-description: "A crypto market dashboard on live CoinGecko data, with Better Auth, PostgreSQL on Neon across local, preview and production, and unit, integration and end-to-end tests in CI."
+description: "A crypto market dashboard on live CoinGecko data, with Better Auth, PostgreSQL on Neon across local, preview and production, and unit, integration and e2e tests in CI."
+tagline: "A cryptocurrency dashboard on the Next.js 16 App Router: live CoinGecko market data as charts and tables, fetched and cached on the server, with Better Auth and a per-user watchlist on PostgreSQL."
 coreTech: nextjs
 technologies: ["Next.js", "Better Auth", "PostgreSQL", "Playwright"]
 stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Better Auth", "Prisma", "PostgreSQL", "Zod", "Vitest", "Playwright"]

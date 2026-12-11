@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { featuredProjects, projectStatus, sortedProjects } from "./projectEntries";
+import { featuredProjects, nextProject, projectStatus, sortedProjects } from "./projectEntries";
 
 const entry = (id: string, order: number, { featured = false, draft = false } = {}) => ({ id, data: { order, featured, draft } });
 
@@ -48,5 +48,18 @@ describe("projectStatus", () => {
 
 	it("reads In progress for work in progress, even with a demo", () => {
 		expect(projectStatus({ inProgress: true, demoUrl: "https://jobtracker-three-ashen.vercel.app" })).toBe("inProgress");
+	});
+});
+
+describe("nextProject", () => {
+	const sorted = sortedProjects(entries);
+
+	it("returns the project that follows in the list", () => {
+		expect(nextProject(sorted, "nexcoin")?.id).toBe("clockwise");
+	});
+
+	it("returns nothing after the last project or for an unknown id", () => {
+		expect(nextProject(sorted, "jobtracker")).toBeUndefined();
+		expect(nextProject(sorted, "missing")).toBeUndefined();
 	});
 });

@@ -28,3 +28,9 @@ export function projectStatus(data: { inProgress: boolean; demoUrl?: string | un
 	if (data.inProgress) return "inProgress";
 	return data.demoUrl ? "liveDemo" : "codeOnly";
 }
+
+/** The project after `id` in an already sorted list, for the "Next project" link; none after the last one. */
+export function nextProject<T extends { id: string }>(sorted: readonly T[], id: string): T | undefined {
+	const index = sorted.findIndex((entry) => entry.id === id);
+	return index === -1 ? undefined : sorted[index + 1];
+}

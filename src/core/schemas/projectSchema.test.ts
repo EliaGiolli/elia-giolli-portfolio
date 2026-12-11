@@ -23,6 +23,7 @@ describe("projectSchema", () => {
 		expect(result).toMatchObject({ featured: false, inProgress: false, draft: false });
 		expect(result.demoUrl).toBeUndefined();
 		expect(result.lessons).toBeUndefined();
+		expect(result.tagline).toBeUndefined();
 	});
 
 	it.each(["angular", "react", "nextjs", "astro"])("accepts %s as core technology", (coreTech) => {
@@ -48,6 +49,15 @@ describe("projectSchema", () => {
 	it("asks for 1–3 summary paragraphs", () => {
 		expect(parse({ summary: [] }).success).toBe(false);
 		expect(parse({ summary: ["1", "2", "3", "4"] }).success).toBe(false);
+	});
+
+	it("keeps the description short enough for a meta description", () => {
+		expect(parse({ description: "a".repeat(170) }).success).toBe(true);
+		expect(parse({ description: "a".repeat(171) }).success).toBe(false);
+	});
+
+	it("rejects an empty tagline", () => {
+		expect(parse({ tagline: "" }).success).toBe(false);
 	});
 
 	it("rejects empty strings in lists", () => {
