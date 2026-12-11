@@ -7,7 +7,6 @@ describe("buildPersonSchema", () => {
 		jobTitle: "Technical SEO & Analytics specialist",
 		description: "Da front-end developer a SEO.",
 		url: "https://example.test/",
-		image: "https://example.test/photo.jpg",
 		sameAs: ["https://www.linkedin.com/in/eliagiolli/", "https://github.com/EliaGiolli"],
 		knowsAbout: ["Technical SEO", "Google Analytics 4"],
 	};

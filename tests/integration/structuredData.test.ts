@@ -27,9 +27,8 @@ describe("homepage Person", () => {
 		expect(person?.jobTitle).toBe("Technical SEO & Analytics specialist");
 	});
 
-	it("points to the site and an absolute photo", () => {
+	it("points to the site", () => {
 		expect(person?.url).toBe(`${SITE}/`);
-		expect(person?.image).toMatch(new RegExp(`^${SITE}/_astro/.+\\.jpg$`));
 	});
 
 	it("links the LinkedIn and GitHub profiles", () => {

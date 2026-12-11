@@ -10,7 +10,6 @@ interface PersonSchemaInput {
 	jobTitle: string;
 	description: string;
 	url: string;
-	image: string;
 	sameAs: string[];
 	knowsAbout: string[];
 }
