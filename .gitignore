@@ -23,11 +23,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+docs/
 PALETTE.md
-ROADMAP.md
 FINAL-REVISION.md
-# design system and brand assets (local reference for the UI rebrand)
-UI-rebrand/
 # playwright mcp output
 .playwright-mcp/
 
