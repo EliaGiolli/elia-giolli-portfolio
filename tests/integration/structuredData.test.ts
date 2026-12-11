@@ -31,6 +31,10 @@ describe("homepage Person", () => {
 		expect(person?.url).toBe(`${SITE}/`);
 	});
 
+	it("lists the front-end skills, stack first", () => {
+		expect(person?.knowsAbout).toEqual(["Angular", "React", "Next.js", "TypeScript", "Accessibility", "Testing"]);
+	});
+
 	it("links the LinkedIn and GitHub profiles", () => {
 		expect(person?.sameAs).toEqual(["https://www.linkedin.com/in/eliagiolli/", "https://github.com/EliaGiolli"]);
 	});

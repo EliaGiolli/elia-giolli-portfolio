@@ -8,7 +8,7 @@ describe("buildPersonSchema", () => {
 		description: "Front-end developer building accessible interfaces.",
 		url: "https://example.test/",
 		sameAs: ["https://www.linkedin.com/in/eliagiolli/", "https://github.com/EliaGiolli"],
-		knowsAbout: ["Technical SEO", "Google Analytics 4"],
+		knowsAbout: ["Angular", "Accessibility"],
 	};
 
 	it("describes a schema.org Person", () => {
