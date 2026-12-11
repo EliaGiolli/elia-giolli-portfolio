@@ -1,7 +1,7 @@
 ---
-import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { useTranslations } from "../../shared/helpers";
+import { projectScreenshot } from "./projectScreenshots";
 
 // The screenshot of a project: ./assets/<project id>.png. A project without one shows nothing.
 interface Props {
@@ -11,8 +11,7 @@ interface Props {
 
 const { id, title } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
-const screenshots = import.meta.glob<{ default: ImageMetadata }>("./assets/*.png", { eager: true });
-const screenshot = screenshots[`./assets/${id}.png`]?.default;
+const screenshot = projectScreenshot(id);
 ---
 
 {screenshot && (

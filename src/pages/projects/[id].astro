@@ -7,7 +7,10 @@ import ProjectPageSection from "../../features/projects/ProjectPageSection.astro
 import ProjectPager from "../../features/projects/ProjectPager.astro";
 import ProjectScreenshot from "../../features/projects/ProjectScreenshot.astro";
 import { nextProject, sortedProjects } from "../../features/projects/projectEntries";
-import { useTranslations } from "../../shared/helpers";
+import { projectScreenshot } from "../../features/projects/projectScreenshots";
+import { buildProjectSchema, useTranslations } from "../../shared/helpers";
+import JsonLd from "../../shared/components/seo/JsonLd.astro";
+import { AUTHOR_NAME } from "../../core/config/seo/site";
 import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
 import PageContainer from "../../shared/components/layout/PageContainer.astro";
 
@@ -23,9 +26,24 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const { id, data } = project;
 const t = useTranslations(Astro.currentLocale);
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const screenshot = projectScreenshot(id);
+const projectSchema = buildProjectSchema({
+	name: data.title,
+	description: data.tagline ?? data.description,
+	url: new URL(`/projects/${id}/`, siteUrl).href,
+	codeRepository: data.githubUrl,
+	demoUrl: data.demoUrl,
+	year: data.year,
+	keywords: data.stack,
+	author: { name: AUTHOR_NAME, url: siteUrl.href },
+	image: screenshot && new URL(screenshot.src, siteUrl).href,
+	inProgress: data.inProgress,
+});
 ---
 
 <MainLayout title={data.title} description={data.description}>
+	<JsonLd slot="head" schema={projectSchema} />
 	<PageContainer as="article" width="prose" aria-labelledby="page-title" class="pt-10 lg:pt-14">
 		<Breadcrumbs
 			items={[
