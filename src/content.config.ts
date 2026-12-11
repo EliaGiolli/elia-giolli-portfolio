@@ -16,12 +16,11 @@ const projectsCollection = defineCollection({
         stack: z.array(z.string().min(1)).min(1),
         role: z.string().min(1),
         year: z.number().int().min(2020),
-        // The project page, in reading order: problem → solution → highlights → lessons.
-        problem: z.string().min(1),
-        solution: z.string().min(1),
-        highlights: z.array(z.string().min(1)).min(3).max(4),
+        // The project page, in reading order: what it does → highlights → lessons (paragraphs).
+        summary: z.array(z.string().min(1)).min(1).max(3),
+        highlights: z.array(z.string().min(1)).min(3).max(5),
         // "What I would do differently". Optional: only where there is a real story to tell.
-        lessons: z.string().min(1).optional(),
+        lessons: z.array(z.string().min(1)).optional(),
         githubUrl: z.url(),
         demoUrl: z.url().optional(),
         inProgress: z.boolean().default(false),
