@@ -29,30 +29,6 @@ const caseStudiesCollection = defineCollection({
     })
 });
 
-const blogCollection = defineCollection({
-    loader: glob({
-        pattern: "**/*.md",
-        base: './src/content/blog'
-    }),
-    schema: ({ image }) => z.object({
-        title: z.string(),
-        description: z.string().max(170),
-        pubDate: z.date(),
-        updatedDate: z.date().optional(),
-        author: z.string().default("Elia Giolli"),
-        tags: z.array(z.string()),
-        // The LinkedIn post this article was repurposed into, once published there.
-        linkedinUrl: z.url().optional(),
-        cover: image().optional(),
-        coverAlt: z.string().optional(),
-        draft: z.boolean().default(false),
-    }).refine((data) => !data.cover || Boolean(data.coverAlt?.trim()), {
-        error: "A cover image needs its coverAlt description",
-        path: ["coverAlt"],
-    })
-});
-
 export const collections = {
     caseStudies: caseStudiesCollection,
-    blog: blogCollection,
 }

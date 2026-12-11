@@ -1,13 +1,13 @@
 ---
 import { buildCanonicalUrl, buildPageTitle } from "../../helpers";
 import {
-	BLOG_NAME,
 	GOOGLE_SITE_VERIFICATION,
 	OG_IMAGE_HEIGHT,
 	OG_IMAGE_PATH,
 	OG_IMAGE_WIDTH,
 	SITE_DESCRIPTION,
 	SITE_LOCALE,
+	SITE_NAME,
 	SITE_TAGLINE,
 } from "../utils/constants";
 
@@ -24,7 +24,7 @@ export interface SeoProps {
 type Props = SeoProps;
 
 const {
-	title = `${BLOG_NAME} · ${SITE_TAGLINE}`,
+	title = `${SITE_NAME} · ${SITE_TAGLINE}`,
 	description = SITE_DESCRIPTION,
 	ogType = "website",
 	ogImage = OG_IMAGE_PATH,
@@ -33,7 +33,7 @@ const {
 	noindex = false,
 } = Astro.props;
 
-const pageTitle = buildPageTitle(title, BLOG_NAME);
+const pageTitle = buildPageTitle(title, SITE_NAME);
 // Falls back to the dev origin so `astro dev` never emits a canonical pointing at production.
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, siteUrl);
@@ -51,7 +51,6 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || GO
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={`${BLOG_NAME} · Blog`} href="/rss.xml" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,7 +63,7 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || GO
 {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
 
 <meta property="og:type" content={ogType} />
-<meta property="og:site_name" content={BLOG_NAME} />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content={SITE_LOCALE} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
@@ -72,7 +71,7 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || GO
 <meta property="og:image" content={ogImageUrl.href} />
 <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
 <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
-<meta property="og:image:alt" content={`${BLOG_NAME} · ${SITE_TAGLINE}`} />
+<meta property="og:image:alt" content={`${SITE_NAME} · ${SITE_TAGLINE}`} />
 {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 

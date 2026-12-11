@@ -3,10 +3,6 @@ import { existsInDist, indexablePages, loadPage, meta, readDist, SITE } from "./
 
 const EXPECTED_ROUTES = [
 	"/",
-	"/blog/",
-	"/blog/da-developer-a-seo-specialist/",
-	"/blog/search-console-quota-superata/",
-	"/blog/seo-tecnica-portfolio-astro/",
 	"/case-studies/",
 	"/case-studies/audit-seo-tecnico-portfolio/",
 	"/cv/",
@@ -20,6 +16,11 @@ describe("build output", () => {
 
 	it("generates the 404 page", () => {
 		expect(existsInDist("404.html")).toBe(true);
+	});
+
+	it("no longer ships the blog or its RSS feed", () => {
+		expect(existsInDist("blog/index.html")).toBe(false);
+		expect(existsInDist("rss.xml")).toBe(false);
 	});
 });
 
@@ -55,20 +56,6 @@ describe("sitemap", () => {
 	});
 });
 
-describe("RSS feed", () => {
-	const rss = readDist("rss.xml");
-
-	it("is declared in Italian", () => {
-		expect(rss).toContain("<language>it-IT</language>");
-	});
-
-	it("contains every published post with an absolute link", () => {
-		expect(rss).toContain(`<link>${SITE}/blog/da-developer-a-seo-specialist/</link>`);
-		expect(rss).toContain(`<link>${SITE}/blog/seo-tecnica-portfolio-astro/</link>`);
-		expect(rss).toContain(`<link>${SITE}/blog/search-console-quota-superata/</link>`);
-	});
-});
-
 describe.each(indexablePages.map((page) => [page.route, page] as const))("SEO head of %s", (route, page) => {
 	const { document } = page;
 	const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
@@ -100,9 +87,8 @@ describe.each(indexablePages.map((page) => [page.route, page] as const))("SEO he
 		expect(meta(document, 'meta[name="google-site-verification"]')).toBe("WrPrcSwf5ah2sfaoB0iRvxd8Qt-qN2BNTn0Rx32ibWM");
 	});
 
-	it("links the sitemap and the RSS feed", () => {
+	it("links the sitemap", () => {
 		expect(document.querySelector('link[rel="sitemap"]')?.getAttribute("href")).toBe("/sitemap-index.xml");
-		expect(document.querySelector('link[rel="alternate"][type="application/rss+xml"]')?.getAttribute("href")).toBe("/rss.xml");
 	});
 });
 

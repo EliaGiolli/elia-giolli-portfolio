@@ -23,35 +23,6 @@ export function buildPersonSchema(person: PersonSchemaInput): JsonLd {
 	};
 }
 
-interface BlogPostingSchemaInput {
-	title: string;
-	description: string;
-	author: string;
-	pubDate: Date;
-	updatedDate?: Date | undefined;
-	tags: string[];
-	url: string;
-	imageUrl: string;
-	siteUrl: string;
-}
-
-export function buildBlogPostingSchema(post: BlogPostingSchemaInput): JsonLd {
-	return {
-		"@context": "https://schema.org",
-		"@type": "BlogPosting",
-		headline: post.title,
-		description: post.description,
-		inLanguage: "it-IT",
-		datePublished: post.pubDate.toISOString(),
-		dateModified: (post.updatedDate ?? post.pubDate).toISOString(),
-		author: { "@type": "Person", name: post.author, url: post.siteUrl },
-		mainEntityOfPage: { "@type": "WebPage", "@id": post.url },
-		url: post.url,
-		image: post.imageUrl,
-		keywords: post.tags.join(", "),
-	};
-}
-
 interface BreadcrumbItem {
 	name: string;
 	url: string;

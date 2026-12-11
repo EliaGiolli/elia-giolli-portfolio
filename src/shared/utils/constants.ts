@@ -1,5 +1,5 @@
 export const AUTHOR_NAME = "Elia Giolli"
-export const BLOG_NAME = "Elia Giolli"
+export const SITE_NAME = "Elia Giolli"
 export const SITE_TAGLINE = "Da front-end developer a Technical SEO & Analytics specialist"
 export const JOB_TITLE = "Technical SEO & Analytics specialist"
 export const SITE_DESCRIPTION = "Elia Giolli: da front-end developer a Technical SEO & Analytics specialist. Core Web Vitals, HTML semantico, dati strutturati, Google Analytics 4 e Search Console."
@@ -17,7 +17,6 @@ export const GITHUB_URL = "https://github.com/EliaGiolli"
 export const NAV_LINKS = [
 	{ label: "Chi sono", href: "/#about" },
 	{ label: "Case study", href: "/case-studies/" },
-	{ label: "Blog", href: "/blog" },
 	{ label: "CV", href: "/cv/" },
 ] as const
 
@@ -27,7 +26,6 @@ export const CONTACT_LINK = { label: "Contatti", href: "/#contact" } as const
 export const HOME_SECTIONS = [
 	{ id: "about", label: "Chi sono" },
 	{ id: "case-studies", label: "Case study" },
-	{ id: "blog", label: "Blog" },
 	{ id: "skills", label: "Competenze" },
 	{ id: "certificates", label: "Certificati" },
 	{ id: "contact", label: "Contatti" },
@@ -40,7 +38,6 @@ export const SOCIAL_LINKS = [
 	{ label: "LinkedIn", href: LINKEDIN_URL },
 	{ label: "GitHub", href: GITHUB_URL },
 	{ label: "Email", href: `mailto:${CONTACT_EMAIL}` },
-	{ label: "RSS", href: "/rss.xml" },
 ] as const
 
 export const CONSENT_STORAGE_KEY = "analytics-consent"

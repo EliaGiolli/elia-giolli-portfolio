@@ -36,7 +36,7 @@ test.describe("first visit", () => {
 		await expect(banner(page)).toBeHidden();
 		expect(await storedConsent(page)).toBe("denied");
 
-		await page.goto("/blog/");
+		await page.goto("/case-studies/");
 		await expect(banner(page)).toBeHidden();
 		await page.waitForLoadState("networkidle");
 		expect(googleRequests).toHaveLength(0);

@@ -1,7 +1,7 @@
 ---
 import { externalLinkAttributes } from "../../helpers/links";
 import { ANALYTICS_ID } from "../utils/analytics";
-import { BLOG_NAME, CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_TAGLINE } from "../utils/constants";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_NAME, SITE_TAGLINE } from "../utils/constants";
 
 interface Props {
 	class?: string;
@@ -10,10 +10,8 @@ interface Props {
 const { class: extraClass } = Astro.props;
 const hasAnalytics = Boolean(ANALYTICS_ID);
 const links = [
-	{ label: "Blog", href: "/blog" },
 	{ label: "Case study", href: "/case-studies/" },
 	{ label: "CV", href: "/cv/" },
-	{ label: "RSS", href: "/rss.xml" },
 	{ label: "Email", href: `mailto:${CONTACT_EMAIL}` },
 	{ label: "LinkedIn", href: LINKEDIN_URL },
 	{ label: "GitHub", href: GITHUB_URL },
@@ -39,5 +37,5 @@ const linkClass = "inline-flex min-h-11 cursor-pointer items-center text-text-bo
 			)}
 		</ul>
 	</nav>
-	<p class="mt-4">&copy; {new Date().getFullYear()} {BLOG_NAME} · {SITE_TAGLINE}</p>
+	<p class="mt-4">&copy; {new Date().getFullYear()} {SITE_NAME} · {SITE_TAGLINE}</p>
 </footer>

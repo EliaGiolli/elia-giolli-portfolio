@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  // Production origin: canonical URLs, Open Graph, sitemap, robots.txt and the RSS feed
+  // Production origin: canonical URLs, Open Graph, sitemap and robots.txt
   // are all built from it. Update it if the site moves to a custom domain.
   site: "https://elia-giolli-portfolio.vercel.app",
 

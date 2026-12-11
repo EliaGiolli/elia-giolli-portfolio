@@ -3,7 +3,6 @@ import { getImage } from "astro:assets";
 import HomeLayout from "../core/layouts/HomeLayout.astro";
 import AboutSection from "../features/home/AboutSection.astro";
 import CaseStudiesSection from "../features/case-studies/CaseStudiesSection.astro";
-import LatestPostsSection from "../features/blog/LatestPostsSection.astro";
 import SkillsSection from "../features/skills/SkillsSection.astro";
 import CertificatesSection from "../features/certificates/CertificatesSection.astro";
 import ContactMe from "../features/contact/ContactMe.astro";
@@ -33,7 +32,6 @@ const personSchema = buildPersonSchema({
 	{/* Same order as HOME_SECTIONS: the index numbers follow it. */}
 	<AboutSection />
 	<CaseStudiesSection />
-	<LatestPostsSection />
 	<SkillsSection />
 	<CertificatesSection />
 	<ContactMe />

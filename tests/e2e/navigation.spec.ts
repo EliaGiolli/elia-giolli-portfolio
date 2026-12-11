@@ -24,18 +24,18 @@ test.describe("homepage index", () => {
 });
 
 test.describe("main navigation", () => {
-	test("opens the blog and marks it as the current page", async ({ page }) => {
+	test("opens the case studies and marks them as the current page", async ({ page }) => {
 		await page.goto("/privacy/");
 		const nav = page.getByRole("navigation", { name: "Navigazione principale" });
 
-		await nav.getByRole("link", { name: "Blog", exact: true }).click();
-		await expect(page).toHaveURL(/\/blog\/?$/);
-		await expect(page.getByRole("heading", { level: 1 })).toHaveText("SEO tecnica e analytics, spiegate da uno sviluppatore");
-		await expect(nav.getByRole("link", { name: "Blog", exact: true })).toHaveAttribute("aria-current", "page");
+		await nav.getByRole("link", { name: "Case study", exact: true }).click();
+		await expect(page).toHaveURL(/\/case-studies\/$/);
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Case study");
+		await expect(nav.getByRole("link", { name: "Case study", exact: true })).toHaveAttribute("aria-current", "page");
 	});
 
 	test("reaches a homepage section from another page", async ({ page }) => {
-		await page.goto("/blog/");
+		await page.goto("/case-studies/");
 
 		await page.getByRole("navigation", { name: "Navigazione principale" }).getByRole("link", { name: "Chi sono" }).click();
 		await expect(page).toHaveURL(/\/#about$/);
@@ -55,7 +55,7 @@ test.describe("mobile menu", () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 
 	test("opens, navigates and closes", async ({ page }) => {
-		await page.goto("/blog/");
+		await page.goto("/privacy/");
 		const toggle = page.getByRole("button", { name: "Apri il menu di navigazione" });
 		const menu = page.getByRole("navigation", { name: "Navigazione mobile" });
 
@@ -70,7 +70,7 @@ test.describe("mobile menu", () => {
 	});
 
 	test("closes with the Escape key", async ({ page }) => {
-		await page.goto("/blog/");
+		await page.goto("/case-studies/");
 		await page.getByRole("button", { name: "Apri il menu di navigazione" }).click();
 		const menu = page.getByRole("navigation", { name: "Navigazione mobile" });
 		await expect(menu).toBeVisible();
@@ -82,7 +82,7 @@ test.describe("mobile menu", () => {
 
 test.describe("keyboard access", () => {
 	test("the skip link is the first stop and jumps to the main content", async ({ page }) => {
-		await page.goto("/blog/");
+		await page.goto("/case-studies/");
 
 		await page.keyboard.press("Tab");
 		const skip = page.getByRole("link", { name: "Vai al contenuto principale" });
@@ -102,7 +102,7 @@ test.describe("404", () => {
 		expect(response?.status()).toBe(404);
 		await expect(page.getByRole("heading", { level: 1 })).toHaveText("404 · Pagina non trovata");
 
-		await page.getByRole("link", { name: "Vai al blog" }).click();
-		await expect(page).toHaveURL(/\/blog\/?$/);
+		await page.getByRole("link", { name: "Vai ai case study" }).click();
+		await expect(page).toHaveURL(/\/case-studies\/$/);
 	});
 });

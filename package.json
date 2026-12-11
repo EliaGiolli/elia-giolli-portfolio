@@ -21,7 +21,6 @@
   },
   "dependencies": {
     "@alpinejs/intersect": "^3.17.4",
-    "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
     "@emailjs/browser": "^4.4.1",
     "@tailwindcss/vite": "^4.3.3",
