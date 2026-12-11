@@ -11,23 +11,24 @@ Project conventions (docs to check first, design system, styling rules, Alpine o
 - Dev server: background mode as in AGENTS.md, on port 4321.
 - Before every commit: `npm run check` (`astro sync` + ESLint, `astro check`, unit tests).
 - `npm run lint` runs `astro sync` first: type-aware lint rules need the generated `astro:content` types.
-- Single unit test: `npx vitest run --project unit src/helpers/seo.test.ts` (add `-t "name"` to pick one case).
+- Single unit test: `npx vitest run --project unit src/shared/helpers/seo/seo.test.ts` (add `-t "name"` to pick one case).
 - Single integration file: `npx vitest run --project integration tests/integration/links.test.ts` (still builds the site first).
 - Single e2e spec: `npm run build` once, then `npx playwright test tests/e2e/navigation.spec.ts`. First run on a machine: `npx playwright install chromium`.
 
 ## Architecture
 
-Static Astro 7 site (no adapter), hosted on Vercel. `site` in `astro.config.mjs` is the origin for canonical URLs, Open Graph, sitemap, robots.txt and RSS.
+Static Astro 7 site (no adapter), hosted on Vercel. `site` in `astro.config.mjs` is the origin for canonical URLs, Open Graph, sitemap and robots.txt.
 
-- `src/pages/` holds thin routes; each section lives in `src/features/<section>/`; shared building blocks in `src/shared/` (`components/` for site chrome, `ui/` for small presentational pieces, `forms/`, `lib/`, `utils/constants.ts`); layouts in `src/core/layouts/`.
-- Pure logic goes in `src/helpers/` (re-exported from `index.ts`) with a `*.test.ts` next to each file. SEO tags (`seo.ts`), JSON-LD (`structuredData.ts`), consent/GA loading (`analyticsConsent.ts`) and the homepage index scroll math (`indexNav.ts`) all live there.
+- `src/pages/` holds thin routes; each section lives in `src/features/<section>/`; shared building blocks in `src/shared/` (`components/` for site chrome, `ui/` for small presentational pieces, `forms/`, `lib/`, `helpers/`); layouts in `src/core/layouts/`. Code, helpers and images used by a single feature stay in its folder (e.g. `features/projects/assets/`, `features/skills/inlineList.ts`).
+- Site configuration lives in `src/core/config/`: `site.ts` (name, URLs, GA4 ID, Search Console token, homepage sections), `analytics.ts`, and `i18n/` for the UI dictionary (`ui.ts`, phase 2). Tool configs (`astro.config.mjs`, `vitest.config.ts`, `playwright.config.ts`, `eslint.config.js`, `tsconfig.json`) stay in the root; `src/content.config.ts` has a fixed path.
+- Shared pure logic goes in `src/shared/helpers/`, grouped by topic (`seo/`, `navigation/`, `content/`, `analytics/`) and re-exported from `index.ts`, with a `*.test.ts` next to each file. SEO tags (`seo/seo.ts`), JSON-LD (`seo/structuredData.ts`), consent/GA loading (`analytics/analyticsConsent.ts`) and the homepage index scroll math (`navigation/indexNav.ts`) all live there.
 - Content collections (`src/content.config.ts`): `blog` and `caseStudies`, Markdown via the glob loader. Always list entries through `publishedEntries(entries, import.meta.env.DEV)`: drafts show in dev, never in the build, and entries come newest first. Case-study `metrics` must stay without a `value` until real data exists (the tile then shows a placeholder); never put estimated numbers there.
-- Alpine.js: `src/shared/lib/alpine.ts` is the single bootstrap. It registers every `Alpine.data(...)` component (`sectionIndex`, `cookieConsent`, ...) and calls `Alpine.start()`. Components import it from a `<script>`; the bundler evaluates it once. Register new Alpine components there and keep their logic in `helpers/`.
+- Alpine.js: `src/shared/lib/alpine.ts` is the single bootstrap. It registers every `Alpine.data(...)` component (`sectionIndex`, `cookieConsent`, ...) and calls `Alpine.start()`. Components import it from a `<script>`; the bundler evaluates it once. Register new Alpine components there and keep their logic in `shared/helpers/`.
 - Google Analytics loads only in production builds and only after cookie consent. That's why the integration and e2e suites test the production build: integration builds once in `tests/integration/setup/buildSite.ts` (forcing `NODE_ENV=production`), then parses every page in `dist/` with jsdom; e2e serves `dist/` on port 4329 (`tests/e2e/server.mjs`), and `tests/e2e/fixtures.ts` blocks all Google requests, so e2e specs must import `test` from that fixtures file.
-- Env vars (`.env.example`, typed in `src/env.d.ts`): EmailJS keys for the contact form (falls back to `mailto:` without them), and optional overrides of the GA4 ID and Search Console token in `constants.ts`.
+- Env vars (`.env.example`, typed in `src/env.d.ts`): EmailJS keys for the contact form (falls back to `mailto:` without them), and optional overrides of the GA4 ID and Search Console token in `core/config/site.ts`.
 
 ## Current state
 
 The code comes from an earlier Italian, SEO-focused prototype (layouts still use `lang="it"`, content is in Italian). The README says it's being repositioned as a front-end developer portfolio, with a projects collection, the new design, and EN/IT/ES/RU versions coming in later PRs. `docs/` (roadmap, positioning) and `docs/UI-rebrand/` are local, git-ignored reference material and may be missing from a checkout. If `docs/UI-rebrand/` is missing, the tokens in `src/styles/global.css` are the design reference.
 
-Work follows `docs/ROADMAP.md`, phase by phase; the next one is phase 2 (cleanup and repositioning). Phase 6 will add the `@astrojs/vercel` adapter (one on-demand route for an Astro Action with Turso and Resend) and remove EmailJS, so the "no adapter" and EmailJS notes above are temporary.
+Work follows `docs/ROADMAP.md`, phase by phase; the next one is phase 2 (cleanup and repositioning). Phase 7 will add the `@astrojs/vercel` adapter (one on-demand route for an Astro Action with Turso and Resend) and remove EmailJS, so the "no adapter" and EmailJS notes above are temporary.

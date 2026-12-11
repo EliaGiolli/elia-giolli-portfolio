@@ -1,9 +1,9 @@
 import Alpine from "alpinejs";
 import intersect from "@alpinejs/intersect";
 
-import { loadGoogleAnalytics, readConsent, saveConsent, type ConsentChoice } from "../../helpers/analyticsConsent";
-import { isScrolledToBottom } from "../../helpers/indexNav";
-import { CONSENT_STORAGE_KEY } from "../utils/constants";
+import { loadGoogleAnalytics, readConsent, saveConsent, type ConsentChoice } from "../helpers/analytics/analyticsConsent";
+import { isScrolledToBottom } from "../helpers/navigation/indexNav";
+import { CONSENT_STORAGE_KEY } from "../../core/config/site";
 
 // Every component imports this module; the bundler evaluates it once, so Alpine starts once.
 // x-intersect drives the active entry of the homepage index.

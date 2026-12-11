@@ -1,5 +1,5 @@
 ---
-import { buildCanonicalUrl, buildPageTitle } from "../../helpers";
+import { buildCanonicalUrl, buildPageTitle } from "../helpers";
 import {
 	GOOGLE_SITE_VERIFICATION,
 	OG_IMAGE_HEIGHT,
@@ -9,7 +9,7 @@ import {
 	SITE_LOCALE,
 	SITE_NAME,
 	SITE_TAGLINE,
-} from "../utils/constants";
+} from "../../core/config/site";
 
 export interface SeoProps {
 	title?: string;

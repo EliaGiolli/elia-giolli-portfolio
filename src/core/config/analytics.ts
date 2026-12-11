@@ -1,4 +1,4 @@
-import { GA_MEASUREMENT_ID } from "./constants";
+import { GA_MEASUREMENT_ID } from "./site";
 
 /**
  * The GA4 ID the site actually uses. Empty outside production builds, so visits from

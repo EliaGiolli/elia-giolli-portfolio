@@ -138,7 +138,7 @@ All four are MIT-licensed; commits and licenses are listed in [`.claude/skills/R
 
 ## Project structure
 
-Feature-based: each area of the site has its own folder, pure logic lives in `helpers/` (tested next to the code), shared UI in `shared/`.
+Feature-based: each area of the site has its own folder with the code, logic and images only it uses. Pure logic shared across features lives in `shared/helpers/` (tested next to the code), site configuration in `core/config/`.
 
 ```text
 ├── .claude/skills/         # agent skills (see above)
@@ -151,11 +151,13 @@ Feature-based: each area of the site has its own folder, pure logic lives in `he
 ├── src/
 │   ├── content/            # Markdown content
 │   ├── content.config.ts   # Zod schemas of the collections
-│   ├── core/layouts/
+│   ├── core/
+│   │   ├── config/         # site constants, analytics ID, i18n
+│   │   └── layouts/
 │   ├── features/           # one folder per site section
-│   ├── helpers/            # pure logic + *.test.ts
-│   ├── pages/              # routes, robots.txt, rss.xml
-│   ├── shared/             # components, ui, lib (Alpine bootstrap), utils
+│   ├── pages/              # routes, robots.txt
+│   ├── shared/             # components, ui, forms, lib (Alpine bootstrap)
+│   │   └── helpers/        # pure logic by topic + *.test.ts
 │   ├── styles/global.css   # Tailwind and design tokens
 │   └── env.d.ts            # types of the environment variables
 └── tests/                  # integration and e2e

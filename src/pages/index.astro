@@ -7,8 +7,8 @@ import SkillsSection from "../features/skills/SkillsSection.astro";
 import CertificatesSection from "../features/certificates/CertificatesSection.astro";
 import ContactMe from "../features/contact/ContactMe.astro";
 import JsonLd from "../shared/components/JsonLd.astro";
-import { buildPersonSchema } from "../helpers";
-import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION } from "../shared/utils/constants";
+import { buildPersonSchema } from "../shared/helpers";
+import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION } from "../core/config/site";
 import profilePhoto from "../features/home/assets/foto-elia.jpg";
 
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);

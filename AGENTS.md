@@ -30,7 +30,7 @@ Always prefer Alpine.js over vanilla JavaScript for browser interactivity.
 
 Create small components that follow the SoC and DRY principle (Separation of Concerns, Do not repeat yourself)
 
-Separate the UI from the logic: when you can, outsource business logic inside the /helpers folder
+Separate the UI from the logic: when you can, outsource business logic inside `src/shared/helpers/` (grouped by topic), or inside the feature folder when only one feature uses it
 
 ## Design system
 Always check @docs/UI-rebrand/design-system/DESIGN-SYSTEM.md before styling components: it is the source of truth for tone, colors, typography, layout, tokens and components.

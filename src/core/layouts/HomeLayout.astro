@@ -1,12 +1,12 @@
 ---
-import { buildIndexItems } from "../../helpers";
+import { buildIndexItems } from "../../shared/helpers";
 import BaseHead, { type SeoProps } from "../../shared/components/BaseHead.astro";
 import CookieConsent from "../../shared/components/CookieConsent.astro";
 import Footer from "../../shared/components/Footer.astro";
 import ProfileColumn from "../../shared/components/ProfileColumn.astro";
 import SkipLink from "../../shared/components/SkipLink.astro";
 import SmoothScroll from "../../shared/components/SmoothScroll.astro";
-import { AUTHOR_NAME, HOME_INTRO, HOME_SECTIONS, JOB_TITLE } from "../../shared/utils/constants";
+import { AUTHOR_NAME, HOME_INTRO, HOME_SECTIONS, JOB_TITLE } from "../config/site";
 import "../../styles/global.css";
 
 // The homepage is an index: a fixed left column (name, role, summary) and the sections scrolling
