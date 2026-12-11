@@ -1,6 +1,7 @@
 ---
 import Chip from "./Chip.astro";
 import { cn } from "../lib/cn";
+import { useTranslations } from "../helpers";
 
 interface Props {
 	tags: readonly string[];
@@ -8,7 +9,8 @@ interface Props {
 	class?: string;
 }
 
-const { tags, label = "Tag", class: extraClass } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const { tags, label = t("ui.tags"), class: extraClass } = Astro.props;
 const visibleTags = tags.map((tag) => tag.trim()).filter(Boolean);
 ---
 

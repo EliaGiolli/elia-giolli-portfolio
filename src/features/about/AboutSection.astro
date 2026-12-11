@@ -1,0 +1,30 @@
+---
+import HomeSection from "../../shared/components/layout/HomeSection.astro";
+import { useTranslations } from "../../shared/helpers";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<HomeSection id="about" label={t("section.about")}>
+	<div class="flex flex-col gap-[18px] text-lead [&_strong]:font-medium [&_strong]:text-text">
+		<p>
+			I'm a front-end developer working with <strong>Angular, React and Next.js</strong> in TypeScript. My most complete
+			projects are <strong>NexCoin</strong>, a Next.js app with authentication, a PostgreSQL database and a CI pipeline that
+			runs unit, integration and end-to-end tests, and <strong>Shelfspot</strong>, an Angular app where RxJS operators and
+			strict types shape the data coming from the OpenLibrary API.
+		</p>
+		<p>
+			<strong>Accessibility is where I start</strong>, not a final check: keyboard navigation, screen-reader text and contrast
+			are part of every component I write.
+		</p>
+		<p>
+			Before front-end I worked in <strong>IT support</strong> for the Volkswagen/MAN logistics network, and before that at
+			<strong>Pisa airport</strong>. Both taught me the same method: understand the problem before touching anything, see it
+			with the person who has it, write down what I found, and keep people informed until it's fixed. I bring it to every bug.
+		</p>
+		<p>
+			I have a degree in <strong>Foreign Languages</strong> and speak English, Russian, Spanish and German, so international
+			teams feel natural to me.
+		</p>
+	</div>
+</HomeSection>

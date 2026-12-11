@@ -2,9 +2,11 @@
 
 # Elia Giolli · Portfolio
 
-**Front-end Developer** · React · Next.js · Angular · TypeScript
+**Front-end Developer** · Angular · React · Next.js · TypeScript
 
-My portfolio: the projects I built with React, Next.js and Angular, presented on a framework-neutral site built with Astro.
+My portfolio: the projects I built with Angular, React and Next.js, presented on a framework-neutral site built with Astro.
+
+**[elia-giolli-portfolio.vercel.app](https://elia-giolli-portfolio.vercel.app/)**
 
 [![CI](https://github.com/EliaGiolli/elia-giolli-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/EliaGiolli/elia-giolli-portfolio/actions/workflows/ci.yml)
 
@@ -13,8 +15,8 @@ My portfolio: the projects I built with React, Next.js and Angular, presented on
 </div>
 
 > [!NOTE]
-> **Work in progress.** The repository starts from the code of an earlier Astro prototype (Italian, focused on technical SEO).
-> The front-end repositioning, the projects collection, the new design and the English / Italian / Spanish / Russian versions land in the next pull requests.
+> **Work in progress.** The site is in English and presents me as a front-end developer. The projects collection, the new design and the Italian / Spanish / Russian versions land in the next pull requests.
+> Two pages are still in Italian until then: `/cv` and `/privacy`.
 
 ---
 
@@ -22,6 +24,8 @@ My portfolio: the projects I built with React, Next.js and Angular, presented on
 
 - [Stack](#stack)
 - [Getting started](#getting-started)
+- [Environment variables](#environment-variables)
+- [Interface text](#interface-text)
 - [Quality checks and CI](#quality-checks-and-ci)
 - [Tests](#tests)
 - [Agent skills](#agent-skills)
@@ -36,6 +40,7 @@ My portfolio: the projects I built with React, Next.js and Angular, presented on
 | [Astro 7](https://astro.build/) | Static rendering, routing, content collections, image optimisation |
 | [Tailwind CSS 4](https://tailwindcss.com/) | Design tokens (`@theme` in `src/styles/global.css`) and utilities |
 | [Alpine.js](https://alpinejs.dev/) | The little interactivity the site needs (index, mobile menu, cookie banner) |
+| [EmailJS](https://www.emailjs.com/) | Sends the contact form; falls back to `mailto:` without keys |
 | TypeScript | Helpers, content schemas, component props: `strictest` mode |
 | [Vitest](https://vitest.dev/) + jsdom | Unit and integration tests |
 | [Playwright](https://playwright.dev/) | End-to-end tests on Chromium |
@@ -64,6 +69,37 @@ npx astro dev --background   # http://localhost:4321
 | `npm test` | Unit, integration and end-to-end tests |
 
 First time on a new machine: `npx playwright install chromium`.
+
+---
+
+## Environment variables
+
+Copy [`.env.example`](.env.example) to `.env`. Every variable is optional: the site builds and runs without them.
+
+| Variable | Used for |
+| --- | --- |
+| `PUBLIC_EMAILJS_SERVICE_ID` · `PUBLIC_EMAILJS_TEMPLATE_ID` · `PUBLIC_EMAILJS_PUBLIC_KEY` | Contact form. Without them the form opens the mail client (`mailto:`) |
+| `PUBLIC_GA_MEASUREMENT_ID` | Overrides the GA4 ID in `src/core/config/seo/site.ts` |
+| `PUBLIC_GOOGLE_SITE_VERIFICATION` | Overrides the Search Console token in the same file |
+
+Google Analytics loads only in production builds and only after the visitor accepts the cookie banner.
+
+---
+
+## Interface text
+
+Components never contain interface text. Every string lives in one dictionary, [`src/core/config/i18n/ui.ts`](src/core/config/i18n/ui.ts), and components read it with `useTranslations`:
+
+```astro
+---
+import { useTranslations } from "../../shared/helpers";
+const t = useTranslations(Astro.currentLocale);
+---
+<h2>{t("section.skills")}</h2>
+<p>{t("caseStudies.metricsOf", { title })}</p>
+```
+
+Only English exists for now. A missing key in another language falls back to English. Content (Markdown, `skills.ts`, `certificates.ts`) is not in the dictionary.
 
 ---
 
@@ -104,7 +140,7 @@ No `any`, no non-null assertions (`!`), no `@ts-expect-error` without a written 
 | --- | --- |
 | `npm run test:unit` | Helpers and utilities, in `*.test.ts` files next to the code they test |
 | `npm run test:integration` | One production build, then jsdom on every page: SEO tags, structured data, accessibility, links, content |
-| `npm run test:e2e` | Production build + Playwright on Chromium: navigation, mobile menu, keyboard access, cookie consent |
+| `npm run test:e2e` | Production build + Playwright on Chromium: navigation, mobile menu, keyboard access, cookie consent, contact form validation, 404 |
 
 ```text
 src/**/*.test.ts            # unit tests
@@ -138,7 +174,7 @@ All four are MIT-licensed; commits and licenses are listed in [`.claude/skills/R
 
 ## Project structure
 
-Feature-based: each area of the site has its own folder, pure logic lives in `helpers/` (tested next to the code), shared UI in `shared/`.
+Feature-based: each area of the site has its own folder with the code, logic and images only it uses. Pure logic shared across features lives in `shared/helpers/` (tested next to the code), site configuration in `core/config/`.
 
 ```text
 ├── .claude/skills/         # agent skills (see above)
@@ -149,13 +185,15 @@ Feature-based: each area of the site has its own folder, pure logic lives in `he
 ├── vitest.config.ts        # "unit" and "integration" projects
 ├── public/
 ├── src/
-│   ├── content/            # Markdown content
+│   ├── content/            # Markdown content (case studies)
 │   ├── content.config.ts   # Zod schemas of the collections
-│   ├── core/layouts/
-│   ├── features/           # one folder per site section
-│   ├── helpers/            # pure logic + *.test.ts
-│   ├── pages/              # routes, robots.txt, rss.xml
-│   ├── shared/             # components, ui, lib (Alpine bootstrap), utils
+│   ├── core/
+│   │   ├── config/         # seo/ (site constants, analytics ID), i18n/ (UI dictionary)
+│   │   └── layouts/
+│   ├── features/           # one folder per site section: about, case-studies, certificates, contact, cv, projects, skills
+│   ├── pages/              # routes, robots.txt
+│   ├── shared/             # components (layout, navigation, profile, seo), ui, lib (Alpine bootstrap, class merging)
+│   │   └── helpers/        # pure logic by topic + *.test.ts
 │   ├── styles/global.css   # Tailwind and design tokens
 │   └── env.d.ts            # types of the environment variables
 └── tests/                  # integration and e2e

@@ -30,7 +30,7 @@ Always prefer Alpine.js over vanilla JavaScript for browser interactivity.
 
 Create small components that follow the SoC and DRY principle (Separation of Concerns, Do not repeat yourself)
 
-Separate the UI from the logic: when you can, outsource business logic inside the /helpers folder
+Separate the UI from the logic: when you can, outsource business logic inside `src/shared/helpers/` (grouped by topic), or inside the feature folder when only one feature uses it
 
 ## Design system
 Always check @docs/UI-rebrand/design-system/DESIGN-SYSTEM.md before styling components: it is the source of truth for tone, colors, typography, layout, tokens and components.
@@ -38,7 +38,7 @@ The folder is local reference material (git-ignored): the tokens used by the sit
 
 For the layout of a page or a component, look at the boards in `docs/UI-rebrand/design-canvas/` (start from its `README.md`). For any text on the site (hero, About, projects, experience, contact), use `docs/MARKETING-POSITIONING.md`: don't write copy from scratch and never invent data. Both are local and git-ignored, like the design system.
 
-Never write custom CSS classes in `src/styles/global.css`. Tailwind v4 is configured in CSS (there is no `tailwind.config.js`): tokens go in `@theme`, plugins in `@plugin`, new variants in `@custom-variant`, element defaults in `@layer base`. Everything else is utilities in the components; long-form Markdown uses the Typography plugin through `src/shared/components/Prose.astro`.
+Never write custom CSS classes in `src/styles/global.css`. Tailwind v4 is configured in CSS (there is no `tailwind.config.js`): tokens go in `@theme`, plugins in `@plugin`, new variants in `@custom-variant`, element defaults in `@layer base`. Everything else is utilities in the components; long-form Markdown uses the Typography plugin through `src/shared/components/layout/Prose.astro`.
 
 ## Typography
 - font-sans - Figtree (all text)

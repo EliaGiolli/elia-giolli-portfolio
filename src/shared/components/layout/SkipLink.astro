@@ -1,0 +1,12 @@
+---
+import { useTranslations } from "../../helpers";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<a
+	href="#main-content"
+	class="sr-only z-100 rounded-pill bg-accent px-5 py-3 font-bold text-bg focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+>
+	{t("nav.skipLink")}
+</a>

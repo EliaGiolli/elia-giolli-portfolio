@@ -3,11 +3,13 @@ export interface SkillGroup {
 	items: readonly string[];
 }
 
-// Tool and role names stay in English: they are the keywords recruiters search for.
+// Front-end groups first, stack in the order used everywhere (Angular · React · Next.js · TypeScript).
+// SEO is a quality of the work, not a role: it sits with accessibility and performance, last. No analytics.
+// Names come from the marketing note and from what this repo and the projects really use.
 export const skillGroups: readonly SkillGroup[] = [
-	{ title: "Technical SEO", items: ["Core Web Vitals", "HTML semantico", "Schema.org", "Sitemap e robots.txt"] },
-	{ title: "Web analytics", items: ["Google Analytics 4", "Google Search Console", "Consent Mode"] },
-	{ title: "Digital marketing", items: ["Inbound marketing", "SEO on-page", "certificazioni HubSpot Academy e Semrush Academy"] },
-	{ title: "Sviluppo front-end", items: ["HTML", "CSS", "JavaScript", "Astro", "Tailwind CSS"] },
-	{ title: "Reti e sicurezza", items: ["Cisco Networking Academy: Networking, Cybersecurity, Network Support and Security"] },
+	{ title: "Front-end stack", items: ["Angular", "React", "Next.js", "TypeScript"] },
+	{ title: "Web platform", items: ["HTML", "CSS", "Tailwind CSS", "Astro"] },
+	{ title: "State and data", items: ["RxJS", "Signals", "NgRx Signal Store", "Zod"] },
+	{ title: "Testing", items: ["Unit, integration and end-to-end tests", "Vitest", "Playwright", "CI on every pull request"] },
+	{ title: "Quality built in", items: ["Accessibility (WCAG)", "Semantic HTML", "Core Web Vitals", "Technical SEO"] },
 ];

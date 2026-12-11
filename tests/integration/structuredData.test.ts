@@ -24,12 +24,15 @@ describe("homepage Person", () => {
 
 	it("describes Elia with the clean job title", () => {
 		expect(person?.name).toBe("Elia Giolli");
-		expect(person?.jobTitle).toBe("Technical SEO & Analytics specialist");
+		expect(person?.jobTitle).toBe("Front-end Developer");
 	});
 
-	it("points to the site and an absolute photo", () => {
+	it("points to the site", () => {
 		expect(person?.url).toBe(`${SITE}/`);
-		expect(person?.image).toMatch(new RegExp(`^${SITE}/_astro/.+\\.jpg$`));
+	});
+
+	it("lists the front-end skills, stack first", () => {
+		expect(person?.knowsAbout).toEqual(["Angular", "React", "Next.js", "TypeScript", "Accessibility", "Testing"]);
 	});
 
 	it("links the LinkedIn and GitHub profiles", () => {
@@ -38,29 +41,7 @@ describe("homepage Person", () => {
 });
 
 describe.each([
-	["/blog/da-developer-a-seo-specialist/", "Da front-end developer a SEO specialist: perché il codice è un vantaggio"],
-	["/blog/seo-tecnica-portfolio-astro/", "SEO tecnica in pratica: come ho preparato il mio sito per Google"],
-])("BlogPosting on %s", (route, headline) => {
-	const post = byType(route, "BlogPosting");
-
-	it("matches the article headline and its own URL", () => {
-		expect(post?.headline).toBe(headline);
-		expect(post?.url).toBe(`${SITE}${route}`);
-		expect(post?.mainEntityOfPage).toEqual({ "@type": "WebPage", "@id": `${SITE}${route}` });
-	});
-
-	it("has publication dates and an author", () => {
-		expect(post?.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-		expect(post?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-		expect(post?.author).toMatchObject({ "@type": "Person", name: "Elia Giolli" });
-	});
-});
-
-describe.each([
-	["/blog/", ["Home", "Blog"]],
-	["/blog/seo-tecnica-portfolio-astro/", ["Home", "Blog", "SEO tecnica in pratica: come ho preparato il mio sito per Google"]],
 	["/case-studies/", ["Home", "Case studies"]],
-	["/case-studies/audit-seo-tecnico-portfolio/", ["Home", "Case studies", "Audit SEO tecnico del mio portfolio"]],
 	["/privacy/", ["Home", "Privacy e cookie"]],
 ])("BreadcrumbList on %s", (route, names) => {
 	const breadcrumb = byType(route, "BreadcrumbList");
@@ -77,7 +58,7 @@ describe.each([
 
 	it("matches the visible breadcrumbs", () => {
 		// The crumb name lives in the link (or in the current page span); the separator is decorative.
-		const visible = [...loadPage(route).document.querySelectorAll('nav[aria-label="Percorso"] li')].map((li) =>
+		const visible = [...loadPage(route).document.querySelectorAll('nav[aria-label="Breadcrumb"] li')].map((li) =>
 			li.querySelector("a, [aria-current]")?.textContent.trim(),
 		);
 

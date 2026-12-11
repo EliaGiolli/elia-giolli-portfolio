@@ -1,6 +1,7 @@
 ---
 import ListCard from "../../shared/ui/ListCard.astro";
 import ListCardList from "../../shared/ui/ListCardList.astro";
+import { useTranslations } from "../../shared/helpers";
 
 interface Props {
 	challenge: string;
@@ -9,15 +10,16 @@ interface Props {
 }
 
 const { challenge, approach, result } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
 
 const steps = [
-	{ num: "01", label: "Sfida", copy: challenge },
-	{ num: "02", label: "Approccio", copy: approach },
-	{ num: "03", label: "Risultato", copy: result },
+	{ num: "01", label: t("caseStudies.challenge"), copy: challenge },
+	{ num: "02", label: t("caseStudies.approach"), copy: approach },
+	{ num: "03", label: t("caseStudies.result"), copy: result },
 ];
 ---
 
-<ListCardList label="Il case study in tre passaggi">
+<ListCardList label={t("caseStudies.stepsLabel")}>
 	{steps.map((step) => (
 		<ListCard meta={step.num} title={step.label} description={step.copy} headingLevel="h2" />
 	))}

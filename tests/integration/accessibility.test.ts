@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { pages } from "./utils/dist";
 
 describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML of %s", (route, { document }) => {
-	it("is declared in Italian", () => {
-		expect(document.documentElement.getAttribute("lang")).toBe("it");
+	it("is declared in English, except the pages still written only in Italian", () => {
+		const italianOnly = ["/privacy/", "/cv/"];
+
+		expect(document.documentElement.getAttribute("lang")).toBe(italianOnly.includes(route) ? "it" : "en");
 	});
 
 	it("has exactly one h1 and one main landmark", () => {
@@ -14,7 +16,7 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 	it("starts with a skip link that targets the main content", () => {
 		const skip = document.querySelector('a[href="#main-content"]');
 
-		expect(skip?.textContent.trim()).toBe("Vai al contenuto principale");
+		expect(skip?.textContent.trim()).toBe("Skip to main content");
 		expect(document.getElementById("main-content")?.tagName).toBe("MAIN");
 	});
 
@@ -68,9 +70,9 @@ describe.each(pages.map((page) => [page.route, page] as const))("semantic HTML o
 });
 
 describe("navigation", () => {
-	it("marks the blog link as the current page on blog routes", () => {
-		const blog = pages.find((page) => page.route === "/blog/seo-tecnica-portfolio-astro/");
-		const link = blog?.document.querySelector('nav[aria-label="Navigazione principale"] a[href="/blog"]');
+	it("marks the case studies link as the current page on the case studies route", () => {
+		const caseStudies = pages.find((page) => page.route === "/case-studies/");
+		const link = caseStudies?.document.querySelector('nav[aria-label="Main navigation"] a[href="/case-studies/"]');
 
 		expect(link?.getAttribute("aria-current")).toBe("page");
 	});

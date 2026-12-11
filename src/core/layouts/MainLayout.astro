@@ -1,19 +1,23 @@
 ---
-import BaseHead, { type SeoProps } from "../../shared/components/BaseHead.astro";
-import CookieConsent from "../../shared/components/CookieConsent.astro";
-import Footer from "../../shared/components/Footer.astro";
-import Navbar from "../../shared/components/Navbar.astro";
-import PageContainer from "../../shared/components/PageContainer.astro";
-import SkipLink from "../../shared/components/SkipLink.astro";
-import SmoothScroll from "../../shared/components/SmoothScroll.astro";
+import BaseHead, { type SeoProps } from "../../shared/components/seo/BaseHead.astro";
+import CookieConsent from "../../shared/components/layout/CookieConsent.astro";
+import Footer from "../../shared/components/layout/Footer.astro";
+import Navbar from "../../shared/components/navigation/Navbar.astro";
+import PageContainer from "../../shared/components/layout/PageContainer.astro";
+import SkipLink from "../../shared/components/layout/SkipLink.astro";
+import SmoothScroll from "../../shared/components/layout/SmoothScroll.astro";
 import "../../styles/global.css";
 
-type Props = SeoProps;
+// English is the site language; a page whose body is still only in Italian (the privacy notice)
+// says so, so screen readers pronounce it correctly.
+type Props = SeoProps & { lang?: "en" | "it" };
+
+const { lang = "en", ...seo } = Astro.props;
 ---
 
-<html lang="it" class="scroll-pt-22 scroll-smooth bg-bg motion-reduce:scroll-auto">
+<html lang={lang} class="scroll-pt-22 scroll-smooth bg-bg motion-reduce:scroll-auto">
 	<head>
-		<BaseHead {...Astro.props} />
+		<BaseHead {...seo} />
 		<slot name="head" />
 	</head>
 	<body class="flex min-h-screen flex-col bg-bg text-text-body">

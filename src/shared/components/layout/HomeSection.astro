@@ -1,0 +1,26 @@
+---
+import SectionLabel from "../../ui/SectionLabel.astro";
+
+// One homepage section: anchor, h2 (SectionLabel) and the x-intersect hook that moves the index.
+// Must sit inside the sectionIndex scope of HomeLayout.
+interface Props {
+	id: string;
+	label: string;
+}
+
+const { id, label } = Astro.props;
+const titleId = `${id}-title`;
+// The % and the leading dashes in the modifiers are valid HTML but not a valid JSX attribute name,
+// so linters and formatters can't parse it written inline: spread it from an object instead.
+const intersectHook = { "x-intersect:enter.margin.-30%.0px.-65%.0px": `enter('${id}')` };
+---
+
+<section
+	id={id}
+	aria-labelledby={titleId}
+	class="mb-24 last:mb-0 lg:mb-30 lg:last:mb-0"
+	{...intersectHook}
+>
+	<SectionLabel id={titleId} label={label} />
+	<slot />
+</section>

@@ -1,0 +1,43 @@
+---
+import { useTranslations } from "../../helpers";
+import { externalLinkAttributes } from "../../helpers/navigation/links";
+import { ANALYTICS_ID } from "../../../core/config/seo/analytics";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, REPO_URL, SITE_NAME, SITE_TAGLINE } from "../../../core/config/seo/site";
+
+interface Props {
+	class?: string;
+}
+
+const { class: extraClass } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const hasAnalytics = Boolean(ANALYTICS_ID);
+const links = [
+	{ label: t("nav.caseStudies"), href: "/case-studies/" },
+	{ label: t("nav.cv"), href: "/cv/" },
+	{ label: t("social.email"), href: `mailto:${CONTACT_EMAIL}` },
+	{ label: t("social.linkedin"), href: LINKEDIN_URL },
+	{ label: t("social.github"), href: GITHUB_URL },
+	{ label: t("footer.privacy"), href: "/privacy" },
+];
+const linkClass = "inline-flex min-h-11 cursor-pointer items-center text-text-body transition-colors duration-200 hover:text-accent";
+---
+
+<footer class:list={["text-small text-text-muted print:hidden", extraClass]}>
+	<p class="max-w-[460px]">
+		{t("footer.credits")}{" "}
+		<a class="font-medium text-text-body underline underline-offset-4 transition-colors duration-200 hover:text-accent" href={REPO_URL} {...externalLinkAttributes(REPO_URL)}>{t("footer.code")}<span class="sr-only"> {t("link.newTab")}</span></a>
+	</p>
+	<nav class="mt-4" aria-label={t("footer.links")}>
+		<ul class="flex list-none flex-wrap gap-x-5 p-0">
+			{links.map((link) => (
+				<li><a class={linkClass} href={link.href} {...externalLinkAttributes(link.href)}>{link.label}</a></li>
+			))}
+			{hasAnalytics && (
+				<li>
+					<button type="button" class={linkClass} x-data x-on:click="$dispatch('open-cookie-preferences')">{t("footer.cookiePreferences")}</button>
+				</li>
+			)}
+		</ul>
+	</nav>
+	<p class="mt-4">&copy; {new Date().getFullYear()} {SITE_NAME} · {SITE_TAGLINE}</p>
+</footer>

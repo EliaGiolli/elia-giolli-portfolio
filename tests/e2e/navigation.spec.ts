@@ -5,13 +5,13 @@ test.describe("homepage index", () => {
 
 	test("jumps to each section and marks its entry as current", async ({ page }) => {
 		await page.goto("/");
-		const index = page.getByRole("navigation", { name: "Indice" });
+		const index = page.getByRole("navigation", { name: "Index" });
 
 		for (const [label, id] of [
-			["Case study", "case-studies"],
-			["Competenze", "skills"],
-			["Contatti", "contact"],
-			["Chi sono", "about"],
+			["Case studies", "case-studies"],
+			["Skills", "skills"],
+			["Contact", "contact"],
+			["About", "about"],
 		] as const) {
 			const entry = index.getByRole("link", { name: label });
 			await entry.click();
@@ -24,20 +24,20 @@ test.describe("homepage index", () => {
 });
 
 test.describe("main navigation", () => {
-	test("opens the blog and marks it as the current page", async ({ page }) => {
+	test("opens the case studies and marks them as the current page", async ({ page }) => {
 		await page.goto("/privacy/");
-		const nav = page.getByRole("navigation", { name: "Navigazione principale" });
+		const nav = page.getByRole("navigation", { name: "Main navigation" });
 
-		await nav.getByRole("link", { name: "Blog", exact: true }).click();
-		await expect(page).toHaveURL(/\/blog\/?$/);
-		await expect(page.getByRole("heading", { level: 1 })).toHaveText("SEO tecnica e analytics, spiegate da uno sviluppatore");
-		await expect(nav.getByRole("link", { name: "Blog", exact: true })).toHaveAttribute("aria-current", "page");
+		await nav.getByRole("link", { name: "Case studies", exact: true }).click();
+		await expect(page).toHaveURL(/\/case-studies\/$/);
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Case studies");
+		await expect(nav.getByRole("link", { name: "Case studies", exact: true })).toHaveAttribute("aria-current", "page");
 	});
 
 	test("reaches a homepage section from another page", async ({ page }) => {
-		await page.goto("/blog/");
+		await page.goto("/case-studies/");
 
-		await page.getByRole("navigation", { name: "Navigazione principale" }).getByRole("link", { name: "Chi sono" }).click();
+		await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "About" }).click();
 		await expect(page).toHaveURL(/\/#about$/);
 		await expect(page.locator("#about")).toBeInViewport();
 	});
@@ -55,24 +55,24 @@ test.describe("mobile menu", () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 
 	test("opens, navigates and closes", async ({ page }) => {
-		await page.goto("/blog/");
-		const toggle = page.getByRole("button", { name: "Apri il menu di navigazione" });
-		const menu = page.getByRole("navigation", { name: "Navigazione mobile" });
+		await page.goto("/privacy/");
+		const toggle = page.getByRole("button", { name: "Open the navigation menu" });
+		const menu = page.getByRole("navigation", { name: "Mobile navigation" });
 
 		await expect(menu).toBeHidden();
 		await toggle.click();
 		await expect(toggle).toHaveAttribute("aria-expanded", "true");
 		await expect(menu).toBeVisible();
 
-		await menu.getByRole("link", { name: "Case study" }).click();
+		await menu.getByRole("link", { name: "Case studies" }).click();
 		await expect(page).toHaveURL(/\/case-studies\/$/);
 		await expect(menu).toBeHidden();
 	});
 
 	test("closes with the Escape key", async ({ page }) => {
-		await page.goto("/blog/");
-		await page.getByRole("button", { name: "Apri il menu di navigazione" }).click();
-		const menu = page.getByRole("navigation", { name: "Navigazione mobile" });
+		await page.goto("/case-studies/");
+		await page.getByRole("button", { name: "Open the navigation menu" }).click();
+		const menu = page.getByRole("navigation", { name: "Mobile navigation" });
 		await expect(menu).toBeVisible();
 
 		await page.keyboard.press("Escape");
@@ -82,10 +82,10 @@ test.describe("mobile menu", () => {
 
 test.describe("keyboard access", () => {
 	test("the skip link is the first stop and jumps to the main content", async ({ page }) => {
-		await page.goto("/blog/");
+		await page.goto("/case-studies/");
 
 		await page.keyboard.press("Tab");
-		const skip = page.getByRole("link", { name: "Vai al contenuto principale" });
+		const skip = page.getByRole("link", { name: "Skip to main content" });
 		await expect(skip).toBeFocused();
 		await expect(skip).toBeVisible();
 
@@ -97,12 +97,12 @@ test.describe("keyboard access", () => {
 
 test.describe("404", () => {
 	test("answers an unknown URL with the not-found page", async ({ page }) => {
-		const response = await page.goto("/questa-pagina-non-esiste/");
+		const response = await page.goto("/this-page-does-not-exist/");
 
 		expect(response?.status()).toBe(404);
-		await expect(page.getByRole("heading", { level: 1 })).toHaveText("404 · Pagina non trovata");
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText("404 · Page not found");
 
-		await page.getByRole("link", { name: "Vai al blog" }).click();
-		await expect(page).toHaveURL(/\/blog\/?$/);
+		await page.getByRole("link", { name: "Go to the case studies" }).click();
+		await expect(page).toHaveURL(/\/case-studies\/$/);
 	});
 });

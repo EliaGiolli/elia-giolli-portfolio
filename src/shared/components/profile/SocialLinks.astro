@@ -1,0 +1,29 @@
+---
+import { useTranslations } from "../../helpers";
+import { externalLinkAttributes, isExternalUrl } from "../../helpers/navigation/links";
+import { SOCIAL_LINKS } from "../../../core/config/seo/site";
+
+// Text links, not logos: "LinkedIn ↗", "GitHub ↗", "Email".
+interface Props {
+	label?: string;
+	class?: string;
+}
+
+const t = useTranslations(Astro.currentLocale);
+const { label = t("social.label"), class: extraClass } = Astro.props;
+---
+
+<ul class:list={["flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[15px] font-medium", extraClass]} aria-label={label}>
+	{SOCIAL_LINKS.map((link) => {
+		const external = isExternalUrl(link.href);
+		return (
+			<li>
+				<a href={link.href} class="inline-flex min-h-11 items-center gap-1 text-text transition-colors duration-200 hover:text-accent" {...externalLinkAttributes(link.href)}>
+					{t(link.key)}
+					{external && <span aria-hidden="true">↗</span>}
+					{external && <span class="sr-only">{t("link.newTab")}</span>}
+				</a>
+			</li>
+		);
+	})}
+</ul>

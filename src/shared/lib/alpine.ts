@@ -1,9 +1,9 @@
 import Alpine from "alpinejs";
 import intersect from "@alpinejs/intersect";
 
-import { loadGoogleAnalytics, readConsent, saveConsent, type ConsentChoice } from "../../helpers/analyticsConsent";
-import { isScrolledToBottom } from "../../helpers/indexNav";
-import { CONSENT_STORAGE_KEY } from "../utils/constants";
+import { loadGoogleAnalytics, readConsent, saveConsent, type ConsentChoice } from "../helpers/analytics/analyticsConsent";
+import { isScrolledToBottom } from "../helpers/navigation/indexNav";
+import { CONSENT_STORAGE_KEY } from "../../core/config/seo/site";
 
 // Every component imports this module; the bundler evaluates it once, so Alpine starts once.
 // x-intersect drives the active entry of the homepage index.
@@ -68,7 +68,7 @@ Alpine.data("cookieConsent", (measurementId: string) => ({
 		const stored = readConsent(CONSENT_STORAGE_KEY);
 		if (stored === "granted") loadGoogleAnalytics(measurementId);
 		this.visible = stored === null;
-		// The footer "Preferenze cookie" link reopens the banner.
+		// The footer "Cookie preferences" link reopens the banner.
 		window.addEventListener("open-cookie-preferences", () => (this.visible = true));
 	},
 
@@ -77,7 +77,7 @@ Alpine.data("cookieConsent", (measurementId: string) => ({
 		if (choice === "granted") {
 			loadGoogleAnalytics(measurementId);
 		} else {
-			// Revoking after an earlier "Accetta": GA stops storing data from now on.
+			// Revoking after an earlier "Accept": GA stops storing data from now on.
 			window.gtag?.("consent", "update", { analytics_storage: "denied" });
 		}
 		this.visible = false;

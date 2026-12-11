@@ -1,29 +1,24 @@
 ---
-import { getImage } from "astro:assets";
 import HomeLayout from "../core/layouts/HomeLayout.astro";
-import AboutSection from "../features/home/AboutSection.astro";
+import AboutSection from "../features/about/AboutSection.astro";
 import CaseStudiesSection from "../features/case-studies/CaseStudiesSection.astro";
-import LatestPostsSection from "../features/blog/LatestPostsSection.astro";
 import SkillsSection from "../features/skills/SkillsSection.astro";
 import CertificatesSection from "../features/certificates/CertificatesSection.astro";
 import ContactMe from "../features/contact/ContactMe.astro";
-import JsonLd from "../shared/components/JsonLd.astro";
-import { buildPersonSchema } from "../helpers";
-import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL, SITE_DESCRIPTION } from "../shared/utils/constants";
-import profilePhoto from "../features/home/assets/foto-elia.jpg";
+import JsonLd from "../shared/components/seo/JsonLd.astro";
+import { buildPersonSchema, useTranslations } from "../shared/helpers";
+import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL } from "../core/config/seo/site";
 
+const t = useTranslations(Astro.currentLocale);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
-// The photo is not on the page any more: it stays as the Person image for search engines.
-const photo = await getImage({ src: profilePhoto, width: 400, format: "jpg" });
 
 const personSchema = buildPersonSchema({
 	name: AUTHOR_NAME,
 	jobTitle: JOB_TITLE,
-	description: SITE_DESCRIPTION,
+	description: t("meta.description"),
 	url: siteUrl.href,
-	image: new URL(photo.src, siteUrl).href,
 	sameAs: [LINKEDIN_URL, GITHUB_URL],
-	knowsAbout: ["Technical SEO", "Core Web Vitals", "Schema.org", "Google Analytics 4", "Google Search Console", "Front-end development", "Digital marketing"],
+	knowsAbout: ["Angular", "React", "Next.js", "TypeScript", "Accessibility", "Testing"],
 });
 ---
 
@@ -33,7 +28,6 @@ const personSchema = buildPersonSchema({
 	{/* Same order as HOME_SECTIONS: the index numbers follow it. */}
 	<AboutSection />
 	<CaseStudiesSection />
-	<LatestPostsSection />
 	<SkillsSection />
 	<CertificatesSection />
 	<ContactMe />

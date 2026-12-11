@@ -6,7 +6,7 @@ export const distDir = resolve(import.meta.dirname, "../../../dist");
 export const SITE = "https://elia-giolli-portfolio.vercel.app";
 
 export interface Page {
-	/** Route as a visitor sees it: "/", "/blog/", "/404.html". */
+	/** Route as a visitor sees it: "/", "/case-studies/", "/404.html". */
 	route: string;
 	document: Document;
 	html: string;

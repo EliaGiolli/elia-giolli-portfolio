@@ -1,12 +1,14 @@
 ---
 import { getImage } from "astro:assets";
+import { useTranslations } from "../../shared/helpers";
 import ListCard from "../../shared/ui/ListCard.astro";
 import ListCardList from "../../shared/ui/ListCardList.astro";
-import HomeSection from "../home/HomeSection.astro";
+import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import { certificates } from "./certificates";
 
 // The title opens the official verification page when there is one, otherwise the optimized
 // image of the certificate: either way the claim comes with its proof.
+const t = useTranslations(Astro.currentLocale);
 const entries = await Promise.all(
 	certificates.map(async (certificate) => ({
 		certificate,
@@ -15,7 +17,7 @@ const entries = await Promise.all(
 );
 ---
 
-<HomeSection id="certificates" label="Certificati">
+<HomeSection id="certificates" label={t("section.certificates")}>
 	<ListCardList>
 		{entries.map(({ certificate, href }) => (
 			<ListCard meta={certificate.provider} title={certificate.title} href={href} description={certificate.copy} tags={[certificate.status]}>
