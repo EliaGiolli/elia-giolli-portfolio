@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBreadcrumbSchema, buildPersonSchema } from "./structuredData";
+import { buildBreadcrumbSchema, buildPersonSchema, buildProjectSchema } from "./structuredData";
 
 describe("buildPersonSchema", () => {
 	const person = {
@@ -45,3 +45,52 @@ describe("buildBreadcrumbSchema", () => {
 		expect(buildBreadcrumbSchema([]).itemListElement).toEqual([]);
 	});
 });
+
+describe("buildProjectSchema", () => {
+	const project = {
+		name: "NexCoin",
+		description: "A crypto market dashboard.",
+		url: "https://example.test/projects/nexcoin/",
+		codeRepository: "https://github.com/EliaGiolli/dashboard-crypto-next",
+		year: 2026,
+		keywords: ["Next.js 16", "TypeScript"],
+		author: { name: "Elia Giolli", url: "https://example.test/" },
+	};
+
+	it("describes the code as SoftwareSourceCode by its author", () => {
+		const schema = buildProjectSchema(project);
+
+		expect(schema).toMatchObject({
+			"@context": "https://schema.org",
+			"@type": "SoftwareSourceCode",
+			name: "NexCoin",
+			url: "https://example.test/projects/nexcoin/",
+			codeRepository: "https://github.com/EliaGiolli/dashboard-crypto-next",
+			dateCreated: "2026",
+			keywords: ["Next.js 16", "TypeScript"],
+			author: { "@type": "Person", name: "Elia Giolli", url: "https://example.test/" },
+		});
+	});
+
+	it("leaves out the demo, the image and the status when there are none", () => {
+		const schema = buildProjectSchema(project);
+
+		expect(schema).not.toHaveProperty("targetProduct");
+		expect(schema).not.toHaveProperty("image");
+		expect(schema).not.toHaveProperty("creativeWorkStatus");
+	});
+
+	it("adds the live demo as a WebApplication, the screenshot and the work-in-progress status", () => {
+		const schema = buildProjectSchema({
+			...project,
+			demoUrl: "https://dashboard-crypto-next.vercel.app",
+			image: "https://example.test/_astro/nexcoin.png",
+			inProgress: true,
+		});
+
+		expect(schema.targetProduct).toEqual({ "@type": "WebApplication", name: "NexCoin", url: "https://dashboard-crypto-next.vercel.app" });
+		expect(schema.image).toBe("https://example.test/_astro/nexcoin.png");
+		expect(schema.creativeWorkStatus).toBe("In progress");
+	});
+});
+

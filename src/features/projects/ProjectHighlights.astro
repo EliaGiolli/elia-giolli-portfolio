@@ -1,0 +1,17 @@
+---
+// The technical highlights of a project, numbered 01, 02, ... like the homepage index.
+interface Props {
+	highlights: readonly string[];
+}
+
+const { highlights } = Astro.props;
+---
+
+<ol class="flex list-none flex-col gap-5 p-0">
+	{highlights.map((highlight, index) => (
+		<li class="flex gap-5">
+			<span aria-hidden="true" class="w-6 flex-none font-mono text-meta leading-[2.2] text-text-muted">{String(index + 1).padStart(2, "0")}</span>
+			<p class="text-card-body">{highlight}</p>
+		</li>
+	))}
+</ol>

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { loadPage, pages } from "./utils/dist";
 
 const text = (element: Element | null | undefined) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
+// A card title without the decorative arrow of its link.
+const title = (element: Element | null | undefined) => text(element).replace(/\s*[→↗]$/, "");
 
 describe("homepage", () => {
 	const { document } = loadPage("/");
@@ -16,14 +18,14 @@ describe("homepage", () => {
 	it("renders the sections in index order", () => {
 		const ids = [...document.querySelectorAll("main > section")].map((section) => section.id);
 
-		expect(ids).toEqual(["about", "case-studies", "skills", "certificates", "contact"]);
+		expect(ids).toEqual(["about", "projects", "case-studies", "skills", "certificates", "contact"]);
 	});
 
 	it("numbers the index and points each entry at its section", () => {
 		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')];
 
-		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#case-studies", "#skills", "#certificates", "#contact"]);
-		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05"]);
+		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#projects", "#case-studies", "#skills", "#certificates", "#contact"]);
+		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05", "06"]);
 	});
 
 	it("labels every section with an h2 named like its index entry", () => {
@@ -31,6 +33,36 @@ describe("homepage", () => {
 		const labels = [...document.querySelectorAll("main > section")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
 
 		expect(labels).toEqual(entries);
+	});
+
+	it("lists the six featured projects, NexCoin first", () => {
+		const titles = [...document.querySelectorAll("#projects h3")].map(title);
+
+		expect(titles).toEqual(["NexCoin", "Shelfspot", "ClockWise", "Zenith Dashboard", "VeggieVibes", "Portfolio v1 — Angular 21"]);
+	});
+
+	it("gives each project card its year, status and technology chips", () => {
+		const card = document.querySelector("#projects h3")?.closest("li");
+		const chips = [...(card?.querySelectorAll("ul li") ?? [])].map(text);
+
+		expect(text(card?.querySelector("p"))).toBe("2026 Live demo");
+		expect(chips).toEqual(["Next.js", "Better Auth", "PostgreSQL", "Playwright"]);
+		expect(card?.querySelector("h3 a")?.getAttribute("href")).toBe("/projects/nexcoin/");
+	});
+
+	it("offers the technology filter, All selected, hidden until Alpine runs", () => {
+		const group = document.querySelector('#projects [role="group"][aria-label="Filter projects by technology"]');
+		const buttons = [...(group?.querySelectorAll("button") ?? [])];
+
+		expect(group?.hasAttribute("x-cloak")).toBe(true);
+		expect(buttons.map(text)).toEqual(["All", "Angular", "React", "Next.js", "Astro"]);
+		expect(buttons.map((button) => button.getAttribute("aria-pressed"))).toEqual(["true", "false", "false", "false", "false"]);
+	});
+
+	it("ends the projects section with a link to all nine", () => {
+		const link = document.querySelector('#projects a[href="/projects/"]');
+
+		expect(text(link)).toMatch(/^View all 9 projects/);
 	});
 
 	it("shows the empty state while there is no case study, without a link to the list", () => {
@@ -124,5 +156,81 @@ describe("old SEO positioning", () => {
 describe("CV", () => {
 	it("uses the shared tagline", () => {
 		expect(text(loadPage("/cv/").document.body)).toContain("Front-end Developer (Angular, React, Next.js)");
+	});
+});
+
+describe("projects page", () => {
+	const { document } = loadPage("/projects/");
+	const cards = [...document.querySelectorAll("main h2")].map((heading) => heading.closest("li"));
+	const status = (name: string) => text(cards.find((card) => title(card?.querySelector("h2")) === name)?.querySelector("p"));
+
+	it("lists all nine projects in order, NexCoin first and JobTracker last", () => {
+		expect(cards.map((card) => title(card?.querySelector("h2")))).toEqual([
+			"NexCoin",
+			"Shelfspot",
+			"ClockWise",
+			"Zenith Dashboard",
+			"VeggieVibes",
+			"Portfolio v1 — Angular 21",
+			"Colles Taciti",
+			"Performonitoring — Dashboard",
+			"JobTracker",
+		]);
+	});
+
+	it("tells a project without a demo and one in progress apart from the live ones", () => {
+		expect(status("NexCoin")).toBe("2026 Live demo");
+		expect(status("Performonitoring — Dashboard")).toBe("2026 Code only");
+		expect(status("JobTracker")).toBe("2026 In progress");
+	});
+});
+
+describe("project page", () => {
+	const page = (id: string) => loadPage(`/projects/${id}/`).document;
+	const sectionTitles = (document: Document) => [...document.querySelectorAll("main section h2")].map(text);
+	const nexcoin = page("nexcoin");
+
+	it("opens with year, role and status, the name as h1 and the tagline", () => {
+		const header = nexcoin.querySelector("main header");
+
+		expect(text(header?.querySelector("p"))).toBe("2026 · Solo developer · Live demo");
+		expect(text(nexcoin.querySelector("h1"))).toBe("NexCoin");
+		expect(text(header)).toContain("A cryptocurrency dashboard on the Next.js 16 App Router");
+	});
+
+	it("links the live demo and the code, both in a new tab", () => {
+		const links = [...(nexcoin.querySelector("main header")?.querySelectorAll("a") ?? [])];
+
+		expect(links.map((link) => link.getAttribute("href"))).toEqual(["https://dashboard-crypto-next.vercel.app", "https://github.com/EliaGiolli/dashboard-crypto-next"]);
+		expect(links.every((link) => link.getAttribute("target") === "_blank")).toBe(true);
+	});
+
+	it("shows the screenshot with a written alternative", () => {
+		expect(nexcoin.querySelector("main img")?.getAttribute("alt")).toBe("Screenshot of NexCoin");
+	});
+
+	it("tells what it does, the highlights and what I would do differently, in this order", () => {
+		expect(sectionTitles(nexcoin)).toEqual(["What it does", "Technical highlights", "What I would do differently"]);
+		expect(nexcoin.getElementById("highlights")?.closest("section")?.querySelectorAll("ol li")).toHaveLength(5);
+	});
+
+	it("points to the next project", () => {
+		const next = nexcoin.querySelector('nav[aria-label="More projects"] a[href="/projects/shelfspot/"]');
+
+		expect(text(next)).toContain("Shelfspot");
+	});
+
+	it("leaves out the demo button and the lessons when a project has neither", () => {
+		const performonitoring = page("performonitoring-dashboard");
+
+		expect(text(performonitoring.querySelector("main header p"))).toBe("2026 · Solo developer · Code only");
+		expect(text(performonitoring.querySelector("main header"))).not.toContain("Live demo");
+		expect(sectionTitles(performonitoring)).toEqual(["What it does", "Technical highlights"]);
+	});
+
+	it("has no next project after the last one", () => {
+		const links = page("jobtracker").querySelectorAll('nav[aria-label="More projects"] a');
+
+		expect([...links].map((link) => link.getAttribute("href"))).toEqual(["/projects/"]);
 	});
 });

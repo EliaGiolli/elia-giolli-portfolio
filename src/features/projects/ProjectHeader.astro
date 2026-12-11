@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { useTranslations } from "../../shared/helpers";
+import ButtonLink from "../../shared/components/ui/ButtonLink.astro";
+import ChipList from "../../shared/components/ui/ChipList.astro";
+import { projectStatus } from "./projectEntries";
+
+// Top of a project page: year · role · status, the name (the page h1), the tagline,
+// Live demo (the filled button of this view) and Code on GitHub, then the whole stack.
+interface Props {
+	project: CollectionEntry<"projects">;
+}
+
+const { data } = Astro.props.project;
+const t = useTranslations(Astro.currentLocale);
+const meta = [String(data.year), data.role, t(`projects.status.${projectStatus(data)}`)].join(" · ");
+---
+
+<header class="mt-10 flex flex-col gap-4">
+	<p class="font-mono text-meta tracking-[0.04em] text-text-muted uppercase">{meta}</p>
+	<h1 id="page-title" class="text-[42px] leading-[1.05] font-bold tracking-[-0.03em] text-balance text-text lg:text-name">{data.title}</h1>
+	<p class="text-role leading-[1.6] font-normal text-pretty">{data.tagline ?? data.description}</p>
+	<div class="mt-2 flex flex-wrap gap-3">
+		{data.demoUrl && <ButtonLink href={data.demoUrl} label={t("projects.liveDemo")} variant="primary" />}
+		<ButtonLink href={data.githubUrl} label={t("projects.code")} />
+	</div>
+	<ChipList tags={data.stack} label={t("projects.technologies")} class="mt-2" />
+</header>

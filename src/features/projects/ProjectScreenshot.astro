@@ -1,0 +1,19 @@
+---
+import { Image } from "astro:assets";
+import { useTranslations } from "../../shared/helpers";
+import { projectScreenshot } from "./projectScreenshots";
+
+// The screenshot of a project: ./assets/<project id>.png. A project without one shows nothing.
+interface Props {
+	id: string;
+	title: string;
+}
+
+const { id, title } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const screenshot = projectScreenshot(id);
+---
+
+{screenshot && (
+	<Image src={screenshot} alt={t("projects.screenshotAlt", { title })} class="mt-12 h-auto w-full rounded-card bg-surface" />
+)}

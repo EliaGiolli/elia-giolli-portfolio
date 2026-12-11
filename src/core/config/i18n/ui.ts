@@ -21,6 +21,7 @@ export const ui = {
 
 		// Homepage sections: the index entries and the section headings
 		"section.about": "About",
+		"section.projects": "Projects",
 		"section.caseStudies": "Case studies",
 		"section.skills": "Skills",
 		"section.certificates": "Certifications",
@@ -28,6 +29,7 @@ export const ui = {
 
 		// Navigation
 		"nav.about": "About",
+		"nav.projects": "Projects",
 		"nav.caseStudies": "Case studies",
 		"nav.cv": "CV",
 		"nav.contact": "Contact",
@@ -66,6 +68,30 @@ export const ui = {
 
 		// Skills section
 		"skills.cvLink": "Full CV",
+
+		// Projects
+		"projects.all": "View all {count} projects",
+		"projects.pageTitle": "Projects",
+		"projects.pageDescription": "Front-end projects by Elia Giolli in Angular, React, Next.js and Astro: what each one does, its stack, the code and the live demo.",
+		"projects.pageKicker": "Front-end work",
+		"projects.pageDek": "What each project does, the stack behind it, the code and, where there is one, the live demo.",
+		"projects.listLabel": "Projects list",
+		"projects.liveDemo": "Live demo",
+		"projects.code": "Code on GitHub",
+		"projects.technologies": "Technologies",
+		"projects.screenshotAlt": "Screenshot of {title}",
+		"projects.whatItDoes": "What it does",
+		"projects.highlights": "Technical highlights",
+		"projects.lessons": "What I would do differently",
+		"projects.allProjects": "All projects",
+		"projects.more": "More projects",
+		"projects.next": "Next project",
+		"projects.filterLabel": "Filter projects by technology",
+		"projects.filterAll": "All",
+		"projects.filterEmptyFeatured": "No featured project uses {techs} yet. The full list has more.",
+		"projects.status.liveDemo": "Live demo",
+		"projects.status.codeOnly": "Code only",
+		"projects.status.inProgress": "In progress",
 
 		// Case studies
 		"caseStudies.empty": "The first case study is in progress: I'll publish it as soon as I have the data to tell it.",

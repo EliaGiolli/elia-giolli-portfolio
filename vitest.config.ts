@@ -2,10 +2,14 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
 	test: {
+		// The on-disk module cache (default in Vitest 5) served stale transforms after edits: test
+		// files failed to load with "Cannot read properties of undefined (reading 'config')".
+		fsModuleCache: false,
 		projects: [
 			{
 				test: {
 					name: "unit",
+					fsModuleCache: false,
 					// Unit tests sit next to the file they cover.
 					include: ["src/**/*.test.ts"],
 				},
@@ -13,6 +17,7 @@ export default defineConfig({
 			{
 				test: {
 					name: "integration",
+					fsModuleCache: false,
 					include: ["tests/integration/**/*.test.ts"],
 					// One production build for the whole suite; every file then reads dist/.
 					globalSetup: ["tests/integration/setup/buildSite.ts"],

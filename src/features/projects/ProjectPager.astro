@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { useTranslations } from "../../shared/helpers";
+import ArrowLink from "../../shared/components/ui/ArrowLink.astro";
+
+// End of a project page: back to the list and, unless this is the last project, the next one.
+interface Props {
+	next?: CollectionEntry<"projects"> | undefined;
+}
+
+const { next } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+---
+
+<nav aria-label={t("projects.more")} class="mt-20 flex flex-wrap items-start justify-between gap-4 border-t border-line pt-8">
+	<ArrowLink label={t("projects.allProjects")} href="/projects/" class="mt-0" />
+	{next && (
+		<a href={`/projects/${next.id}/`} class="group flex min-h-11 flex-col items-end gap-0.5 text-right">
+			<span class="font-mono text-meta text-text-muted uppercase">{t("projects.next")}</span>
+			<span class="text-[17px] font-semibold text-text transition-colors duration-200 group-hover:text-accent">
+				{next.data.title} <span aria-hidden="true">→</span>
+			</span>
+		</a>
+	)}
+</nav>

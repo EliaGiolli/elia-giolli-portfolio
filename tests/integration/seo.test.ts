@@ -4,6 +4,16 @@ import { existsInDist, indexablePages, loadPage, meta, readDist, SITE } from "./
 const EXPECTED_ROUTES = [
 	"/",
 	"/case-studies/",
+	"/projects/",
+	"/projects/nexcoin/",
+	"/projects/shelfspot/",
+	"/projects/clockwise/",
+	"/projects/zenith-dashboard/",
+	"/projects/veggievibes/",
+	"/projects/portfolio-angular/",
+	"/projects/colles-taciti/",
+	"/projects/performonitoring-dashboard/",
+	"/projects/jobtracker/",
 	"/cv/",
 	"/privacy/",
 ];

@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { useTranslations } from "../../shared/helpers";
+import ListCard from "../../shared/components/ui/ListCard.astro";
+import { projectStatus } from "./projectEntries";
+
+// A project in a list (homepage, /projects/): year and status, title, one line, 2–4 chips.
+// The title links to the project page. The card must sit inside a projectFilter scope
+// (ProjectList), which hides it when its core technology is filtered out.
+interface Props {
+	project: CollectionEntry<"projects">;
+	headingLevel?: "h2" | "h3";
+}
+
+const { project, headingLevel = "h3" } = Astro.props;
+const { id, data } = project;
+const t = useTranslations(Astro.currentLocale);
+---
+
+<ListCard
+	meta={String(data.year)}
+	metaDetail={t(`projects.status.${projectStatus(data)}`)}
+	title={data.title}
+	href={`/projects/${id}/`}
+	description={data.description}
+	tags={data.technologies}
+	headingLevel={headingLevel}
+	x-show={`shows('${data.coreTech}')`}
+/>

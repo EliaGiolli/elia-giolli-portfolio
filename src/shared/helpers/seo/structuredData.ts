@@ -39,3 +39,39 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]): JsonLd {
 		})),
 	};
 }
+
+interface ProjectSchemaInput {
+	name: string;
+	description: string;
+	/** The project page. */
+	url: string;
+	codeRepository: string;
+	demoUrl?: string | undefined;
+	year: number;
+	keywords: readonly string[];
+	author: { name: string; url: string };
+	/** Absolute URL of the screenshot. */
+	image?: string | undefined;
+	inProgress?: boolean | undefined;
+}
+
+/**
+ * A portfolio project as SoftwareSourceCode: the code on GitHub, and the live demo, when there
+ * is one, as the WebApplication it produces.
+ */
+export function buildProjectSchema(project: ProjectSchemaInput): JsonLd {
+	return {
+		"@context": "https://schema.org",
+		"@type": "SoftwareSourceCode",
+		name: project.name,
+		description: project.description,
+		url: project.url,
+		codeRepository: project.codeRepository,
+		dateCreated: String(project.year),
+		keywords: [...project.keywords],
+		author: { "@type": "Person", ...project.author },
+		...(project.image ? { image: project.image } : {}),
+		...(project.demoUrl ? { targetProduct: { "@type": "WebApplication", name: project.name, url: project.demoUrl } } : {}),
+		...(project.inProgress ? { creativeWorkStatus: "In progress" } : {}),
+	};
+}

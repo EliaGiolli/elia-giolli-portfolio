@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jsonLd, loadPage, pages, SITE } from "./utils/dist";
+import { existsInDist, jsonLd, loadPage, pages, SITE } from "./utils/dist";
 
 const byType = (route: string, type: string) => jsonLd(loadPage(route).document).find((schema) => schema["@type"] === type);
 
@@ -40,7 +40,49 @@ describe("homepage Person", () => {
 	});
 });
 
+describe("project SoftwareSourceCode", () => {
+	const nexcoin = byType("/projects/nexcoin/", "SoftwareSourceCode");
+
+	it("describes the project, its page, its code and its author", () => {
+		expect(nexcoin).toMatchObject({
+			name: "NexCoin",
+			url: `${SITE}/projects/nexcoin/`,
+			codeRepository: "https://github.com/EliaGiolli/dashboard-crypto-next",
+			dateCreated: "2026",
+			author: { "@type": "Person", name: "Elia Giolli", url: `${SITE}/` },
+		});
+		expect(nexcoin?.keywords).toContain("Next.js 16");
+	});
+
+	it("links the live demo as a WebApplication", () => {
+		expect(nexcoin?.targetProduct).toEqual({ "@type": "WebApplication", name: "NexCoin", url: "https://dashboard-crypto-next.vercel.app" });
+	});
+
+	it("points to a screenshot that is in the build", () => {
+		const image = String(nexcoin?.image);
+
+		expect(image.startsWith(`${SITE}/`)).toBe(true);
+		expect(existsInDist(image.slice(SITE.length + 1))).toBe(true);
+	});
+
+	it("has no demo for a project without one, and marks work in progress", () => {
+		expect(byType("/projects/performonitoring-dashboard/", "SoftwareSourceCode")).not.toHaveProperty("targetProduct");
+		expect(byType("/projects/jobtracker/", "SoftwareSourceCode")?.creativeWorkStatus).toBe("In progress");
+	});
+
+	it("is on every project page", () => {
+		const projectPages = pages.filter((page) => /^\/projects\/.+\/$/.test(page.route));
+
+		expect(projectPages).toHaveLength(9);
+		for (const page of projectPages) {
+			expect(jsonLd(page.document).some((schema) => schema["@type"] === "SoftwareSourceCode"), page.route).toBe(true);
+		}
+	});
+});
+
 describe.each([
+	["/projects/", ["Home", "Projects"]],
+	["/projects/nexcoin/", ["Home", "Projects", "NexCoin"]],
 	["/case-studies/", ["Home", "Case studies"]],
 	["/privacy/", ["Home", "Privacy e cookie"]],
 ])("BreadcrumbList on %s", (route, names) => {

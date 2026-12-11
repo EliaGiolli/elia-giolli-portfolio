@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import MainLayout from "../../core/layouts/MainLayout.astro";
+import ProjectHeader from "../../features/projects/ProjectHeader.astro";
+import ProjectHighlights from "../../features/projects/ProjectHighlights.astro";
+import ProjectPageSection from "../../features/projects/ProjectPageSection.astro";
+import ProjectPager from "../../features/projects/ProjectPager.astro";
+import ProjectScreenshot from "../../features/projects/ProjectScreenshot.astro";
+import { nextProject, sortedProjects } from "../../features/projects/projectEntries";
+import { projectScreenshot } from "../../features/projects/projectScreenshots";
+import { buildProjectSchema, useTranslations } from "../../shared/helpers";
+import JsonLd from "../../shared/components/seo/JsonLd.astro";
+import { AUTHOR_NAME } from "../../core/config/seo/site";
+import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
+import PageContainer from "../../shared/components/layout/PageContainer.astro";
+
+export async function getStaticPaths() {
+	const projects = sortedProjects(await getCollection("projects"), import.meta.env.DEV);
+
+	return projects.map((project) => ({
+		params: { id: project.id },
+		props: { project, next: nextProject(projects, project.id) },
+	}));
+}
+
+const { project, next } = Astro.props;
+const { id, data } = project;
+const t = useTranslations(Astro.currentLocale);
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const screenshot = projectScreenshot(id);
+const projectSchema = buildProjectSchema({
+	name: data.title,
+	description: data.tagline ?? data.description,
+	url: new URL(`/projects/${id}/`, siteUrl).href,
+	codeRepository: data.githubUrl,
+	demoUrl: data.demoUrl,
+	year: data.year,
+	keywords: data.stack,
+	author: { name: AUTHOR_NAME, url: siteUrl.href },
+	image: screenshot && new URL(screenshot.src, siteUrl).href,
+	inProgress: data.inProgress,
+});
+---
+
+<MainLayout title={data.title} description={data.description}>
+	<JsonLd slot="head" schema={projectSchema} />
+	<PageContainer as="article" width="prose" aria-labelledby="page-title" class="pt-10 lg:pt-14">
+		<Breadcrumbs
+			items={[
+				{ name: t("nav.home"), href: "/" },
+				{ name: t("nav.projects"), href: "/projects/" },
+				{ name: data.title, href: `/projects/${id}/` },
+			]}
+		/>
+		<ProjectHeader project={project} />
+		<ProjectScreenshot id={id} title={data.title} />
+
+		<ProjectPageSection id="what-it-does" title={t("projects.whatItDoes")}>
+			{data.summary.map((paragraph) => <p class="text-lead text-pretty">{paragraph}</p>)}
+		</ProjectPageSection>
+
+		<ProjectPageSection id="highlights" title={t("projects.highlights")}>
+			<ProjectHighlights highlights={data.highlights} />
+		</ProjectPageSection>
+
+		{data.lessons && (
+			<ProjectPageSection id="lessons" title={t("projects.lessons")}>
+				{data.lessons.map((paragraph) => <p class="text-lead text-pretty">{paragraph}</p>)}
+			</ProjectPageSection>
+		)}
+
+		<ProjectPager next={next} />
+	</PageContainer>
+</MainLayout>

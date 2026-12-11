@@ -1,0 +1,22 @@
+---
+import { CORE_TECH_LABELS, CORE_TECHS } from "../../core/config/projects";
+import { useTranslations } from "../../shared/helpers";
+
+// The filter buttons: All · Angular · React · Next.js · Astro, inside a projectFilter scope.
+// x-cloak keeps them hidden until Alpine runs: without JavaScript there is no filter and every
+// project shows.
+const t = useTranslations(Astro.currentLocale);
+const buttonClass =
+	"min-h-11 cursor-pointer rounded-pill border border-line px-4 text-small font-medium text-text-body transition-colors duration-200 hover:border-text-muted hover:text-text aria-pressed:border-accent aria-pressed:bg-surface-2 aria-pressed:text-text";
+---
+
+<div role="group" aria-label={t("projects.filterLabel")} class="mb-6 flex flex-wrap gap-2" x-cloak>
+	<button type="button" class={buttonClass} aria-pressed="true" x-bind:aria-pressed="selected.length === 0" x-on:click="clear()">
+		{t("projects.filterAll")}
+	</button>
+	{CORE_TECHS.map((tech) => (
+		<button type="button" class={buttonClass} aria-pressed="false" x-bind:aria-pressed={`isOn('${tech}')`} x-on:click={`toggle('${tech}')`}>
+			{CORE_TECH_LABELS[tech]}
+		</button>
+	))}
+</div>
