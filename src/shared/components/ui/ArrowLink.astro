@@ -9,9 +9,11 @@ interface Props {
 	href: string;
 	detail?: boolean;
 	class?: string;
+	// Anything else (e.g. an Alpine x-bind:href) goes on the <a>.
+	[key: string]: unknown;
 }
 
-const { label, href, detail = false, class: extraClass } = Astro.props;
+const { label, href, detail = false, class: extraClass, ...attributes } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 const arrow = linkArrow(href, { detail });
 const externalAttributes = externalLinkAttributes(href);
@@ -21,6 +23,7 @@ const externalAttributes = externalLinkAttributes(href);
 	href={href}
 	class={cn("mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-text transition-colors duration-200 hover:text-accent", extraClass)}
 	{...externalAttributes}
+	{...attributes}
 >
 	{label}
 	{arrow && <span aria-hidden="true">{arrow}</span>}

@@ -3,6 +3,9 @@ import intersect from "@alpinejs/intersect";
 
 import { loadGoogleAnalytics, readConsent, saveConsent, type ConsentChoice } from "../helpers/analytics/analyticsConsent";
 import { isScrolledToBottom } from "../helpers/navigation/indexNav";
+import { fillPlaceholders } from "../helpers/i18n/translations";
+import { matchesTech, parseTechParam, techNames, techPath, techUrl, toggleTech } from "../helpers/projects/techFilter";
+import type { CoreTech } from "../../core/config/projects";
 import { CONSENT_STORAGE_KEY } from "../../core/config/seo/site";
 
 // Every component imports this module; the bundler evaluates it once, so Alpine starts once.
@@ -81,6 +84,55 @@ Alpine.data("cookieConsent", (measurementId: string) => ({
 			window.gtag?.("consent", "update", { analytics_storage: "denied" });
 		}
 		this.visible = false;
+	},
+}));
+
+// The project filter (homepage and /projects/). The selection lives in ?tech=: it is read on load,
+// so a link like /?tech=angular#projects opens the list already filtered, and written back on
+// every change without adding history entries. `projectTechs` are the core technologies of the
+// cards in the list, to know when none is left.
+Alpine.data("projectFilter", (projectTechs: CoreTech[]) => ({
+	selected: [] as CoreTech[],
+
+	init() {
+		this.selected = parseTechParam(window.location.search);
+	},
+
+	isOn(tech: CoreTech) {
+		return this.selected.includes(tech);
+	},
+
+	toggle(tech: CoreTech) {
+		this.selected = toggleTech(this.selected, tech);
+		this.syncUrl();
+	},
+
+	clear() {
+		this.selected = [];
+		this.syncUrl();
+	},
+
+	syncUrl() {
+		window.history.replaceState(window.history.state, "", techUrl(window.location.href, this.selected));
+	},
+
+	// Called by each card with its core technology.
+	shows(coreTech: CoreTech) {
+		return matchesTech(this.selected, coreTech);
+	},
+
+	get empty() {
+		return !projectTechs.some((tech) => matchesTech(this.selected, tech));
+	},
+
+	// The "no project" text comes from a data- attribute, with {techs} filled in here.
+	emptyMessage(template: string) {
+		return fillPlaceholders(template, { techs: techNames(this.selected, document.documentElement.lang) });
+	},
+
+	// The link to the full list keeps the selection.
+	listHref(path: string) {
+		return techPath(path, this.selected);
 	},
 }));
 

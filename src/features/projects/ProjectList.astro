@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ListCardList from "../../shared/components/ui/ListCardList.astro";
+import ProjectFilter from "./ProjectFilter.astro";
+import ProjectListItem from "./ProjectListItem.astro";
+
+// A filterable list of projects (homepage selection, /projects/): the filter buttons, the cards
+// and, when the filter leaves nothing, the empty message (if given). The default slot sits inside
+// the filter scope, e.g. for a link that keeps the selection.
+interface Props {
+	projects: readonly CollectionEntry<"projects">[];
+	headingLevel?: "h2" | "h3";
+	emptyMessage?: string;
+}
+
+const { projects, headingLevel = "h3", emptyMessage } = Astro.props;
+const filterScope = `projectFilter(${JSON.stringify(projects.map((project) => project.data.coreTech))})`;
+---
+
+<div x-data={filterScope}>
+	<ProjectFilter />
+	<ListCardList as="ul">
+		{projects.map((project) => <ProjectListItem project={project} headingLevel={headingLevel} />)}
+	</ListCardList>
+	{emptyMessage && (
+		<p
+			x-cloak
+			x-show="empty"
+			x-text="emptyMessage($el.dataset.template)"
+			data-template={emptyMessage}
+			class="rounded-tile border border-dashed border-line p-5 text-card-body"
+			role="status"
+		/>
+	)}
+	<slot />
+</div>

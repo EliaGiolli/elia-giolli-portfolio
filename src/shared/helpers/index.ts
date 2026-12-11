@@ -5,5 +5,6 @@ export * from './i18n/translations';
 export * from './navigation/indexNav';
 export * from './navigation/links';
 export * from './navigation/navigation';
+export * from './projects/techFilter';
 export * from './seo/seo';
 export * from './seo/structuredData';

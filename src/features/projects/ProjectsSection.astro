@@ -3,19 +3,22 @@ import { getCollection } from "astro:content";
 import { useTranslations } from "../../shared/helpers";
 import ArrowLink from "../../shared/components/ui/ArrowLink.astro";
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
-import ListCardList from "../../shared/components/ui/ListCardList.astro";
-import ProjectListItem from "./ProjectListItem.astro";
+import ProjectList from "./ProjectList.astro";
 import { featuredProjects, sortedProjects } from "./projectEntries";
 
-// Homepage section 02: the featured projects, NexCoin first (frontmatter `order`).
+// Homepage section 02: the featured projects, NexCoin first (frontmatter `order`), with the
+// technology filter. The link to the full list carries the selection.
 const t = useTranslations(Astro.currentLocale);
 const allProjects = sortedProjects(await getCollection("projects"), import.meta.env.DEV);
 const projects = featuredProjects(allProjects);
 ---
 
 <HomeSection id="projects" label={t("section.projects")}>
-	<ListCardList as="ul">
-		{projects.map((project) => <ProjectListItem project={project} />)}
-	</ListCardList>
-	<ArrowLink label={t("projects.all", { count: allProjects.length })} href="/projects/" />
+	<ProjectList projects={projects} emptyMessage={t("projects.filterEmptyFeatured")}>
+		<ArrowLink
+			label={t("projects.all", { count: allProjects.length })}
+			href="/projects/"
+			x-bind:href="listHref('/projects/')"
+		/>
+	</ProjectList>
 </HomeSection>

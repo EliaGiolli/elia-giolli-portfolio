@@ -50,6 +50,15 @@ describe("homepage", () => {
 		expect(card?.querySelector("h3 a")?.getAttribute("href")).toBe("/projects/nexcoin/");
 	});
 
+	it("offers the technology filter, All selected, hidden until Alpine runs", () => {
+		const group = document.querySelector('#projects [role="group"][aria-label="Filter projects by technology"]');
+		const buttons = [...(group?.querySelectorAll("button") ?? [])];
+
+		expect(group?.hasAttribute("x-cloak")).toBe(true);
+		expect(buttons.map(text)).toEqual(["All", "Angular", "React", "Next.js", "Astro"]);
+		expect(buttons.map((button) => button.getAttribute("aria-pressed"))).toEqual(["true", "false", "false", "false", "false"]);
+	});
+
 	it("ends the projects section with a link to all nine", () => {
 		const link = document.querySelector('#projects a[href="/projects/"]');
 

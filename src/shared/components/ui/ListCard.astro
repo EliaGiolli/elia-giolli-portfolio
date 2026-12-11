@@ -16,14 +16,17 @@ interface Props {
 	tags?: readonly string[];
 	detail?: boolean;
 	headingLevel?: "h2" | "h3" | "h4";
+	// Anything else (e.g. an Alpine x-show) goes on the <li>.
+	[key: string]: unknown;
 }
 
-const { meta, metaDetail, datetime, title, href, description, tags = [], detail = true, headingLevel: Heading = "h3" } = Astro.props;
+const { meta, metaDetail, datetime, title, href, description, tags = [], detail = true, headingLevel: Heading = "h3", ...attributes } = Astro.props;
 const arrow = href ? linkArrow(href, { detail }) : "";
 ---
 
 <li
 	class="group/card flex flex-wrap gap-x-7 gap-y-2 rounded-card p-5 transition-[opacity,background-color,box-shadow] duration-200 group-focus-within/list:opacity-50 group-hover/list:opacity-50 focus-within:bg-surface focus-within:opacity-100! focus-within:shadow-card hover:bg-surface hover:opacity-100! hover:shadow-card"
+	{...attributes}
 >
 	<p class="mt-1 flex shrink-0 grow-0 basis-24 flex-col gap-1 font-mono text-meta text-text-muted uppercase">
 		{datetime ? <time datetime={datetime}>{meta}</time> : <span>{meta}</span>}
