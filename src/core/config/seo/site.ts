@@ -20,6 +20,7 @@ export const REPO_URL = "https://github.com/EliaGiolli/elia-giolli-portfolio"
 // Navigation of the inner pages; the homepage uses its index instead.
 export const NAV_LINKS = [
 	{ key: "nav.about", href: "/#about" },
+	{ key: "nav.projects", href: "/projects/" },
 	{ key: "nav.caseStudies", href: "/case-studies/" },
 	{ key: "nav.cv", href: "/cv/" },
 ] as const satisfies readonly { key: UiKey; href: string }[]

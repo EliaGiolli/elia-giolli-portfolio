@@ -47,6 +47,12 @@ describe("homepage", () => {
 		expect(chips).toEqual(["Next.js", "Better Auth", "PostgreSQL", "Playwright"]);
 	});
 
+	it("ends the projects section with a link to all nine", () => {
+		const link = document.querySelector('#projects a[href="/projects/"]');
+
+		expect(text(link)).toMatch(/^View all 9 projects/);
+	});
+
 	it("shows the empty state while there is no case study, without a link to the list", () => {
 		const section = document.getElementById("case-studies");
 
@@ -138,5 +144,31 @@ describe("old SEO positioning", () => {
 describe("CV", () => {
 	it("uses the shared tagline", () => {
 		expect(text(loadPage("/cv/").document.body)).toContain("Front-end Developer (Angular, React, Next.js)");
+	});
+});
+
+describe("projects page", () => {
+	const { document } = loadPage("/projects/");
+	const cards = [...document.querySelectorAll("main h2")].map((heading) => heading.closest("li"));
+	const status = (title: string) => text(cards.find((card) => text(card?.querySelector("h2")) === title)?.querySelector("p"));
+
+	it("lists all nine projects in order, NexCoin first and JobTracker last", () => {
+		expect(cards.map((card) => text(card?.querySelector("h2")))).toEqual([
+			"NexCoin",
+			"Shelfspot",
+			"ClockWise",
+			"Zenith Dashboard",
+			"VeggieVibes",
+			"Portfolio v1 — Angular 21",
+			"Colles Taciti",
+			"Performonitoring — Dashboard",
+			"JobTracker",
+		]);
+	});
+
+	it("tells a project without a demo and one in progress apart from the live ones", () => {
+		expect(status("NexCoin")).toBe("2026 Live demo");
+		expect(status("Performonitoring — Dashboard")).toBe("2026 Code only");
+		expect(status("JobTracker")).toBe("2026 In progress");
 	});
 });

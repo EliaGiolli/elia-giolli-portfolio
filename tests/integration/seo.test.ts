@@ -4,6 +4,7 @@ import { existsInDist, indexablePages, loadPage, meta, readDist, SITE } from "./
 const EXPECTED_ROUTES = [
 	"/",
 	"/case-studies/",
+	"/projects/",
 	"/cv/",
 	"/privacy/",
 ];

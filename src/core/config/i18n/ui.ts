@@ -29,6 +29,7 @@ export const ui = {
 
 		// Navigation
 		"nav.about": "About",
+		"nav.projects": "Projects",
 		"nav.caseStudies": "Case studies",
 		"nav.cv": "CV",
 		"nav.contact": "Contact",
@@ -69,6 +70,12 @@ export const ui = {
 		"skills.cvLink": "Full CV",
 
 		// Projects
+		"projects.all": "View all {count} projects",
+		"projects.pageTitle": "Projects",
+		"projects.pageDescription": "Front-end projects by Elia Giolli in Angular, React, Next.js and Astro: what each one does, its stack, the code and the live demo.",
+		"projects.pageKicker": "Front-end work",
+		"projects.pageDek": "What each project does, the stack behind it, the code and, where there is one, the live demo.",
+		"projects.listLabel": "Projects list",
 		"projects.status.liveDemo": "Live demo",
 		"projects.status.codeOnly": "Code only",
 		"projects.status.inProgress": "In progress",

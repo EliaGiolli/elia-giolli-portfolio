@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import MainLayout from "../../core/layouts/MainLayout.astro";
+import ProjectListItem from "../../features/projects/ProjectListItem.astro";
+import { sortedProjects } from "../../features/projects/projectEntries";
+import { useTranslations } from "../../shared/helpers";
+import Breadcrumbs from "../../shared/components/navigation/Breadcrumbs.astro";
+import PageContainer from "../../shared/components/layout/PageContainer.astro";
+import PageHeader from "../../shared/components/layout/PageHeader.astro";
+import ListCardList from "../../shared/components/ui/ListCardList.astro";
+
+const t = useTranslations(Astro.currentLocale);
+const projects = sortedProjects(await getCollection("projects"), import.meta.env.DEV);
+---
+
+<MainLayout
+	title={t("projects.pageTitle")}
+	description={t("projects.pageDescription")}
+>
+	<PageHeader
+		kicker={t("projects.pageKicker")}
+		title={t("projects.pageTitle")}
+		dek={t("projects.pageDek")}
+	>
+		<Breadcrumbs slot="before" items={[{ name: t("nav.home"), href: "/" }, { name: t("nav.projects"), href: "/projects/" }]} />
+	</PageHeader>
+
+	<PageContainer as="section" aria-label={t("projects.listLabel")}>
+		<div class="max-w-3xl">
+			<ListCardList as="ul">
+				{projects.map((project) => <ProjectListItem project={project} headingLevel="h2" />)}
+			</ListCardList>
+		</div>
+	</PageContainer>
+</MainLayout>
