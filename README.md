@@ -140,7 +140,7 @@ No `any`, no non-null assertions (`!`), no `@ts-expect-error` without a written 
 | --- | --- |
 | `npm run test:unit` | Helpers and utilities, in `*.test.ts` files next to the code they test |
 | `npm run test:integration` | One production build, then jsdom on every page: SEO tags, structured data, accessibility, links, content |
-| `npm run test:e2e` | Production build + Playwright on Chromium: hero, reduced motion, navigation, mobile menu, keyboard access, cookie consent, contact form validation, 404 |
+| `npm run test:e2e` | Production build + Playwright on Chromium: hero, reduced motion, navigation, mobile menu, keyboard access, cookie consent, contact form validation, 404, axe (WCAG 2.2 AA) on every type of page |
 
 ```text
 src/**/*.test.ts            # unit tests
