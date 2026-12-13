@@ -104,6 +104,8 @@ export const ui = {
 		"about.principleData": "<strong>Data checked at the edges:</strong> API responses validated with Zod and typed end to end.",
 		"about.principleTested": "<strong>Tested where it breaks:</strong> unit, integration and end-to-end tests on every pull request.",
 		"about.principleReviewed": "<strong>Reviewed before it ships:</strong> small commits, readable pull requests, comments that explain why.",
+		"about.talkTitle": "Let's talk",
+		"about.talkText": "Available now, anywhere in Italy or the EU.",
 
 		// Projects
 		"projects.all": "View all {count} projects",

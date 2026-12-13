@@ -159,6 +159,16 @@ describe("homepage", () => {
 		]);
 	});
 
+	it("closes the About grid with LinkedIn and Email as outline buttons", () => {
+		const cards = [...document.querySelectorAll("#about article")];
+		const buttons = [...(cards.at(-1)?.querySelectorAll("a") ?? [])];
+
+		expect(cards.map((card) => text(card.querySelector("h3")))).toEqual(["Who I am", "Stack", "Quality built in", "How I work", "Let's talk"]);
+		expect(text(cards.at(-1))).toContain("Available now, anywhere in Italy or the EU.");
+		expect(buttons.map((button) => button.getAttribute("href"))).toEqual(["https://www.linkedin.com/in/eliagiolli/", "mailto:eliagiolli22@gmail.com"]);
+		expect(buttons.some((button) => button.classList.contains("bg-accent"))).toBe(false);
+	});
+
 	it("presents no SEO or analytics role in About", () => {
 		expect(text(document.querySelector("#about"))).not.toMatch(/analytics|Google|SEO specialist/i);
 	});
