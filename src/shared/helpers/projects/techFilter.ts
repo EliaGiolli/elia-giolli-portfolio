@@ -40,6 +40,11 @@ export function techPath(path: string, selected: readonly CoreTech[]): string {
 	return selected.length > 0 ? `${path}?${TECH_PARAM}=${selected.join(",")}` : path;
 }
 
+/** The homepage projects, filtered by the selection: "/?tech=angular#projects". An empty one clears the filter. */
+export function homeProjectsPath(selected: readonly CoreTech[]): string {
+	return `${techPath("/", selected)}#projects`;
+}
+
 /** The selected names as a list in the page language: "Angular or React". */
 export function techNames(selected: readonly CoreTech[], locale: string = "en"): string {
 	return new Intl.ListFormat(locale, { type: "disjunction" }).format(selected.map((tech) => CORE_TECH_LABELS[tech]));

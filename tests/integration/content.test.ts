@@ -125,14 +125,18 @@ describe("homepage", () => {
 		expect([...(card?.querySelectorAll("strong") ?? [])].map(text)).toContain("Angular, React and Next.js");
 	});
 
-	it("opens the skills in About with the front-end stack and keeps SEO as a quality, with no analytics", () => {
-		const section = document.querySelector('#about ul[aria-label="Skills"]');
-		const titles = [...(section?.querySelectorAll("h3") ?? [])].map(text);
+	it("shows the stack with a decorative logo next to each name, linking only the filterable technologies", () => {
+		const items = [...document.querySelectorAll("#about article[aria-labelledby='about-stack'] li")];
+		const links = items.map((item) => item.querySelector("a"));
 
-		expect(titles[0]).toBe("Front-end stack");
-		expect(titles.at(-1)).toBe("Quality built in");
-		expect(text(section)).toContain("Angular · React · Next.js · TypeScript");
-		expect(text(section)).not.toMatch(/analytics|Google|Cisco/i);
+		expect(items.map(text)).toEqual(["HTML", "CSS", "TypeScript", "Angular", "React", "Next.js"]);
+		expect(links.map((link) => link?.getAttribute("href"))).toEqual([undefined, undefined, undefined, "/?tech=angular#projects", "/?tech=react#projects", "/?tech=nextjs#projects"]);
+		expect(links.at(-1)?.getAttribute("aria-label")).toBe("Next.js: see the projects");
+		expect(items.every((item) => item.querySelector("svg")?.getAttribute("aria-hidden") === "true")).toBe(true);
+	});
+
+	it("presents no SEO or analytics role in About", () => {
+		expect(text(document.querySelector("#about"))).not.toMatch(/analytics|Google|SEO specialist/i);
 	});
 
 	it("lists only the Cisco certificates, each one linking to its proof", () => {

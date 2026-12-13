@@ -22,4 +22,18 @@ test.describe("about grid", () => {
 			await expect(whoIAm(page).getByText(hidden)).toBeHidden();
 		});
 	}
+
+	test("opens the projects filtered by a technology of the stack", async ({ page }) => {
+		await page.goto("/");
+		await about(page).getByRole("link", { name: "Angular: see the projects" }).click();
+
+		await expect(page).toHaveURL(/\/\?tech=angular#projects$/);
+		await expect(page.locator("#projects")).toBeInViewport();
+		await expect(page.locator("#projects h3:visible")).toHaveText([/Shelfspot/, /Zenith Dashboard/, /Portfolio v1/]);
+
+		// The link at the end of the card shows them all again.
+		await about(page).getByRole("link", { name: "See the projects", exact: true }).click();
+		await expect(page).toHaveURL(/\/#projects$/);
+		await expect(page.locator("#projects h3:visible")).toHaveCount(6);
+	});
 });

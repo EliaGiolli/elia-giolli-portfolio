@@ -99,7 +99,7 @@ const t = useTranslations(Astro.currentLocale);
 <p>{t("caseStudies.metricsOf", { title })}</p>
 ```
 
-Only English exists for now. A missing key in another language falls back to English. Content (Markdown, `skills.ts`, `certificates.ts`) is not in the dictionary.
+Only English exists for now. A missing key in another language falls back to English. Content (Markdown, `experience.ts`, `certificates.ts`) is not in the dictionary.
 
 ---
 

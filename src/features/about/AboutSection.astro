@@ -1,7 +1,7 @@
 ---
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import { useTranslations } from "../../shared/helpers";
-import SkillList from "../skills/SkillList.astro";
+import StackCard from "./StackCard.astro";
 import WhoIAmCard from "./WhoIAmCard.astro";
 
 // Homepage section 01: a bento grid, one column on phones and two from 768px.
@@ -11,6 +11,6 @@ const t = useTranslations(Astro.currentLocale);
 <HomeSection id="about" title={t("section.about")}>
 	<div class="grid gap-4 md:grid-cols-2">
 		<WhoIAmCard />
+		<StackCard />
 	</div>
-	<SkillList />
 </HomeSection>

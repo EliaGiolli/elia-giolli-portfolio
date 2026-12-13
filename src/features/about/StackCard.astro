@@ -1,0 +1,32 @@
+---
+import { CORE_TECH_LABELS } from "../../core/config/projects";
+import { homeProjectsPath, useTranslations } from "../../shared/helpers";
+import ArrowLink from "../../shared/components/ui/ArrowLink.astro";
+// Logos from Simple Icons 16.41.0 (CC0), without role and <title>: the name is written below.
+import AngularLogo from "./assets/angular.svg";
+import CssLogo from "./assets/css.svg";
+import HtmlLogo from "./assets/html.svg";
+import NextjsLogo from "./assets/nextjs.svg";
+import ReactLogo from "./assets/react.svg";
+import TypeScriptLogo from "./assets/typescript.svg";
+import BentoCard from "./BentoCard.astro";
+import TechItem from "./TechItem.astro";
+
+// The frameworks link to the projects filtered by them; HTML, CSS and TypeScript are in every project.
+const t = useTranslations(Astro.currentLocale);
+const stack = [
+	{ name: "HTML", logo: HtmlLogo },
+	{ name: "CSS", logo: CssLogo },
+	{ name: "TypeScript", logo: TypeScriptLogo },
+	{ name: CORE_TECH_LABELS.angular, logo: AngularLogo, href: homeProjectsPath(["angular"]) },
+	{ name: CORE_TECH_LABELS.react, logo: ReactLogo, href: homeProjectsPath(["react"]) },
+	{ name: CORE_TECH_LABELS.nextjs, logo: NextjsLogo, href: homeProjectsPath(["nextjs"]) },
+];
+---
+
+<BentoCard id="about-stack" title={t("about.stackTitle")}>
+	<ul class="grid list-none grid-cols-3 gap-1 p-0">
+		{stack.map((tech) => <li><TechItem {...tech} /></li>)}
+	</ul>
+	<ArrowLink label={t("about.stackProjects")} href={homeProjectsPath([])} class="mt-0 self-start" />
+</BentoCard>

@@ -84,9 +84,9 @@ export const ui = {
 			"Before front-end I worked in IT support for the Volkswagen/MAN logistics network, and before that at Pisa airport. Both taught me one method: understand the problem before touching anything, see it with the person who has it, write down what I found. I bring it to every bug. I also speak English, Russian, Spanish and German, so international teams feel natural to me.",
 		"about.whoMethodShort":
 			"Before front-end I worked in IT support and at Pisa airport: understand the problem first, see it with the person who has it, write down what I found.",
-
-		// Skills list in the About section
-		"skills.listLabel": "Skills",
+		"about.stackTitle": "Stack",
+		"about.stackTech": "{tech}: see the projects",
+		"about.stackProjects": "See the projects",
 
 		// Projects
 		"projects.all": "View all {count} projects",
