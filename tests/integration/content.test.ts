@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPage, pages } from "./utils/dist";
+import { existsInDist, loadPage, pages, readDist } from "./utils/dist";
 
 const text = (element: Element | null | undefined) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
 // A card title without the decorative arrow of its link.
@@ -15,22 +16,51 @@ describe("homepage", () => {
 		expect(text(document.querySelector("header"))).not.toMatch(/SEO|Analytics/);
 	});
 
-	it("renders the sections in index order", () => {
-		const ids = [...document.querySelectorAll("main > section")].map((section) => section.id);
+	it("shows the stack line and the two buttons, only Download CV filled", () => {
+		const header = document.querySelector("header");
+		const buttons = [...(header?.querySelectorAll('a[class*="rounded-pill"]') ?? [])];
 
-		expect(ids).toEqual(["about", "projects", "case-studies", "skills", "certificates", "contact"]);
+		expect(text(header)).toContain("Angular · React · Next.js · TypeScript");
+		expect(buttons.map(text)).toEqual(["Download CV PDF", "See projects →"]);
+		expect(buttons.map((button) => button.classList.contains("bg-accent"))).toEqual([true, false]);
+		expect(buttons[1]?.getAttribute("href")).toBe("#projects");
+	});
+
+	it("opens the content with the real code of the projects schema, linked line by line on GitHub", () => {
+		const section = document.querySelector("main > section");
+		const rows = [...(section?.querySelectorAll("pre .line") ?? [])];
+		const numbers = rows.map((row) => row.firstElementChild?.textContent);
+		const code = rows.map((row) => row.textContent.slice(row.firstElementChild?.textContent.length)).join("\n");
+		const sourceFile = readFileSync("src/core/schemas/projectSchema.ts", "utf8").replaceAll("\r\n", "\n");
+
+		expect(text(section?.querySelector("h2"))).toBe("The code behind this page");
+		expect(text(section?.querySelector("figcaption"))).toBe("src/core/schemas/projectSchema.ts");
+		expect(code).toMatch(/^export const projectSchema/);
+		expect(sourceFile).toContain(code);
+		expect(rows.length).toBeGreaterThanOrEqual(10);
+		expect(rows.length).toBeLessThanOrEqual(15);
+		expect(rows.filter((row) => row.classList.contains("bg-surface-2"))).toHaveLength(3);
+		expect(section?.querySelector("a")?.getAttribute("href")).toBe(
+			`https://github.com/EliaGiolli/elia-giolli-portfolio/blob/main/src/core/schemas/projectSchema.ts#L${numbers[0] ?? ""}-L${numbers.at(-1) ?? ""}`,
+		);
+	});
+
+	it("renders the sections in index order", () => {
+		const ids = [...document.querySelectorAll("main > section[id]")].map((section) => section.id);
+
+		expect(ids).toEqual(["about", "projects", "experience", "case-studies", "certifications", "contact"]);
 	});
 
 	it("numbers the index and points each entry at its section", () => {
 		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')];
 
-		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#projects", "#case-studies", "#skills", "#certificates", "#contact"]);
+		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#projects", "#experience", "#case-studies", "#certifications", "#contact"]);
 		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05", "06"]);
 	});
 
 	it("labels every section with an h2 named like its index entry", () => {
 		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')].map((link) => text(link.lastElementChild));
-		const labels = [...document.querySelectorAll("main > section")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
+		const labels = [...document.querySelectorAll("main > section[id]")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
 
 		expect(labels).toEqual(entries);
 	});
@@ -65,6 +95,14 @@ describe("homepage", () => {
 		expect(text(link)).toMatch(/^View all 9 projects/);
 	});
 
+	it("lists the jobs newest first, each with its period and results", () => {
+		const cards = [...document.querySelectorAll("#experience h3")].map((heading) => heading.closest("li"));
+
+		expect(cards.map((card) => text(card?.querySelector("h3")))).toEqual(["IT Help Desk Agent · Var Group, Empoli", "Ground Steward · Aviapartner, Pisa airport"]);
+		expect(cards.map((card) => text(card?.querySelector("p")))).toEqual(["Dec 2025", "2022 · 2024"]);
+		expect(cards.map((card) => card?.querySelectorAll("ul li").length)).toEqual([3, 2]);
+	});
+
 	it("shows the empty state while there is no case study, without a link to the list", () => {
 		const section = document.getElementById("case-studies");
 
@@ -72,8 +110,8 @@ describe("homepage", () => {
 		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
 	});
 
-	it("opens the skills with the front-end stack and keeps SEO as a quality, with no analytics", () => {
-		const section = document.getElementById("skills");
+	it("opens the skills in About with the front-end stack and keeps SEO as a quality, with no analytics", () => {
+		const section = document.querySelector('#about ul[aria-label="Skills"]');
 		const titles = [...(section?.querySelectorAll("h3") ?? [])].map(text);
 
 		expect(titles[0]).toBe("Front-end stack");
@@ -83,11 +121,11 @@ describe("homepage", () => {
 	});
 
 	it("lists only the Cisco certificates, each one linking to its proof", () => {
-		const titles = [...document.querySelectorAll("#certificates h3")].map(text);
+		const titles = [...document.querySelectorAll("#certifications h3")].map(text);
 
 		expect(titles).toHaveLength(3);
 		expect(titles.some((title) => /SEO|Marketing/.test(title))).toBe(false);
-		for (const link of document.querySelectorAll("#certificates h3 a")) {
+		for (const link of document.querySelectorAll("#certifications h3 a")) {
 			expect(link.getAttribute("href")).toMatch(/^(https:\/\/|\/_astro\/.+\.webp$)/);
 		}
 	});
@@ -142,11 +180,10 @@ describe("case studies page", () => {
 });
 
 describe("old SEO positioning", () => {
-	// /cv keeps its SEO content until phase 4 rewrites it; SEO stays only as a quality ("Technical SEO").
-	const rewritten = pages.filter((page) => page.route !== "/cv/");
+	// SEO stays only as a quality ("Technical SEO").
 	const oldWording = /SEO specialist|analytics specialist|web analyst|Semrush|HubSpot|marketing/i;
 
-	it.each(rewritten.map((page) => [page.route, page] as const))("is gone from %s, head included", (_route, { document }) => {
+	it.each(pages.map((page) => [page.route, page] as const))("is gone from %s, head included", (_route, { document }) => {
 		const description = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
 
 		expect(`${document.title} ${description} ${text(document.body)}`).not.toMatch(oldWording);
@@ -154,8 +191,21 @@ describe("old SEO positioning", () => {
 });
 
 describe("CV", () => {
-	it("uses the shared tagline", () => {
-		expect(text(loadPage("/cv/").document.body)).toContain("Front-end Developer (Angular, React, Next.js)");
+	it("is the same PDF from the hero, the navigation and the footer", () => {
+		const home = loadPage("/").document;
+		const links = [
+			home.querySelector("header a[download]"),
+			home.querySelector('footer a[href$=".pdf"]'),
+			loadPage("/projects/").document.querySelector('nav[aria-label="Main navigation"] a[href$=".pdf"]'),
+		];
+		const [href] = links.map((link) => link?.getAttribute("href"));
+
+		expect(links.every((link) => link?.getAttribute("href") === href)).toBe(true);
+		expect(readDist(href?.slice(1) ?? "")).toMatch(/^%PDF-/);
+	});
+
+	it("no longer has its own page", () => {
+		expect(existsInDist("cv/index.html")).toBe(false);
 	});
 });
 

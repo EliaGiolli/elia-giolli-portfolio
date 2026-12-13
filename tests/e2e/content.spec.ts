@@ -11,8 +11,8 @@ test.describe("case studies", () => {
 
 test.describe("certificates", () => {
 	test("lists the Cisco certificates, each with a link to its proof", async ({ page }) => {
-		await page.goto("/#certificates");
-		const titles = page.locator("#certificates h3");
+		await page.goto("/#certifications");
+		const titles = page.locator("#certifications h3");
 
 		await expect(titles).toHaveCount(3);
 		await expect(titles.first()).toContainText("Network Support and Security");

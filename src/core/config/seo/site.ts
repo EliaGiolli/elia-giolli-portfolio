@@ -6,6 +6,8 @@ export const AUTHOR_NAME = "Elia Giolli"
 export const SITE_NAME = "Elia Giolli"
 export const SITE_TAGLINE = "Front-end Developer (Angular, React, Next.js)"
 export const JOB_TITLE = "Front-end Developer"
+// Same order wherever the stack is listed.
+export const STACK = ["Angular", "React", "Next.js", "TypeScript"] as const
 export const SITE_LOCALE = "en_US"
 
 export const OG_IMAGE_PATH = "/og-image.png"
@@ -17,12 +19,15 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/eliagiolli/"
 export const GITHUB_URL = "https://github.com/EliaGiolli"
 export const REPO_URL = "https://github.com/EliaGiolli/elia-giolli-portfolio"
 
+// The CV, in public/. To publish a new version, replace the file or change this path.
+export const CV_PATH = "/CV_EliaGiolli_frontend_developer.pdf"
+
 // Navigation of the inner pages; the homepage uses its index instead.
 export const NAV_LINKS = [
 	{ key: "nav.about", href: "/#about" },
 	{ key: "nav.projects", href: "/projects/" },
 	{ key: "nav.caseStudies", href: "/case-studies/" },
-	{ key: "nav.cv", href: "/cv/" },
+	{ key: "nav.cv", href: CV_PATH },
 ] as const satisfies readonly { key: UiKey; href: string }[]
 
 export const CONTACT_LINK = { key: "nav.contact", href: "/#contact" } as const satisfies { key: UiKey; href: string }
@@ -31,9 +36,9 @@ export const CONTACT_LINK = { key: "nav.contact", href: "/#contact" } as const s
 export const HOME_SECTIONS = [
 	{ id: "about", key: "section.about" },
 	{ id: "projects", key: "section.projects" },
+	{ id: "experience", key: "section.experience" },
 	{ id: "case-studies", key: "section.caseStudies" },
-	{ id: "skills", key: "section.skills" },
-	{ id: "certificates", key: "section.certificates" },
+	{ id: "certifications", key: "section.certifications" },
 	{ id: "contact", key: "section.contact" },
 ] as const satisfies readonly { id: string; key: UiKey }[]
 

@@ -15,8 +15,8 @@ My portfolio: the projects I built with Angular, React and Next.js, presented on
 </div>
 
 > [!NOTE]
-> **Work in progress.** The site is in English and presents me as a front-end developer. The projects collection, the new design and the Italian / Spanish / Russian versions land in the next pull requests.
-> Two pages are still in Italian until then: `/cv` and `/privacy`.
+> **Work in progress.** The site is in English and presents me as a front-end developer. The rest of the new design and the Italian / Spanish / Russian versions land in the next pull requests.
+> `/privacy` is still in Italian until then.
 
 ---
 
@@ -95,7 +95,7 @@ Components never contain interface text. Every string lives in one dictionary, [
 import { useTranslations } from "../../shared/helpers";
 const t = useTranslations(Astro.currentLocale);
 ---
-<h2>{t("section.skills")}</h2>
+<h2>{t("section.about")}</h2>
 <p>{t("caseStudies.metricsOf", { title })}</p>
 ```
 
@@ -140,7 +140,7 @@ No `any`, no non-null assertions (`!`), no `@ts-expect-error` without a written 
 | --- | --- |
 | `npm run test:unit` | Helpers and utilities, in `*.test.ts` files next to the code they test |
 | `npm run test:integration` | One production build, then jsdom on every page: SEO tags, structured data, accessibility, links, content |
-| `npm run test:e2e` | Production build + Playwright on Chromium: navigation, mobile menu, keyboard access, cookie consent, contact form validation, 404 |
+| `npm run test:e2e` | Production build + Playwright on Chromium: hero, reduced motion, navigation, mobile menu, keyboard access, cookie consent, contact form validation, 404 |
 
 ```text
 src/**/*.test.ts            # unit tests
@@ -185,12 +185,13 @@ Feature-based: each area of the site has its own folder with the code, logic and
 ├── vitest.config.ts        # "unit" and "integration" projects
 ├── public/
 ├── src/
-│   ├── content/            # Markdown content (case studies)
-│   ├── content.config.ts   # Zod schemas of the collections
+│   ├── content/            # Markdown content (projects, case studies)
+│   ├── content.config.ts   # the collections; their Zod schemas are in core/schemas/
 │   ├── core/
 │   │   ├── config/         # seo/ (site constants, analytics ID), i18n/ (UI dictionary)
+│   │   ├── schemas/        # Zod schemas of the content
 │   │   └── layouts/
-│   ├── features/           # one folder per site section: about, case-studies, certificates, contact, cv, projects, skills
+│   ├── features/           # one folder per site section: about, projects, experience, case-studies, ...
 │   ├── pages/              # routes, robots.txt
 │   ├── shared/             # components (layout, navigation, profile, seo), ui, lib (Alpine bootstrap, class merging)
 │   │   └── helpers/        # pure logic by topic + *.test.ts

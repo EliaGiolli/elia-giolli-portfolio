@@ -18,13 +18,19 @@ export const ui = {
 		// Homepage header
 		"home.intro":
 			"I build accessible, well-tested interfaces with Angular, React and Next.js. Even when I only own the front end, I think about the API contract, the auth flow and the data behind each screen.",
+		"home.downloadCv": "Download CV",
+		"home.seeProjects": "See projects",
+
+		// Code window
+		"code.title": "The code behind this page",
+		"code.github": "View on GitHub",
 
 		// Homepage sections: the index entries and the section headings
 		"section.about": "About",
 		"section.projects": "Projects",
+		"section.experience": "Experience",
 		"section.caseStudies": "Case studies",
-		"section.skills": "Skills",
-		"section.certificates": "Certifications",
+		"section.certifications": "Certifications",
 		"section.contact": "Contact",
 
 		// Navigation
@@ -36,6 +42,8 @@ export const ui = {
 		"nav.main": "Main navigation",
 		"nav.mobile": "Mobile navigation",
 		"nav.openMenu": "Open the navigation menu",
+		"nav.menu": "Menu",
+		"nav.close": "Close",
 		"nav.index": "Index",
 		"nav.breadcrumb": "Breadcrumb",
 		"nav.skipLink": "Skip to main content",
@@ -66,8 +74,8 @@ export const ui = {
 		// Shared UI
 		"ui.tags": "Tags",
 
-		// Skills section
-		"skills.cvLink": "Full CV",
+		// Skills list in the About section
+		"skills.listLabel": "Skills",
 
 		// Projects
 		"projects.all": "View all {count} projects",

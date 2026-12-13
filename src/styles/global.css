@@ -64,7 +64,6 @@
 	--shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
 	--shadow-logo: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
 
-	--breakpoint-lg: 1024px;
 	--container-page: 1200px;
 	--container-column-left: 420px;
 	--container-column-right: 560px;
@@ -72,7 +71,7 @@
 
 /* Windows too short for the fixed homepage column at full spacing (e.g. a small laptop or a
    browser with toolbars): `short:` tightens it. */
-@custom-variant short (@media (max-height: 920px));
+@custom-variant short (@media (max-height: 1060px));
 
 /* Figtree and DM Mono are loaded with <link> + preconnect in BaseHead.astro: an @import here would
    chain the font request behind this stylesheet and delay the first render (LCP). */

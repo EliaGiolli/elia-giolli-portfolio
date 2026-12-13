@@ -9,8 +9,9 @@ test.describe("homepage index", () => {
 
 		for (const [label, id] of [
 			["Projects", "projects"],
+			["Experience", "experience"],
 			["Case studies", "case-studies"],
-			["Skills", "skills"],
+			["Certifications", "certifications"],
 			["Contact", "contact"],
 			["About", "about"],
 		] as const) {

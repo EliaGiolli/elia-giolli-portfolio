@@ -1,16 +1,17 @@
 import { z } from "astro/zod";
 import { CORE_TECHS } from "../config/projects";
 
-// Frontmatter of a project (src/content/projects/*.md).
+// Frontmatter of a project (src/content/projects/*.md). The first lines show on the homepage, in the
+// code window (features/code-showcase): keep them under 70 characters.
 export const projectSchema = z.object({
 	title: z.string().min(1),
-	// One line on what the project does: card copy and meta description, so 170 characters at most.
+	// Card copy and meta description, so 170 characters at most.
 	description: z.string().min(1).max(170),
-	// A longer line under the title of the project page; the description stands in without it.
+	// Opens the project page; without it the description does.
 	tagline: z.string().min(1).optional(),
 	// Drives the ?tech= filter.
 	coreTech: z.enum(CORE_TECHS),
-	// The 2–4 chips on the card; the project page lists the whole stack.
+	// The chips on the card; the project page lists the whole stack.
 	technologies: z.array(z.string().min(1)).min(2).max(4),
 	stack: z.array(z.string().min(1)).min(1),
 	role: z.string().min(1),

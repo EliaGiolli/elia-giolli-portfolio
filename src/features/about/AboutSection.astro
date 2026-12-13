@@ -1,6 +1,7 @@
 ---
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import { useTranslations } from "../../shared/helpers";
+import SkillList from "../skills/SkillList.astro";
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -18,8 +19,8 @@ const t = useTranslations(Astro.currentLocale);
 			are part of every component I write.
 		</p>
 		<p>
-			Before front-end I worked in <strong>IT support</strong> for the Volkswagen/MAN logistics network, and before that at
-			<strong>Pisa airport</strong>. Both taught me the same method: understand the problem before touching anything, see it
+			Before front-end I worked in <strong>IT support</strong> for the Volkswagen/MAN logistics network, and before that
+			at <strong>Pisa airport</strong>. Both taught me the same method: understand the problem before touching anything, see it
 			with the person who has it, write down what I found, and keep people informed until it's fixed. I bring it to every bug.
 		</p>
 		<p>
@@ -27,4 +28,5 @@ const t = useTranslations(Astro.currentLocale);
 			teams feel natural to me.
 		</p>
 	</div>
+	<SkillList />
 </HomeSection>

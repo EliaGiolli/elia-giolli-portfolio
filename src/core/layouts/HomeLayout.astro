@@ -6,11 +6,13 @@ import Footer from "../../shared/components/layout/Footer.astro";
 import ProfileColumn from "../../shared/components/profile/ProfileColumn.astro";
 import SkipLink from "../../shared/components/layout/SkipLink.astro";
 import SmoothScroll from "../../shared/components/layout/SmoothScroll.astro";
-import { AUTHOR_NAME, HOME_SECTIONS, JOB_TITLE } from "../config/seo/site";
+import { AUTHOR_NAME, HOME_SECTIONS, JOB_TITLE, STACK } from "../config/seo/site";
+import TopBar from "../../shared/components/navigation/TopBar.astro";
 import "../../styles/global.css";
 
 // The homepage is an index: a fixed left column (name, role, summary) and the sections scrolling
-// on the right. Below 1024px the left column becomes the page header and the index hides.
+// on the right. Below 1024px the left column becomes the page header and the index
+// moves to the Menu of the sticky top bar.
 type Props = SeoProps;
 
 const t = useTranslations(Astro.currentLocale);
@@ -18,7 +20,7 @@ const indexItems = buildIndexItems(HOME_SECTIONS.map((section) => ({ id: section
 const sectionIds = JSON.stringify(indexItems.map((item) => item.id));
 ---
 
-<html lang="en" class="scroll-pt-6 scroll-smooth bg-bg motion-reduce:scroll-auto">
+<html lang="en" class="scroll-pt-21 scroll-smooth lg:scroll-pt-6 bg-bg motion-reduce:scroll-auto">
 	<head>
 		<BaseHead {...Astro.props} />
 		<slot name="head" />
@@ -26,13 +28,16 @@ const sectionIds = JSON.stringify(indexItems.map((item) => item.id));
 	<body class="min-h-screen bg-bg text-text-body">
 		<SkipLink />
 		<SmoothScroll />
-		<div class="mx-auto flex max-w-page flex-wrap gap-x-16 px-6 lg:flex-nowrap lg:px-12" x-data={`sectionIndex(${sectionIds})`}>
-			<ProfileColumn name={AUTHOR_NAME} role={JOB_TITLE} intro={t("home.intro")} items={indexItems} />
-			<div class="min-w-0 flex-[1_1_var(--container-column-right)] pt-12 pb-24 lg:py-24">
-				<main id="main-content" tabindex="-1" class="focus:outline-none">
-					<slot />
-				</main>
-				<Footer class="mt-24 lg:mt-30" />
+		<div x-data={`sectionIndex(${sectionIds})`}>
+			<TopBar items={indexItems} />
+			<div class="mx-auto flex max-w-page flex-wrap gap-x-16 px-6 lg:flex-nowrap lg:px-12">
+				<ProfileColumn name={AUTHOR_NAME} role={JOB_TITLE} stack={STACK} intro={t("home.intro")} items={indexItems} />
+				<div class="min-w-0 flex-[1_1_var(--container-column-right)] pt-12 pb-24 lg:py-24">
+					<main id="main-content" tabindex="-1" class="focus:outline-none">
+						<slot />
+					</main>
+					<Footer class="mt-24 lg:mt-30" />
+				</div>
 			</div>
 		</div>
 		<CookieConsent />

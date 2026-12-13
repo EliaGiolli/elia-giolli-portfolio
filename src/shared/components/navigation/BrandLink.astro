@@ -2,18 +2,18 @@
 import { useTranslations } from "../../helpers";
 import Logo from "./Logo.astro";
 
-// The logo and the name, linking home. Shared by the navbar and the CV header.
+// The logo and the name, linking home: "md" in the navbar of the inner pages, "sm" in the homepage bar.
 interface Props {
-	label?: string;
+	size?: "sm" | "md";
 }
 
+const { size = "md" } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
-const { label = t("nav.brandHome") } = Astro.props;
 ---
 
-<a href="/" aria-label={label} class="group inline-flex min-h-11 items-center gap-3 text-text">
-	<span class="inline-flex size-10 items-center justify-center rounded-logo bg-surface shadow-logo print:shadow-none">
-		<Logo size={24} />
+<a href="/" aria-label={t("nav.brandHome")} class="group inline-flex min-h-11 items-center gap-3 text-text">
+	<span class:list={["inline-flex items-center justify-center bg-surface print:shadow-none", size === "sm" ? "size-8 rounded-lg" : "size-10 rounded-logo shadow-logo"]}>
+		<Logo size={size === "sm" ? 20 : 24} />
 	</span>
 	<span class="font-semibold tracking-[-0.01em] transition-colors duration-200 group-hover:text-accent" aria-hidden="true">Elia Giolli</span>
 </a>

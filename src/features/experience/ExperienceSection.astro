@@ -1,0 +1,21 @@
+---
+import { useTranslations } from "../../shared/helpers";
+import HomeSection from "../../shared/components/layout/HomeSection.astro";
+import ListCard from "../../shared/components/ui/ListCard.astro";
+import ListCardList from "../../shared/components/ui/ListCardList.astro";
+import { jobs } from "./experience";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<HomeSection id="experience" label={t("section.experience")}>
+	<ListCardList>
+		{jobs.map((job) => (
+			<ListCard meta={job.period} title={`${job.role} · ${job.company}`}>
+				<ul class="mt-2.5 flex list-disc flex-col gap-1.5 pl-[18px] text-card-body">
+					{job.results.map((result) => <li>{result}</li>)}
+				</ul>
+			</ListCard>
+		))}
+	</ListCardList>
+</HomeSection>

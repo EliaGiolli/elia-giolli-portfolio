@@ -1,14 +1,15 @@
 ---
 import HomeLayout from "../core/layouts/HomeLayout.astro";
 import AboutSection from "../features/about/AboutSection.astro";
+import CodeShowcase from "../features/code-showcase/CodeShowcase.astro";
 import ProjectsSection from "../features/projects/ProjectsSection.astro";
+import ExperienceSection from "../features/experience/ExperienceSection.astro";
 import CaseStudiesSection from "../features/case-studies/CaseStudiesSection.astro";
-import SkillsSection from "../features/skills/SkillsSection.astro";
 import CertificatesSection from "../features/certificates/CertificatesSection.astro";
 import ContactMe from "../features/contact/ContactMe.astro";
 import JsonLd from "../shared/components/seo/JsonLd.astro";
 import { buildPersonSchema, useTranslations } from "../shared/helpers";
-import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL } from "../core/config/seo/site";
+import { AUTHOR_NAME, GITHUB_URL, JOB_TITLE, LINKEDIN_URL, STACK } from "../core/config/seo/site";
 
 const t = useTranslations(Astro.currentLocale);
 const siteUrl = Astro.site ?? new URL(Astro.url.origin);
@@ -19,18 +20,20 @@ const personSchema = buildPersonSchema({
 	description: t("meta.description"),
 	url: siteUrl.href,
 	sameAs: [LINKEDIN_URL, GITHUB_URL],
-	knowsAbout: ["Angular", "React", "Next.js", "TypeScript", "Accessibility", "Testing"],
+	knowsAbout: [...STACK, "Accessibility", "Testing"],
 });
 ---
 
 <HomeLayout ogType="profile">
 	<JsonLd slot="head" schema={personSchema} />
 
+	<CodeShowcase />
+
 	{/* Same order as HOME_SECTIONS: the index numbers follow it. */}
 	<AboutSection />
 	<ProjectsSection />
+	<ExperienceSection />
 	<CaseStudiesSection />
-	<SkillsSection />
 	<CertificatesSection />
 	<ContactMe />
 </HomeLayout>
