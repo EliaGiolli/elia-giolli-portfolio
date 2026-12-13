@@ -23,6 +23,20 @@ test.describe("about grid", () => {
 		});
 	}
 
+	test("sets Stack and Quality built in side by side from 768px, stacked below", async ({ page }) => {
+		const top = (name: string) => about(page).getByRole("article", { name }).evaluate((card) => Math.round(card.getBoundingClientRect().top));
+		const sentence = about(page).getByText("Not a separate step");
+
+		await page.setViewportSize({ width: 768, height: 900 });
+		await page.goto("/");
+		expect(await top("Quality built in")).toBe(await top("Stack"));
+		await expect(sentence).toBeVisible();
+
+		await page.setViewportSize({ width: 375, height: 812 });
+		expect(await top("Quality built in")).toBeGreaterThan(await top("Stack"));
+		await expect(sentence).toBeHidden();
+	});
+
 	test("opens the projects filtered by a technology of the stack", async ({ page }) => {
 		await page.goto("/");
 		await about(page).getByRole("link", { name: "Angular: see the projects" }).click();

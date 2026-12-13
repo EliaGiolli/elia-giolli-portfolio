@@ -87,6 +87,13 @@ export const ui = {
 		"about.stackTitle": "Stack",
 		"about.stackTech": "{tech}: see the projects",
 		"about.stackProjects": "See the projects",
+		"about.qualityTitle": "Quality built in",
+		"about.qualityText": "Not a separate step: part of every component I write.",
+		"about.qualityAccessibility": "Accessibility (WCAG)",
+		"about.qualitySemanticHtml": "Semantic HTML",
+		"about.qualityWebVitals": "Core Web Vitals",
+		"about.qualitySeo": "Technical SEO",
+		"about.qualityTesting": "Testing",
 
 		// Projects
 		"projects.all": "View all {count} projects",

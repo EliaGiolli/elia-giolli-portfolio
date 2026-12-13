@@ -1,6 +1,7 @@
 ---
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import { useTranslations } from "../../shared/helpers";
+import QualityCard from "./QualityCard.astro";
 import StackCard from "./StackCard.astro";
 import WhoIAmCard from "./WhoIAmCard.astro";
 
@@ -12,5 +13,6 @@ const t = useTranslations(Astro.currentLocale);
 	<div class="grid gap-4 md:grid-cols-2">
 		<WhoIAmCard />
 		<StackCard />
+		<QualityCard />
 	</div>
 </HomeSection>

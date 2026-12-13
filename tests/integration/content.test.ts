@@ -135,6 +135,14 @@ describe("homepage", () => {
 		expect(items.every((item) => item.querySelector("svg")?.getAttribute("aria-hidden") === "true")).toBe(true);
 	});
 
+	it("lists the quality keywords as plain text, with SEO among them", () => {
+		const card = document.querySelector("#about article[aria-labelledby='about-quality']");
+
+		expect(text(card?.querySelector("h3"))).toBe("Quality built in");
+		expect([...(card?.querySelectorAll("li") ?? [])].map(text)).toEqual(["Accessibility (WCAG)", "Semantic HTML", "Core Web Vitals", "Technical SEO", "Testing"]);
+		expect(card?.querySelector("a, button")).toBeNull();
+	});
+
 	it("presents no SEO or analytics role in About", () => {
 		expect(text(document.querySelector("#about"))).not.toMatch(/analytics|Google|SEO specialist/i);
 	});
