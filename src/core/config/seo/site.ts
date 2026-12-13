@@ -31,9 +31,9 @@ export const CONTACT_LINK = { key: "nav.contact", href: "/#contact" } as const s
 export const HOME_SECTIONS = [
 	{ id: "about", key: "section.about" },
 	{ id: "projects", key: "section.projects" },
+	{ id: "experience", key: "section.experience" },
 	{ id: "case-studies", key: "section.caseStudies" },
-	{ id: "skills", key: "section.skills" },
-	{ id: "certificates", key: "section.certificates" },
+	{ id: "certifications", key: "section.certifications" },
 	{ id: "contact", key: "section.contact" },
 ] as const satisfies readonly { id: string; key: UiKey }[]
 

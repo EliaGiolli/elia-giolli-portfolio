@@ -95,7 +95,7 @@ Components never contain interface text. Every string lives in one dictionary, [
 import { useTranslations } from "../../shared/helpers";
 const t = useTranslations(Astro.currentLocale);
 ---
-<h2>{t("section.skills")}</h2>
+<h2>{t("section.about")}</h2>
 <p>{t("caseStudies.metricsOf", { title })}</p>
 ```
 

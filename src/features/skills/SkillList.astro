@@ -1,0 +1,16 @@
+---
+import { formatIndexNumber, useTranslations } from "../../shared/helpers";
+import { joinInline } from "./inlineList";
+import ListCard from "../../shared/components/ui/ListCard.astro";
+import ListCardList from "../../shared/components/ui/ListCardList.astro";
+import { skillGroups } from "./skills";
+
+// Closes the About section until phase 5 replaces it with the Stack card of the bento grid.
+const t = useTranslations(Astro.currentLocale);
+---
+
+<ListCardList as="ul" label={t("skills.listLabel")} class="mt-10">
+	{skillGroups.map((group, index) => (
+		<ListCard meta={formatIndexNumber(index + 1)} title={group.title} description={joinInline(group.items)} />
+	))}
+</ListCardList>

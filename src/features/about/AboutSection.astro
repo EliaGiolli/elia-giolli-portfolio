@@ -1,6 +1,7 @@
 ---
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import { useTranslations } from "../../shared/helpers";
+import SkillList from "../skills/SkillList.astro";
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -27,4 +28,5 @@ const t = useTranslations(Astro.currentLocale);
 			teams feel natural to me.
 		</p>
 	</div>
+	<SkillList />
 </HomeSection>

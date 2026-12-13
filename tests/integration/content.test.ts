@@ -18,13 +18,13 @@ describe("homepage", () => {
 	it("renders the sections in index order", () => {
 		const ids = [...document.querySelectorAll("main > section")].map((section) => section.id);
 
-		expect(ids).toEqual(["about", "projects", "case-studies", "skills", "certificates", "contact"]);
+		expect(ids).toEqual(["about", "projects", "experience", "case-studies", "certifications", "contact"]);
 	});
 
 	it("numbers the index and points each entry at its section", () => {
 		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')];
 
-		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#projects", "#case-studies", "#skills", "#certificates", "#contact"]);
+		expect(entries.map((link) => link.getAttribute("href"))).toEqual(["#about", "#projects", "#experience", "#case-studies", "#certifications", "#contact"]);
 		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05", "06"]);
 	});
 
@@ -65,6 +65,14 @@ describe("homepage", () => {
 		expect(text(link)).toMatch(/^View all 9 projects/);
 	});
 
+	it("lists the jobs newest first, each with its period and results", () => {
+		const cards = [...document.querySelectorAll("#experience h3")].map((heading) => heading.closest("li"));
+
+		expect(cards.map((card) => text(card?.querySelector("h3")))).toEqual(["IT Help Desk Agent · Var Group, Empoli", "Ground Steward · Aviapartner, Pisa airport"]);
+		expect(cards.map((card) => text(card?.querySelector("p")))).toEqual(["Dec 2025", "2022 · 2024"]);
+		expect(cards.map((card) => card?.querySelectorAll("ul li").length)).toEqual([3, 2]);
+	});
+
 	it("shows the empty state while there is no case study, without a link to the list", () => {
 		const section = document.getElementById("case-studies");
 
@@ -72,8 +80,8 @@ describe("homepage", () => {
 		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
 	});
 
-	it("opens the skills with the front-end stack and keeps SEO as a quality, with no analytics", () => {
-		const section = document.getElementById("skills");
+	it("opens the skills in About with the front-end stack and keeps SEO as a quality, with no analytics", () => {
+		const section = document.querySelector('#about ul[aria-label="Skills"]');
 		const titles = [...(section?.querySelectorAll("h3") ?? [])].map(text);
 
 		expect(titles[0]).toBe("Front-end stack");
@@ -83,11 +91,11 @@ describe("homepage", () => {
 	});
 
 	it("lists only the Cisco certificates, each one linking to its proof", () => {
-		const titles = [...document.querySelectorAll("#certificates h3")].map(text);
+		const titles = [...document.querySelectorAll("#certifications h3")].map(text);
 
 		expect(titles).toHaveLength(3);
 		expect(titles.some((title) => /SEO|Marketing/.test(title))).toBe(false);
-		for (const link of document.querySelectorAll("#certificates h3 a")) {
+		for (const link of document.querySelectorAll("#certifications h3 a")) {
 			expect(link.getAttribute("href")).toMatch(/^(https:\/\/|\/_astro\/.+\.webp$)/);
 		}
 	});

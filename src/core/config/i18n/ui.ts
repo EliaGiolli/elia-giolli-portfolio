@@ -22,9 +22,9 @@ export const ui = {
 		// Homepage sections: the index entries and the section headings
 		"section.about": "About",
 		"section.projects": "Projects",
+		"section.experience": "Experience",
 		"section.caseStudies": "Case studies",
-		"section.skills": "Skills",
-		"section.certificates": "Certifications",
+		"section.certifications": "Certifications",
 		"section.contact": "Contact",
 
 		// Navigation
@@ -66,8 +66,8 @@ export const ui = {
 		// Shared UI
 		"ui.tags": "Tags",
 
-		// Skills section
-		"skills.cvLink": "Full CV",
+		// Skills list in the About section
+		"skills.listLabel": "Skills",
 
 		// Projects
 		"projects.all": "View all {count} projects",
