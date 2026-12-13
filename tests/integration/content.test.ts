@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { existsInDist, loadPage, pages, readDist } from "./utils/dist";
 
@@ -25,8 +26,27 @@ describe("homepage", () => {
 		expect(buttons[1]?.getAttribute("href")).toBe("#projects");
 	});
 
+	it("opens the content with the real code of the projects schema, linked line by line on GitHub", () => {
+		const section = document.querySelector("main > section");
+		const rows = [...(section?.querySelectorAll("pre .line") ?? [])];
+		const numbers = rows.map((row) => row.firstElementChild?.textContent);
+		const code = rows.map((row) => row.textContent.slice(row.firstElementChild?.textContent.length)).join("\n");
+		const sourceFile = readFileSync("src/core/schemas/projectSchema.ts", "utf8").replaceAll("\r\n", "\n");
+
+		expect(text(section?.querySelector("h2"))).toBe("The code behind this page");
+		expect(text(section?.querySelector("figcaption"))).toBe("src/core/schemas/projectSchema.ts");
+		expect(code).toMatch(/^export const projectSchema/);
+		expect(sourceFile).toContain(code);
+		expect(rows.length).toBeGreaterThanOrEqual(10);
+		expect(rows.length).toBeLessThanOrEqual(15);
+		expect(rows.filter((row) => row.classList.contains("bg-surface-2"))).toHaveLength(3);
+		expect(section?.querySelector("a")?.getAttribute("href")).toBe(
+			`https://github.com/EliaGiolli/elia-giolli-portfolio/blob/main/src/core/schemas/projectSchema.ts#L${numbers[0] ?? ""}-L${numbers.at(-1) ?? ""}`,
+		);
+	});
+
 	it("renders the sections in index order", () => {
-		const ids = [...document.querySelectorAll("main > section")].map((section) => section.id);
+		const ids = [...document.querySelectorAll("main > section[id]")].map((section) => section.id);
 
 		expect(ids).toEqual(["about", "projects", "experience", "case-studies", "certifications", "contact"]);
 	});
@@ -40,7 +60,7 @@ describe("homepage", () => {
 
 	it("labels every section with an h2 named like its index entry", () => {
 		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')].map((link) => text(link.lastElementChild));
-		const labels = [...document.querySelectorAll("main > section")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
+		const labels = [...document.querySelectorAll("main > section[id]")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
 
 		expect(labels).toEqual(entries);
 	});

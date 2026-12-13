@@ -21,6 +21,10 @@ export const ui = {
 		"home.downloadCv": "Download CV",
 		"home.seeProjects": "See projects",
 
+		// Code window
+		"code.title": "The code behind this page",
+		"code.github": "View on GitHub",
+
 		// Homepage sections: the index entries and the section headings
 		"section.about": "About",
 		"section.projects": "Projects",

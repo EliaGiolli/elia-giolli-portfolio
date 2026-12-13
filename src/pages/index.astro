@@ -1,6 +1,7 @@
 ---
 import HomeLayout from "../core/layouts/HomeLayout.astro";
 import AboutSection from "../features/about/AboutSection.astro";
+import CodeShowcase from "../features/code-showcase/CodeShowcase.astro";
 import ProjectsSection from "../features/projects/ProjectsSection.astro";
 import ExperienceSection from "../features/experience/ExperienceSection.astro";
 import CaseStudiesSection from "../features/case-studies/CaseStudiesSection.astro";
@@ -25,6 +26,8 @@ const personSchema = buildPersonSchema({
 
 <HomeLayout ogType="profile">
 	<JsonLd slot="head" schema={personSchema} />
+
+	<CodeShowcase />
 
 	{/* Same order as HOME_SECTIONS: the index numbers follow it. */}
 	<AboutSection />

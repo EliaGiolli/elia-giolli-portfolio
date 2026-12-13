@@ -85,3 +85,28 @@ test.describe("homepage top bar", () => {
 		});
 	});
 });
+
+test.describe("code window", () => {
+	const codeWindow = (page: import("@playwright/test").Page) => page.getByRole("region", { name: "The code behind this page" });
+
+	for (const width of [768, 1024, 1440]) {
+		test(`shows the code at ${width}px, without widening the page`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto("/");
+
+			await expect(codeWindow(page).getByText("export const projectSchema")).toBeVisible();
+			expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+		});
+	}
+
+	for (const width of [375, 767]) {
+		test(`is hidden at ${width}px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 812 });
+			await page.goto("/");
+
+			await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+			await expect(page.locator("#code-title")).toBeHidden();
+			await expect(page.locator("main pre")).toBeHidden();
+		});
+	}
+});

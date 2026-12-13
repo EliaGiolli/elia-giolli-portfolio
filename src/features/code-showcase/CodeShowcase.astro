@@ -1,0 +1,33 @@
+---
+import { Code } from "astro:components";
+import { REPO_URL } from "../../core/config/seo/site";
+// The file itself, as text: the window always shows the code the site is built with.
+import source from "../../core/schemas/projectSchema.ts?raw";
+import ArrowLink from "../../shared/components/ui/ArrowLink.astro";
+import { useTranslations } from "../../shared/helpers";
+import { codeExcerpt, propertyLines } from "./codeExcerpt";
+import { codeRows, codeTheme } from "./codeTheme";
+
+// Code window at the top of the homepage content, from 768px up. Shiki highlights it at build time:
+// no JavaScript reaches the browser.
+const t = useTranslations(Astro.currentLocale);
+const file = "src/core/schemas/projectSchema.ts";
+const { code, startLine, endLine } = codeExcerpt(source, { from: "export const projectSchema", to: "year:" });
+const highlighted = propertyLines(code, ["description", "coreTech", "technologies"]);
+const githubUrl = `${REPO_URL}/blob/main/${file}#L${startLine}-L${endLine}`;
+---
+
+<section aria-labelledby="code-title" class="mb-24 hidden md:block lg:mb-30">
+	<h2 id="code-title" class="mb-3 font-mono text-meta tracking-[0.08em] text-text-muted uppercase">{t("code.title")}</h2>
+	<figure class="overflow-hidden rounded-card bg-surface shadow-card">
+		<div class="flex items-center gap-4 border-b border-line px-5 py-3.5 font-mono text-meta">
+			<span class="flex gap-1.5" aria-hidden="true">
+				{[1, 2, 3].map(() => <span class="size-2.5 rounded-full bg-line"></span>)}
+			</span>
+			<figcaption class="min-w-0 flex-1 truncate">{file}</figcaption>
+			<span class="text-text-muted">TypeScript</span>
+		</div>
+		<Code code={code} lang="ts" theme={codeTheme} transformers={[codeRows(startLine, highlighted)]} />
+	</figure>
+	<ArrowLink label={t("code.github")} href={githubUrl} class="mt-3" />
+</section>
