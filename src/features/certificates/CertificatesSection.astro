@@ -17,7 +17,7 @@ const entries = await Promise.all(
 );
 ---
 
-<HomeSection id="certifications" label={t("section.certifications")}>
+<HomeSection id="certifications" title={t("section.certifications")}>
 	<ListCardList>
 		{entries.map(({ certificate, href }) => (
 			<ListCard meta={certificate.provider} title={certificate.title} href={href} description={certificate.copy} tags={[certificate.status]}>

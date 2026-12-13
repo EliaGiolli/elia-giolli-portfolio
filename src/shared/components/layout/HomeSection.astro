@@ -1,15 +1,19 @@
 ---
-import SectionLabel from "../ui/SectionLabel.astro";
+import { HOME_SECTIONS } from "../../../core/config/seo/site";
+import { formatIndexNumber } from "../../helpers";
+import SectionHeading from "../ui/SectionHeading.astro";
 
-// One homepage section: anchor, h2 (SectionLabel) and the x-intersect hook that moves the index.
+// One homepage section: anchor, numbered h2 and the x-intersect hook that moves the index.
 // Must sit inside the sectionIndex scope of HomeLayout.
 interface Props {
-	id: string;
-	label: string;
+	id: (typeof HOME_SECTIONS)[number]["id"];
+	title: string;
 }
 
-const { id, label } = Astro.props;
+const { id, title } = Astro.props;
 const titleId = `${id}-title`;
+// Same number as the index entry: both come from the order of HOME_SECTIONS.
+const num = formatIndexNumber(HOME_SECTIONS.findIndex((section) => section.id === id) + 1);
 // The % and the leading dashes in the modifiers are valid HTML but not a valid JSX attribute name,
 // so linters and formatters can't parse it written inline: spread it from an object instead.
 const intersectHook = { "x-intersect:enter.margin.-30%.0px.-65%.0px": `enter('${id}')` };
@@ -21,6 +25,6 @@ const intersectHook = { "x-intersect:enter.margin.-30%.0px.-65%.0px": `enter('${
 	class="mb-24 last:mb-0 lg:mb-30 lg:last:mb-0"
 	{...intersectHook}
 >
-	<SectionLabel id={titleId} label={label} />
+	<SectionHeading id={titleId} num={num} title={title} />
 	<slot />
 </section>

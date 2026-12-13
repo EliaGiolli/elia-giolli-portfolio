@@ -58,11 +58,16 @@ describe("homepage", () => {
 		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05", "06"]);
 	});
 
-	it("labels every section with an h2 named like its index entry", () => {
-		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')].map((link) => text(link.lastElementChild));
-		const labels = [...document.querySelectorAll("main > section[id]")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
+	it("labels every section with a visible h2, after the same number as its index entry", () => {
+		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')].map((link) => text(link.querySelector("span")));
+		const headings = [...document.querySelectorAll("main > section[id]")].map((section) => document.getElementById(section.getAttribute("aria-labelledby") ?? ""));
+		const numbers = headings.map((heading) => heading?.previousElementSibling);
 
-		expect(labels).toEqual(entries);
+		expect(headings.map((heading) => heading?.tagName)).toEqual(Array(6).fill("H2"));
+		expect(headings.map(text)).toEqual(["About", "Projects", "Experience", "Case studies", "Certifications", "Let's connect"]);
+		expect(headings.some((heading) => heading?.className.includes("sr-only"))).toBe(false);
+		expect(numbers.map(text)).toEqual(entries);
+		expect(numbers.every((number) => number?.getAttribute("aria-hidden") === "true")).toBe(true);
 	});
 
 	it("lists the six featured projects, NexCoin first", () => {

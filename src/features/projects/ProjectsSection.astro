@@ -13,7 +13,7 @@ const allProjects = sortedProjects(await getCollection("projects"), import.meta.
 const projects = featuredProjects(allProjects);
 ---
 
-<HomeSection id="projects" label={t("section.projects")}>
+<HomeSection id="projects" title={t("section.projects")}>
 	<ProjectList projects={projects} emptyMessage={t("projects.filterEmptyFeatured")}>
 		<ArrowLink
 			label={t("projects.all", { count: allProjects.length })}

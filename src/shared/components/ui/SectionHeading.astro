@@ -1,0 +1,16 @@
+---
+// The visible h2 of a homepage section, after its number in the index. The number is decorative:
+// screen readers hear only the title.
+interface Props {
+	id: string;
+	num: string;
+	title: string;
+}
+
+const { id, num, title } = Astro.props;
+---
+
+<div class="mb-6 flex items-baseline gap-3.5">
+	<span class="font-mono text-[13px] text-text-muted" aria-hidden="true">{num}</span>
+	<h2 id={id} class="text-[22px] leading-[1.2] font-bold tracking-[-0.02em] text-text lg:text-[26px]">{title}</h2>
+</div>

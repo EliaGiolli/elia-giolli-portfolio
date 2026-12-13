@@ -8,7 +8,7 @@ import { jobs } from "./experience";
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<HomeSection id="experience" label={t("section.experience")}>
+<HomeSection id="experience" title={t("section.experience")}>
 	<ListCardList>
 		{jobs.map((job) => (
 			<ListCard meta={job.period} title={`${job.role} · ${job.company}`}>

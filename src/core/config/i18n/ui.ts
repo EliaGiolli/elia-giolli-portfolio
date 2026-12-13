@@ -25,7 +25,7 @@ export const ui = {
 		"code.title": "The code behind this page",
 		"code.github": "View on GitHub",
 
-		// Homepage sections: the index entries and the section headings
+		// Homepage sections: the index entries and the section headings (Contact has its own: contact.title)
 		"section.about": "About",
 		"section.projects": "Projects",
 		"section.experience": "Experience",
@@ -125,6 +125,7 @@ export const ui = {
 		"caseStudies.repository": "GitHub repository",
 
 		// Contact (copy from the marketing note)
+		"contact.title": "Let's connect",
 		"contact.intro":
 			"I'm looking for <strong>front-end developer</strong> roles (Angular, React or Next.js), anywhere in Italy or the EU, and I'm <strong>available now</strong>. The fastest way to reach me is LinkedIn: send me a connection request with a short note. You can also write me an email or use the form below.",
 		"contact.name": "Name",
