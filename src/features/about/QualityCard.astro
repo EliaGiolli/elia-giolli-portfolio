@@ -1,0 +1,22 @@
+---
+import { useTranslations } from "../../shared/helpers";
+import BentoCard from "./BentoCard.astro";
+
+// Keywords, not technologies: outlined pills, so they don't read as the filled tech Chips.
+// Phones get the keywords alone.
+const t = useTranslations(Astro.currentLocale);
+const keywords = [
+	t("about.qualityAccessibility"),
+	t("about.qualitySemanticHtml"),
+	t("about.qualityWebVitals"),
+	t("about.qualitySeo"),
+	t("about.qualityTesting"),
+];
+---
+
+<BentoCard id="about-quality" title={t("about.qualityTitle")}>
+	<p class="hidden md:block">{t("about.qualityText")}</p>
+	<ul class="flex list-none flex-wrap gap-2 p-0">
+		{keywords.map((keyword) => <li class="rounded-pill border border-line px-3 py-1.5 text-chip text-text">{keyword}</li>)}
+	</ul>
+</BentoCard>

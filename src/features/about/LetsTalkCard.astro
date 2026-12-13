@@ -1,0 +1,19 @@
+---
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../../core/config/seo/site";
+import ButtonLink from "../../shared/components/ui/ButtonLink.astro";
+import { useTranslations } from "../../shared/helpers";
+import BentoCard from "./BentoCard.astro";
+
+// Closes the grid with the two ways to reach me. Both buttons are outlined: the filled one is in Contact.
+// From 768px the buttons sit on the right, centred on the title and the text.
+const t = useTranslations(Astro.currentLocale);
+const button = "flex-1 justify-center md:flex-none";
+---
+
+<BentoCard id="about-talk" title={t("about.talkTitle")} wide class="md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-x-6 md:gap-y-1">
+	<p>{t("about.talkText")}</p>
+	<div class="flex gap-3 md:col-start-2 md:row-span-2 md:row-start-1">
+		<ButtonLink label={t("social.linkedin")} href={LINKEDIN_URL} class={button} />
+		<ButtonLink label={t("social.email")} href={`mailto:${CONTACT_EMAIL}`} class={button} />
+	</div>
+</BentoCard>

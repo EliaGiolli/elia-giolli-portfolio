@@ -36,11 +36,14 @@ export function codeRows(startLine: number, highlighted: readonly number[]): Shi
 		},
 		line(node, line) {
 			this.addClassToHast(node, "pr-5 pl-3");
-			if (highlighted.includes(line)) this.addClassToHast(node, "bg-surface-2");
+			const isHighlighted = highlighted.includes(line);
+			if (isHighlighted) this.addClassToHast(node, "bg-surface-2");
+			// Both number colours reach 4.5:1 on their row; text-muted would not on surface-2.
+			const numberColor = isHighlighted ? "text-text-body" : "text-text-muted";
 			node.children.unshift({
 				type: "element",
 				tagName: "span",
-				properties: { class: "mr-5 inline-block w-7 text-right text-toc-line select-none", ariaHidden: "true" },
+				properties: { class: `mr-5 inline-block w-7 text-right ${numberColor} select-none`, ariaHidden: "true" },
 				children: [{ type: "text", value: String(startLine + line - 1) }],
 			});
 		},

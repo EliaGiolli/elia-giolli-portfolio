@@ -11,7 +11,7 @@ const t = useTranslations(Astro.currentLocale);
 const caseStudies = publishedEntries(await getCollection("caseStudies"), import.meta.env.DEV);
 ---
 
-<HomeSection id="case-studies" label={t("section.caseStudies")}>
+<HomeSection id="case-studies" title={t("section.caseStudies")}>
 	{caseStudies.length > 0 ? (
 		<>
 			<ListCardList>

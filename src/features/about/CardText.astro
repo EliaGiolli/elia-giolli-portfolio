@@ -1,0 +1,14 @@
+---
+// A paragraph of a bento card, from the dictionary (it may hold <strong>). With `short`, phones read
+// that version instead: only one of the two is ever displayed, so screen readers hear it once.
+interface Props {
+	text: string;
+	short?: string;
+}
+
+const { text, short } = Astro.props;
+const strong = "[&_strong]:font-medium [&_strong]:text-text";
+---
+
+{short && <p class:list={[strong, "md:hidden"]} set:html={short} />}
+<p class:list={[strong, short && "hidden md:block"]} set:html={text} />

@@ -1,0 +1,12 @@
+---
+import { useTranslations } from "../../shared/helpers";
+import BentoCard from "./BentoCard.astro";
+import CardText from "./CardText.astro";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<BentoCard id="about-who" title={t("about.whoTitle")} wide>
+	<CardText text={t("about.whoProjects")} short={t("about.whoProjectsShort")} />
+	<CardText text={t("about.whoMethod")} short={t("about.whoMethodShort")} />
+</BentoCard>

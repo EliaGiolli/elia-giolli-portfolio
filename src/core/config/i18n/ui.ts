@@ -25,7 +25,7 @@ export const ui = {
 		"code.title": "The code behind this page",
 		"code.github": "View on GitHub",
 
-		// Homepage sections: the index entries and the section headings
+		// Homepage sections: the index entries and the section headings (Contact has its own: contact.title)
 		"section.about": "About",
 		"section.projects": "Projects",
 		"section.experience": "Experience",
@@ -74,8 +74,38 @@ export const ui = {
 		// Shared UI
 		"ui.tags": "Tags",
 
-		// Skills list in the About section
-		"skills.listLabel": "Skills",
+		// About cards (the Short texts replace the full ones on phones)
+		"about.whoTitle": "Who I am",
+		"about.whoProjects":
+			"I'm a front-end developer working with <strong>Angular, React and Next.js</strong> in TypeScript. My most complete projects are <strong>NexCoin</strong>, a Next.js app with authentication, a PostgreSQL database and unit, integration and end-to-end tests in CI, and <strong>Shelfspot</strong>, an Angular app where RxJS operators and strict types shape the data from the OpenLibrary API.",
+		"about.whoProjectsShort":
+			"I'm a front-end developer working with <strong>Angular, React and Next.js</strong> in TypeScript. My most complete projects are NexCoin (Next.js) and Shelfspot (Angular).",
+		"about.whoMethod":
+			"Before front-end I worked in IT support for the Volkswagen/MAN logistics network, and before that at Pisa airport. Both taught me one method: understand the problem before touching anything, see it with the person who has it, write down what I found. I bring it to every bug. I also speak English, Russian, Spanish and German, so international teams feel natural to me.",
+		"about.whoMethodShort":
+			"Before front-end I worked in IT support and at Pisa airport: understand the problem first, see it with the person who has it, write down what I found.",
+		"about.stackTitle": "Stack",
+		"about.stackTech": "{tech}: see the projects",
+		"about.stackProjects": "See the projects",
+		"about.qualityTitle": "Quality built in",
+		"about.qualityText": "Not a separate step: part of every component I write.",
+		"about.qualityAccessibility": "Accessibility (WCAG)",
+		"about.qualitySemanticHtml": "Semantic HTML",
+		"about.qualityWebVitals": "Core Web Vitals",
+		"about.qualitySeo": "Technical SEO",
+		"about.qualityTesting": "Testing",
+		"about.howTitle": "How I work",
+		"about.howText":
+			"I plan before I code, then break the work into small tasks. I work with an AI agent (Claude Code) like a colleague: <strong>I write the parts that teach me something new</strong>, it handles repetitive tasks and tests, and it stops after every commit so I can read the code before anything moves on.",
+		"about.howTextShort":
+			"I plan before I code. I work with Claude Code like a colleague: I write the parts that teach me something new, and it stops after every commit so I can read the code.",
+		"about.principleAccessible": "<strong>Accessible from the first line:</strong> semantic HTML, keyboard, screen readers and contrast, checked with axe.",
+		"about.principleFast": "<strong>Fast and findable:</strong> Core Web Vitals, server rendering where it helps, meta tags and structured data.",
+		"about.principleData": "<strong>Data checked at the edges:</strong> API responses validated with Zod and typed end to end.",
+		"about.principleTested": "<strong>Tested where it breaks:</strong> unit, integration and end-to-end tests on every pull request.",
+		"about.principleReviewed": "<strong>Reviewed before it ships:</strong> small commits, readable pull requests, comments that explain why.",
+		"about.talkTitle": "Let's talk",
+		"about.talkText": "Available now, anywhere in Italy or the EU.",
 
 		// Projects
 		"projects.all": "View all {count} projects",
@@ -125,6 +155,7 @@ export const ui = {
 		"caseStudies.repository": "GitHub repository",
 
 		// Contact (copy from the marketing note)
+		"contact.title": "Let's connect",
 		"contact.intro":
 			"I'm looking for <strong>front-end developer</strong> roles (Angular, React or Next.js), anywhere in Italy or the EU, and I'm <strong>available now</strong>. The fastest way to reach me is LinkedIn: send me a connection request with a short note. You can also write me an email or use the form below.",
 		"contact.name": "Name",

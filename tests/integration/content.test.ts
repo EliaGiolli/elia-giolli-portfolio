@@ -58,11 +58,16 @@ describe("homepage", () => {
 		expect(entries.map((link) => text(link.querySelector("span")))).toEqual(["01", "02", "03", "04", "05", "06"]);
 	});
 
-	it("labels every section with an h2 named like its index entry", () => {
-		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')].map((link) => text(link.lastElementChild));
-		const labels = [...document.querySelectorAll("main > section[id]")].map((section) => text(document.getElementById(section.getAttribute("aria-labelledby") ?? "")));
+	it("labels every section with a visible h2, after the same number as its index entry", () => {
+		const entries = [...document.querySelectorAll('nav[aria-label="Index"] a')].map((link) => text(link.querySelector("span")));
+		const headings = [...document.querySelectorAll("main > section[id]")].map((section) => document.getElementById(section.getAttribute("aria-labelledby") ?? ""));
+		const numbers = headings.map((heading) => heading?.previousElementSibling);
 
-		expect(labels).toEqual(entries);
+		expect(headings.map((heading) => heading?.tagName)).toEqual(Array(6).fill("H2"));
+		expect(headings.map(text)).toEqual(["About", "Projects", "Experience", "Case studies", "Certifications", "Let's connect"]);
+		expect(headings.some((heading) => heading?.className.includes("sr-only"))).toBe(false);
+		expect(numbers.map(text)).toEqual(entries);
+		expect(numbers.every((number) => number?.getAttribute("aria-hidden") === "true")).toBe(true);
 	});
 
 	it("lists the six featured projects, NexCoin first", () => {
@@ -110,14 +115,63 @@ describe("homepage", () => {
 		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
 	});
 
-	it("opens the skills in About with the front-end stack and keeps SEO as a quality, with no analytics", () => {
-		const section = document.querySelector('#about ul[aria-label="Skills"]');
-		const titles = [...(section?.querySelectorAll("h3") ?? [])].map(text);
+	it("opens the About grid with the Who I am card, labelled by its h3", () => {
+		const card = document.querySelector("#about article");
+		const heading = card?.querySelector("h3");
 
-		expect(titles[0]).toBe("Front-end stack");
-		expect(titles.at(-1)).toBe("Quality built in");
-		expect(text(section)).toContain("Angular · React · Next.js · TypeScript");
-		expect(text(section)).not.toMatch(/analytics|Google|Cisco/i);
+		expect(text(heading)).toBe("Who I am");
+		expect(card?.getAttribute("aria-labelledby")).toBe(heading?.id);
+		expect(text(card)).toContain("My most complete projects are NexCoin, a Next.js app");
+		expect([...(card?.querySelectorAll("strong") ?? [])].map(text)).toContain("Angular, React and Next.js");
+	});
+
+	it("shows the stack with a decorative logo next to each name, linking only the filterable technologies", () => {
+		const items = [...document.querySelectorAll("#about article[aria-labelledby='about-stack'] li")];
+		const links = items.map((item) => item.querySelector("a"));
+
+		expect(items.map(text)).toEqual(["HTML", "CSS", "TypeScript", "Angular", "React", "Next.js"]);
+		expect(links.map((link) => link?.getAttribute("href"))).toEqual([undefined, undefined, undefined, "/?tech=angular#projects", "/?tech=react#projects", "/?tech=nextjs#projects"]);
+		expect(links.at(-1)?.getAttribute("aria-label")).toBe("Next.js: see the projects");
+		expect(items.every((item) => item.querySelector("span")?.getAttribute("translate") === "no")).toBe(true);
+		expect(items.every((item) => item.querySelector("svg")?.getAttribute("aria-hidden") === "true")).toBe(true);
+	});
+
+	it("lists the quality keywords as plain text, with SEO among them", () => {
+		const card = document.querySelector("#about article[aria-labelledby='about-quality']");
+
+		expect(text(card?.querySelector("h3"))).toBe("Quality built in");
+		expect([...(card?.querySelectorAll("li") ?? [])].map(text)).toEqual(["Accessibility (WCAG)", "Semantic HTML", "Core Web Vitals", "Technical SEO", "Testing"]);
+		expect(card?.querySelector("a, button")).toBeNull();
+	});
+
+	it("tells how I work with the AI agent, then five numbered principles", () => {
+		const card = document.querySelector("#about article[aria-labelledby='about-how']");
+		const principles = [...(card?.querySelectorAll("ol li") ?? [])];
+
+		expect(text(card?.querySelector("h3"))).toBe("How I work");
+		expect(text(card)).toContain("it stops after every commit so I can read the code before anything moves on.");
+		expect(principles.map((principle) => text(principle.firstElementChild))).toEqual(["01", "02", "03", "04", "05"]);
+		expect(principles.map((principle) => text(principle.querySelector("strong")))).toEqual([
+			"Accessible from the first line:",
+			"Fast and findable:",
+			"Data checked at the edges:",
+			"Tested where it breaks:",
+			"Reviewed before it ships:",
+		]);
+	});
+
+	it("closes the About grid with LinkedIn and Email as outline buttons", () => {
+		const cards = [...document.querySelectorAll("#about article")];
+		const buttons = [...(cards.at(-1)?.querySelectorAll("a") ?? [])];
+
+		expect(cards.map((card) => text(card.querySelector("h3")))).toEqual(["Who I am", "Stack", "Quality built in", "How I work", "Let's talk"]);
+		expect(text(cards.at(-1))).toContain("Available now, anywhere in Italy or the EU.");
+		expect(buttons.map((button) => button.getAttribute("href"))).toEqual(["https://www.linkedin.com/in/eliagiolli/", "mailto:eliagiolli22@gmail.com"]);
+		expect(buttons.some((button) => button.classList.contains("bg-accent"))).toBe(false);
+	});
+
+	it("presents no SEO or analytics role in About", () => {
+		expect(text(document.querySelector("#about"))).not.toMatch(/analytics|Google|SEO specialist/i);
 	});
 
 	it("lists only the Cisco certificates, each one linking to its proof", () => {

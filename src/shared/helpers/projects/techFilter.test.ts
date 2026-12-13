@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesTech, parseTechParam, techNames, techPath, techUrl, toggleTech } from "./techFilter";
+import { homeProjectsPath, matchesTech, parseTechParam, techNames, techPath, techUrl, toggleTech } from "./techFilter";
 
 describe("parseTechParam", () => {
 	it("reads one or more technologies from ?tech=", () => {
@@ -61,6 +61,16 @@ describe("techPath", () => {
 	it("adds the selection to a path", () => {
 		expect(techPath("/projects/", ["astro"])).toBe("/projects/?tech=astro");
 		expect(techPath("/projects/", [])).toBe("/projects/");
+	});
+});
+
+describe("homeProjectsPath", () => {
+	it("opens the homepage projects filtered by the selection", () => {
+		expect(homeProjectsPath(["angular"])).toBe("/?tech=angular#projects");
+	});
+
+	it("drops the filter when nothing is selected", () => {
+		expect(homeProjectsPath([])).toBe("/#projects");
 	});
 });
 

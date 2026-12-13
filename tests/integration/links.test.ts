@@ -32,7 +32,8 @@ describe("internal links", () => {
 		for (const page of pages) {
 			for (const link of page.document.querySelectorAll('a[href*="#"]')) {
 				const href = link.getAttribute("href") ?? "";
-				const [path, hash] = href.split("#");
+				const [address, hash] = href.split("#");
+				const path = address?.split("?")[0];
 				if (!hash || (path && !path.startsWith("/"))) continue;
 
 				const target = path ? loadPage(path.endsWith("/") ? path : `${path}/`) : page;
