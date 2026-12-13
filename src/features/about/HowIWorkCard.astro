@@ -1,0 +1,28 @@
+---
+import { formatIndexNumber, useTranslations } from "../../shared/helpers";
+import BentoCard from "./BentoCard.astro";
+import CardText from "./CardText.astro";
+
+// How I use the AI agent, then five numbered principles. Phones get a shorter text and no principles.
+const t = useTranslations(Astro.currentLocale);
+const principles = [
+	t("about.principleAccessible"),
+	t("about.principleFast"),
+	t("about.principleData"),
+	t("about.principleTested"),
+	t("about.principleReviewed"),
+];
+---
+
+<BentoCard id="about-how" title={t("about.howTitle")} wide>
+	<CardText text={t("about.howText")} short={t("about.howTextShort")} />
+	{/* Two columns, or one where the card is too narrow for them (around 1024px). */}
+	<ol class="hidden list-none grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-7 gap-y-3 p-0 text-[15px] leading-[1.6] md:grid">
+		{principles.map((principle, index) => (
+			<li class="flex gap-3">
+				<span class="w-5 shrink-0 font-mono text-meta leading-6 text-text-muted" aria-hidden="true">{formatIndexNumber(index + 1)}</span>
+				<span class="[&_strong]:font-semibold [&_strong]:text-text" set:html={principle} />
+			</li>
+		))}
+	</ol>
+</BentoCard>

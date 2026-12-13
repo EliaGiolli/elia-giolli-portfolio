@@ -143,6 +143,22 @@ describe("homepage", () => {
 		expect(card?.querySelector("a, button")).toBeNull();
 	});
 
+	it("tells how I work with the AI agent, then five numbered principles", () => {
+		const card = document.querySelector("#about article[aria-labelledby='about-how']");
+		const principles = [...(card?.querySelectorAll("ol li") ?? [])];
+
+		expect(text(card?.querySelector("h3"))).toBe("How I work");
+		expect(text(card)).toContain("it stops after every commit so I can read the code before anything moves on.");
+		expect(principles.map((principle) => text(principle.firstElementChild))).toEqual(["01", "02", "03", "04", "05"]);
+		expect(principles.map((principle) => text(principle.querySelector("strong")))).toEqual([
+			"Accessible from the first line:",
+			"Fast and findable:",
+			"Data checked at the edges:",
+			"Tested where it breaks:",
+			"Reviewed before it ships:",
+		]);
+	});
+
 	it("presents no SEO or analytics role in About", () => {
 		expect(text(document.querySelector("#about"))).not.toMatch(/analytics|Google|SEO specialist/i);
 	});

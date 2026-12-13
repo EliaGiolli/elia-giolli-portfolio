@@ -1,6 +1,7 @@
 ---
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
 import { useTranslations } from "../../shared/helpers";
+import HowIWorkCard from "./HowIWorkCard.astro";
 import QualityCard from "./QualityCard.astro";
 import StackCard from "./StackCard.astro";
 import WhoIAmCard from "./WhoIAmCard.astro";
@@ -14,5 +15,6 @@ const t = useTranslations(Astro.currentLocale);
 		<WhoIAmCard />
 		<StackCard />
 		<QualityCard />
+		<HowIWorkCard />
 	</div>
 </HomeSection>

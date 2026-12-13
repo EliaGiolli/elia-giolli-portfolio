@@ -94,6 +94,16 @@ export const ui = {
 		"about.qualityWebVitals": "Core Web Vitals",
 		"about.qualitySeo": "Technical SEO",
 		"about.qualityTesting": "Testing",
+		"about.howTitle": "How I work",
+		"about.howText":
+			"I plan before I code, then break the work into small tasks. I work with an AI agent (Claude Code) like a colleague: <strong>I write the parts that teach me something new</strong>, it handles repetitive tasks and tests, and it stops after every commit so I can read the code before anything moves on.",
+		"about.howTextShort":
+			"I plan before I code. I work with Claude Code like a colleague: I write the parts that teach me something new, and it stops after every commit so I can read the code.",
+		"about.principleAccessible": "<strong>Accessible from the first line:</strong> semantic HTML, keyboard, screen readers and contrast, checked with axe.",
+		"about.principleFast": "<strong>Fast and findable:</strong> Core Web Vitals, server rendering where it helps, meta tags and structured data.",
+		"about.principleData": "<strong>Data checked at the edges:</strong> API responses validated with Zod and typed end to end.",
+		"about.principleTested": "<strong>Tested where it breaks:</strong> unit, integration and end-to-end tests on every pull request.",
+		"about.principleReviewed": "<strong>Reviewed before it ships:</strong> small commits, readable pull requests, comments that explain why.",
 
 		// Projects
 		"projects.all": "View all {count} projects",

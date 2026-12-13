@@ -37,6 +37,19 @@ test.describe("about grid", () => {
 		await expect(sentence).toBeHidden();
 	});
 
+	test("keeps the five principles of How I work off phones", async ({ page }) => {
+		const card = about(page).getByRole("article", { name: "How I work" });
+
+		await page.setViewportSize({ width: 768, height: 900 });
+		await page.goto("/");
+		await expect(card.getByRole("listitem")).toHaveCount(5);
+		await expect(card.locator("p:visible")).toHaveText(/^I plan before I code, then break the work/);
+
+		await page.setViewportSize({ width: 375, height: 812 });
+		await expect(card.getByRole("listitem")).toHaveCount(0);
+		await expect(card.locator("p:visible")).toHaveText(/^I plan before I code\. I work with Claude Code/);
+	});
+
 	test("opens the projects filtered by a technology of the stack", async ({ page }) => {
 		await page.goto("/");
 		await about(page).getByRole("link", { name: "Angular: see the projects" }).click();
