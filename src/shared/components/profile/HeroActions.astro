@@ -1,0 +1,15 @@
+---
+import { useTranslations } from "../../helpers";
+import { CV_PATH } from "../../../core/config/seo/site";
+import ButtonLink from "../ui/ButtonLink.astro";
+
+// The two buttons of the hero: Download CV is the filled one of the view.
+// Below 1024px they take the whole width, stacked on phones and side by side on tablets.
+const t = useTranslations(Astro.currentLocale);
+const width = "min-h-12 justify-center sm:flex-1 lg:min-h-11 lg:flex-none";
+---
+
+<div class="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-7 lg:flex-wrap lg:short:mt-5">
+	<ButtonLink href={CV_PATH} label={t("home.downloadCv")} variant="primary" note="PDF" class={width} download />
+	<ButtonLink href="#projects" label={t("home.seeProjects")} class={width} />
+</div>

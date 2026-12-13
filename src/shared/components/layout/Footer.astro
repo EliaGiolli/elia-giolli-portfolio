@@ -2,7 +2,7 @@
 import { useTranslations } from "../../helpers";
 import { externalLinkAttributes } from "../../helpers/navigation/links";
 import { ANALYTICS_ID } from "../../../core/config/seo/analytics";
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, REPO_URL, SITE_NAME, SITE_TAGLINE } from "../../../core/config/seo/site";
+import { CONTACT_EMAIL, CV_PATH, GITHUB_URL, LINKEDIN_URL, REPO_URL, SITE_NAME, SITE_TAGLINE } from "../../../core/config/seo/site";
 
 interface Props {
 	class?: string;
@@ -13,7 +13,7 @@ const t = useTranslations(Astro.currentLocale);
 const hasAnalytics = Boolean(ANALYTICS_ID);
 const links = [
 	{ label: t("nav.caseStudies"), href: "/case-studies/" },
-	{ label: t("nav.cv"), href: "/cv/" },
+	{ label: t("nav.cv"), href: CV_PATH },
 	{ label: t("social.email"), href: `mailto:${CONTACT_EMAIL}` },
 	{ label: t("social.linkedin"), href: LINKEDIN_URL },
 	{ label: t("social.github"), href: GITHUB_URL },

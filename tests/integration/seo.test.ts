@@ -14,7 +14,6 @@ const EXPECTED_ROUTES = [
 	"/projects/colles-taciti/",
 	"/projects/performonitoring-dashboard/",
 	"/projects/jobtracker/",
-	"/cv/",
 	"/privacy/",
 ];
 

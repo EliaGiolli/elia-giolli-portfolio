@@ -13,7 +13,7 @@ const { items } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<nav aria-label={t("nav.index")} class="mt-16 hidden lg:block lg:short:mt-8">
+<nav aria-label={t("nav.index")} class="mt-14 hidden lg:block lg:short:mt-8">
 	<ol class="flex list-none flex-col gap-1 p-0 lg:short:gap-0">
 		{items.map((item) => (
 			<li>

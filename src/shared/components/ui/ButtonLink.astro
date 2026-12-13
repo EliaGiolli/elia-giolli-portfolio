@@ -9,12 +9,16 @@ interface Props {
 	href: string;
 	label: string;
 	variant?: "primary" | "secondary";
+	// Short note after the label, in place of the arrow: the format of a file ("PDF").
+	note?: string;
 	class?: string;
+	// Anything else (e.g. download) goes on the <a>.
+	[key: string]: unknown;
 }
 
-const { href, label, variant = "secondary", class: extraClass } = Astro.props;
+const { href, label, variant = "secondary", note, class: extraClass, ...attributes } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
-const arrow = linkArrow(href);
+const arrow = note ? "" : linkArrow(href);
 const externalAttributes = externalLinkAttributes(href);
 const variants = {
 	primary: "bg-accent text-bg hover:bg-text",
@@ -30,8 +34,11 @@ const variants = {
 		extraClass,
 	)}
 	{...externalAttributes}
+	{...attributes}
 >
 	{label}
-	{arrow && <span aria-hidden="true">{arrow}</span>}
+	{/* The spaces keep the words apart for screen readers; flex hides them on screen. */}
+	{note && <>{" "}<span class="font-mono text-meta font-normal">{note}</span></>}
+	{arrow && <>{" "}<span aria-hidden="true">{arrow}</span></>}
 	{externalAttributes.target && <span class="sr-only">{t("link.newTab")}</span>}
 </a>

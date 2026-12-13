@@ -18,6 +18,8 @@ export const ui = {
 		// Homepage header
 		"home.intro":
 			"I build accessible, well-tested interfaces with Angular, React and Next.js. Even when I only own the front end, I think about the API contract, the auth flow and the data behind each screen.",
+		"home.downloadCv": "Download CV",
+		"home.seeProjects": "See projects",
 
 		// Homepage sections: the index entries and the section headings
 		"section.about": "About",

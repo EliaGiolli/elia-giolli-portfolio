@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadPage, pages } from "./utils/dist";
+import { existsInDist, loadPage, pages, readDist } from "./utils/dist";
 
 const text = (element: Element | null | undefined) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
 // A card title without the decorative arrow of its link.
@@ -13,6 +13,16 @@ describe("homepage", () => {
 		expect(text(document.querySelector("header"))).toContain("Front-end Developer");
 		expect(text(document.querySelector("header"))).toContain("I build accessible, well-tested interfaces with Angular, React and Next.js.");
 		expect(text(document.querySelector("header"))).not.toMatch(/SEO|Analytics/);
+	});
+
+	it("shows the stack line and the two buttons, only Download CV filled", () => {
+		const header = document.querySelector("header");
+		const buttons = [...(header?.querySelectorAll('a[class*="rounded-pill"]') ?? [])];
+
+		expect(text(header)).toContain("Angular · React · Next.js · TypeScript");
+		expect(buttons.map(text)).toEqual(["Download CV PDF", "See projects →"]);
+		expect(buttons.map((button) => button.classList.contains("bg-accent"))).toEqual([true, false]);
+		expect(buttons[1]?.getAttribute("href")).toBe("#projects");
 	});
 
 	it("renders the sections in index order", () => {
@@ -150,11 +160,10 @@ describe("case studies page", () => {
 });
 
 describe("old SEO positioning", () => {
-	// /cv keeps its SEO content until phase 4 rewrites it; SEO stays only as a quality ("Technical SEO").
-	const rewritten = pages.filter((page) => page.route !== "/cv/");
+	// SEO stays only as a quality ("Technical SEO").
 	const oldWording = /SEO specialist|analytics specialist|web analyst|Semrush|HubSpot|marketing/i;
 
-	it.each(rewritten.map((page) => [page.route, page] as const))("is gone from %s, head included", (_route, { document }) => {
+	it.each(pages.map((page) => [page.route, page] as const))("is gone from %s, head included", (_route, { document }) => {
 		const description = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
 
 		expect(`${document.title} ${description} ${text(document.body)}`).not.toMatch(oldWording);
@@ -162,8 +171,21 @@ describe("old SEO positioning", () => {
 });
 
 describe("CV", () => {
-	it("uses the shared tagline", () => {
-		expect(text(loadPage("/cv/").document.body)).toContain("Front-end Developer (Angular, React, Next.js)");
+	it("is the same PDF from the hero, the navigation and the footer", () => {
+		const home = loadPage("/").document;
+		const links = [
+			home.querySelector("header a[download]"),
+			home.querySelector('footer a[href$=".pdf"]'),
+			loadPage("/projects/").document.querySelector('nav[aria-label="Main navigation"] a[href$=".pdf"]'),
+		];
+		const [href] = links.map((link) => link?.getAttribute("href"));
+
+		expect(links.every((link) => link?.getAttribute("href") === href)).toBe(true);
+		expect(readDist(href?.slice(1) ?? "")).toMatch(/^%PDF-/);
+	});
+
+	it("no longer has its own page", () => {
+		expect(existsInDist("cv/index.html")).toBe(false);
 	});
 });
 
