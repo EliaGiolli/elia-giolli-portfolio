@@ -74,6 +74,17 @@ export const ui = {
 		// Shared UI
 		"ui.tags": "Tags",
 
+		// About cards (the Short texts replace the full ones on phones)
+		"about.whoTitle": "Who I am",
+		"about.whoProjects":
+			"I'm a front-end developer working with <strong>Angular, React and Next.js</strong> in TypeScript. My most complete projects are <strong>NexCoin</strong>, a Next.js app with authentication, a PostgreSQL database and unit, integration and end-to-end tests in CI, and <strong>Shelfspot</strong>, an Angular app where RxJS operators and strict types shape the data from the OpenLibrary API.",
+		"about.whoProjectsShort":
+			"I'm a front-end developer working with <strong>Angular, React and Next.js</strong> in TypeScript. My most complete projects are NexCoin (Next.js) and Shelfspot (Angular).",
+		"about.whoMethod":
+			"Before front-end I worked in IT support for the Volkswagen/MAN logistics network, and before that at Pisa airport. Both taught me one method: understand the problem before touching anything, see it with the person who has it, write down what I found. I bring it to every bug. I also speak English, Russian, Spanish and German, so international teams feel natural to me.",
+		"about.whoMethodShort":
+			"Before front-end I worked in IT support and at Pisa airport: understand the problem first, see it with the person who has it, write down what I found.",
+
 		// Skills list in the About section
 		"skills.listLabel": "Skills",
 

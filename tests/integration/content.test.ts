@@ -115,6 +115,16 @@ describe("homepage", () => {
 		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
 	});
 
+	it("opens the About grid with the Who I am card, labelled by its h3", () => {
+		const card = document.querySelector("#about article");
+		const heading = card?.querySelector("h3");
+
+		expect(text(heading)).toBe("Who I am");
+		expect(card?.getAttribute("aria-labelledby")).toBe(heading?.id);
+		expect(text(card)).toContain("My most complete projects are NexCoin, a Next.js app");
+		expect([...(card?.querySelectorAll("strong") ?? [])].map(text)).toContain("Angular, React and Next.js");
+	});
+
 	it("opens the skills in About with the front-end stack and keeps SEO as a quality, with no analytics", () => {
 		const section = document.querySelector('#about ul[aria-label="Skills"]');
 		const titles = [...(section?.querySelectorAll("h3") ?? [])].map(text);
