@@ -1,0 +1,22 @@
+---
+import { cn } from "../../shared/lib/cn";
+
+// One card of the About bento grid: a raised block with its h3, the content goes in the default slot.
+// Static, unlike ListCard: it is not a link, so nothing changes on hover.
+interface Props {
+	id: string;
+	title: string;
+	// Spans both columns of the grid (from 768px, where the grid has two).
+	wide?: boolean;
+}
+
+const { id, title, wide = false } = Astro.props;
+---
+
+<article
+	aria-labelledby={id}
+	class={cn("flex flex-col gap-3.5 rounded-card bg-surface p-6 text-card-body shadow-highlight", wide && "md:col-span-2")}
+>
+	<h3 id={id} class="text-[17px] leading-[1.35] font-semibold text-text">{title}</h3>
+	<slot />
+</article>
