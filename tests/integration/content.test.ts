@@ -132,6 +132,7 @@ describe("homepage", () => {
 		expect(items.map(text)).toEqual(["HTML", "CSS", "TypeScript", "Angular", "React", "Next.js"]);
 		expect(links.map((link) => link?.getAttribute("href"))).toEqual([undefined, undefined, undefined, "/?tech=angular#projects", "/?tech=react#projects", "/?tech=nextjs#projects"]);
 		expect(links.at(-1)?.getAttribute("aria-label")).toBe("Next.js: see the projects");
+		expect(items.every((item) => item.querySelector("span")?.getAttribute("translate") === "no")).toBe(true);
 		expect(items.every((item) => item.querySelector("svg")?.getAttribute("aria-hidden") === "true")).toBe(true);
 	});
 

@@ -3,7 +3,8 @@ import type { SvgComponent } from "astro/types";
 import { useTranslations } from "../../shared/helpers";
 
 // A technology of the Stack card: its logo with the name below. With `href` it opens the projects
-// that use it, and only then it lights up on hover and focus. The logo is decorative: the name is the text.
+// that use it, and only then it lights up on hover and focus. The logo is decorative: the name is the text,
+// kept out of auto-translation ("React" is not a verb).
 interface Props {
 	name: string;
 	logo: SvgComponent;
@@ -22,11 +23,11 @@ const box = "flex min-h-18 flex-col items-center gap-2 rounded-tile px-1 py-2.5 
 		class:list={[box, "group/tech text-text-muted transition-colors duration-200 hover:bg-surface-2 hover:text-text focus-visible:bg-surface-2 focus-visible:text-text"]}
 	>
 		<Logo width={28} height={28} class="fill-current" aria-hidden="true" />
-		<span class="text-text-body transition-colors duration-200 group-hover/tech:text-text group-focus-visible/tech:text-text">{name}</span>
+		<span class="text-text-body transition-colors duration-200 group-hover/tech:text-text group-focus-visible/tech:text-text" translate="no">{name}</span>
 	</a>
 ) : (
 	<div class:list={[box, "text-text-muted"]}>
 		<Logo width={28} height={28} class="fill-current" aria-hidden="true" />
-		<span class="text-text-body">{name}</span>
+		<span class="text-text-body" translate="no">{name}</span>
 	</div>
 )}
