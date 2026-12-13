@@ -64,6 +64,25 @@ Alpine.data("sectionIndex", (sectionIds: string[]) => ({
 	},
 }));
 
+// A button that opens a panel (the homepage top bar). It also closes when keyboard focus moves on
+// to the page behind the panel. A null relatedTarget is a click on something that takes no focus:
+// @click.outside handles that one.
+Alpine.data("disclosure", () => ({
+	open: false,
+
+	toggle() {
+		this.open = !this.open;
+	},
+
+	close() {
+		this.open = false;
+	},
+
+	closeOnLeave(event: FocusEvent) {
+		if (event.relatedTarget instanceof Node && !this.$root.contains(event.relatedTarget)) this.close();
+	},
+}));
+
 Alpine.data("cookieConsent", (measurementId: string) => ({
 	visible: false,
 

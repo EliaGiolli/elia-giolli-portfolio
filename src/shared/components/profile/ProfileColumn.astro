@@ -22,10 +22,11 @@ const { name, role, stack, intro, items } = Astro.props;
 ---
 
 <header
-	class="flex min-w-0 flex-[1_1_var(--container-column-left)] flex-col justify-between gap-4 pt-16 pb-4 lg:sticky lg:top-0 lg:-mx-3 lg:h-screen lg:gap-10 lg:overflow-y-auto lg:overscroll-contain lg:px-3 lg:py-24 lg:[scrollbar-width:thin] lg:short:gap-6 lg:short:py-8"
+	class="flex min-w-0 flex-[1_1_var(--container-column-left)] flex-col justify-between gap-4 pt-10 pb-4 lg:sticky lg:top-0 lg:-mx-3 lg:h-screen lg:gap-10 lg:overflow-y-auto lg:overscroll-contain lg:px-3 lg:py-24 lg:[scrollbar-width:thin] lg:short:gap-6 lg:short:py-8"
 >
 	<div>
-		<span class="mb-7 inline-flex lg:short:mb-3 size-12 items-center justify-center rounded-logo bg-surface text-text shadow-logo print:shadow-none">
+		{/* Below 1024px the logo is in the top bar. */}
+		<span class="mb-7 hidden size-12 items-center justify-center rounded-logo bg-surface text-text shadow-logo lg:inline-flex lg:short:mb-3 print:shadow-none">
 			<Logo size={28} />
 		</span>
 		<h1 class="text-[42px] leading-[1.05] font-bold tracking-[-0.03em] text-text lg:text-name lg:short:text-[42px]">{name}</h1>

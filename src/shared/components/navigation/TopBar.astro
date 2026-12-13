@@ -1,0 +1,62 @@
+---
+import { useTranslations } from "../../helpers";
+import type { IndexItem } from "../../helpers/navigation/indexNav";
+import BrandLink from "./BrandLink.astro";
+
+// Homepage navigation below 1024px, where the index of the left column hides: logo, name and a Menu
+// button that opens the same index. Like IndexNav it must sit inside an x-data="sectionIndex(...)"
+// scope. Without JavaScript there is no button: the page still reads top to bottom.
+interface Props {
+	items: readonly IndexItem[];
+}
+
+const { items } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+---
+
+<nav
+	aria-label={t("nav.mobile")}
+	class="sticky top-0 z-50 border-b border-line bg-bg lg:hidden print:hidden"
+	x-data="disclosure"
+	@keydown.escape.window="if (open) { close(); $refs.toggle.focus() }"
+	@click.outside="close()"
+	@focusout="closeOnLeave($event)"
+>
+	<div class="flex h-15 items-center justify-between gap-4 px-6">
+		<BrandLink size="sm" />
+		<button
+			type="button"
+			x-ref="toggle"
+			x-cloak
+			class="min-h-11 cursor-pointer rounded-pill border border-text-muted px-4 text-small font-semibold text-text transition-colors duration-200 hover:border-text"
+			aria-controls="mobile-index"
+			:aria-expanded="open.toString()"
+			@click="toggle()"
+		>
+			<span x-show="!open">{t("nav.menu")}</span>
+			<span x-show="open" x-cloak>{t("nav.close")}</span>
+		</button>
+	</div>
+
+	<ol
+		id="mobile-index"
+		class="absolute inset-x-0 top-full flex max-h-[calc(100dvh-60px)] list-none flex-col overflow-y-auto bg-surface px-6 pt-2 pb-5 shadow-card"
+		x-cloak
+		x-show="open"
+		x-transition.opacity.duration.200ms
+	>
+		{items.map((item) => (
+			<li>
+				<a
+					href={item.href}
+					class="flex min-h-12 items-center gap-4 text-text transition-colors duration-200 hover:text-accent"
+					:aria-current={`isActive('${item.id}') ? 'true' : 'false'`}
+					@click={`select('${item.id}'); close()`}
+				>
+					<span class="w-5 font-mono text-meta text-text-muted">{item.num}</span>
+					<span class="text-toc uppercase">{item.label}</span>
+				</a>
+			</li>
+		))}
+	</ol>
+</nav>

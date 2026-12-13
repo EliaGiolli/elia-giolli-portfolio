@@ -71,7 +71,7 @@
 
 /* Windows too short for the fixed homepage column at full spacing (e.g. a small laptop or a
    browser with toolbars): `short:` tightens it. */
-@custom-variant short (@media (max-height: 920px));
+@custom-variant short (@media (max-height: 1060px));
 
 /* Figtree and DM Mono are loaded with <link> + preconnect in BaseHead.astro: an @import here would
    chain the font request behind this stylesheet and delay the first render (LCP). */

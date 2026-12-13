@@ -38,6 +38,8 @@ export const ui = {
 		"nav.main": "Main navigation",
 		"nav.mobile": "Mobile navigation",
 		"nav.openMenu": "Open the navigation menu",
+		"nav.menu": "Menu",
+		"nav.close": "Close",
 		"nav.index": "Index",
 		"nav.breadcrumb": "Breadcrumb",
 		"nav.skipLink": "Skip to main content",
