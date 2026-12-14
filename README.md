@@ -15,7 +15,7 @@ My portfolio: the projects I built with Angular, React and Next.js, presented on
 </div>
 
 > [!NOTE]
-> **Work in progress.** The site is live in English. Still to come: the first case study and the Italian, Spanish and Russian versions. `/privacy` is only in Italian for now.
+> **Work in progress.** The site is live in English. Still to come: more case studies and the Italian, Spanish and Russian versions. `/privacy` is only in Italian for now.
 
 ---
 
@@ -99,6 +99,8 @@ Every page is prerendered; the form is the only part of the site that runs on a 
 3. **Save, then email:** the message goes to Turso first and to my inbox second, so a failed email loses nothing.
 
 Production and Preview use two separate databases: a new migration has to be applied to both.
+
+The [case study](https://elia-giolli-portfolio.vercel.app/case-studies/from-emailjs-to-astro-actions/) tells how it was built, and the networking and security choices behind it.
 
 ---
 
