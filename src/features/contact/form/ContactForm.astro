@@ -5,28 +5,21 @@ import { buttonClass } from "../../../shared/components/ui/buttonClass";
 import { useTranslations } from "../../../shared/helpers";
 import type { ContactTexts } from "../../../shared/lib/alpine";
 import ContactSuccess from "./ContactSuccess.astro";
+import Honeypot from "./Honeypot.astro";
 import Input from "./Input.astro";
 import PrivacyCheckbox from "./PrivacyCheckbox.astro";
 import Textarea from "./Textarea.astro";
 
-// The contactForm Alpine component checks and sends the message. Without JavaScript the browser
-// validates the fields and opens the mail client.
+// The contactForm Alpine component checks the message and sends it to the contact action. Without
+// JavaScript the browser validates the fields and opens the mail client.
 const t = useTranslations(Astro.currentLocale);
-
-const emailJs = {
-	serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
-	templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
-	publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY,
-};
 
 // The client script has no access to the dictionary: it gets its texts from here.
 const texts: ContactTexts = {
-	subject: t("contact.emailSubject"),
 	submit: t("contact.submit"),
 	submitting: t("contact.submitting"),
 	status: {
 		sending: t("contact.statusSending"),
-		mailto: t("contact.statusMailto"),
 		failed: t("contact.statusError", { email: CONTACT_EMAIL }),
 	},
 	errors: Object.fromEntries(CONTACT_ERRORS.map((key) => [key, t(key)])),
@@ -40,9 +33,6 @@ const texts: ContactTexts = {
 		method="post"
 		enctype="text/plain"
 		class="mt-8 grid gap-5"
-		data-service-id={emailJs.serviceId}
-		data-template-id={emailJs.templateId}
-		data-public-key={emailJs.publicKey}
 		x-bind:novalidate="true"
 		x-show="status !== 'sent'"
 		x-on:focusin.once="preload()"
@@ -54,6 +44,7 @@ const texts: ContactTexts = {
 		</div>
 		<Textarea name="message" label={t("contact.message")} placeholder={t("contact.messagePlaceholder")} />
 		<PrivacyCheckbox />
+		<Honeypot />
 		<div class="flex flex-wrap items-center gap-4">
 			{/* aria-disabled, not disabled: a disabled button would lose the keyboard focus while sending. */}
 			<button

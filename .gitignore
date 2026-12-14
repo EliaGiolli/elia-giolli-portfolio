@@ -1,5 +1,6 @@
 # build output
 dist/
+.vercel/
 # generated types
 .astro/
 
@@ -28,6 +29,10 @@ PALETTE.md
 FINAL-REVISION.md
 # playwright mcp output
 .playwright-mcp/
+
+# local databases (file:local.db, the e2e one)
+*.db
+*.db-*
 
 # test output
 test-results/

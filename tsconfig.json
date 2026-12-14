@@ -6,6 +6,7 @@
   ],
   "exclude": [
     "dist",
+    ".vercel",
     ".claude",
     "UI-rebrand",
     ".playwright-mcp",

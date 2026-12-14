@@ -40,11 +40,13 @@ My portfolio: the projects I built with Angular, React and Next.js, presented on
 | [Astro 7](https://astro.build/) | Static rendering, routing, content collections, image optimisation |
 | [Tailwind CSS 4](https://tailwindcss.com/) | Design tokens (`@theme` in `src/styles/global.css`) and utilities |
 | [Alpine.js](https://alpinejs.dev/) | The little interactivity the site needs (index, mobile menu, cookie banner) |
-| [EmailJS](https://www.emailjs.com/) | Sends the contact form; falls back to `mailto:` without keys |
+| [Astro Actions](https://docs.astro.build/en/guides/actions/) | The contact form: server-side validation, honeypot, rate limit |
+| [Turso](https://turso.tech/) + [Drizzle ORM](https://orm.drizzle.team/) | Database of the contact messages |
+| [Resend](https://resend.com/) | Emails each message to me |
 | TypeScript | Helpers, content schemas, component props: `strictest` mode |
 | [Vitest](https://vitest.dev/) + jsdom | Unit and integration tests |
 | [Playwright](https://playwright.dev/) | End-to-end tests on Chromium |
-| [Vercel](https://vercel.com/) | Hosting |
+| [Vercel](https://vercel.com/) | Hosting: static pages, plus one function for the contact form |
 
 ---
 
@@ -61,8 +63,8 @@ npx astro dev --background   # http://localhost:4321
 | --- | --- |
 | `npm run dev` | Dev server in the foreground |
 | `npx astro dev --background` · `stop` · `status` · `logs` | Dev server in the background |
-| `npm run build` | Production build in `dist/` |
-| `npm run preview` | Serves the local build |
+| `npm run build` | Production build in `dist/` and `.vercel/output/` |
+| `npm run db:generate` · `npm run db:migrate` | Writes a migration after a change to the contact table · applies the pending ones |
 | `npm run lint` · `npm run lint:fix` | `astro sync` (generated types), then ESLint, with or without automatic fixes |
 | `npm run typecheck` | `astro check` |
 | `npm run check` | Lint + typecheck + unit tests: run it before every commit |
@@ -74,11 +76,12 @@ First time on a new machine: `npx playwright install chromium`.
 
 ## Environment variables
 
-Copy [`.env.example`](.env.example) to `.env`. Every variable is optional: the site builds and runs without them.
+Copy [`.env.example`](.env.example) to `.env`. Every variable is optional: the site builds and runs without them. On Vercel they are set in the project settings.
 
 | Variable | Used for |
 | --- | --- |
-| `PUBLIC_EMAILJS_SERVICE_ID` · `PUBLIC_EMAILJS_TEMPLATE_ID` · `PUBLIC_EMAILJS_PUBLIC_KEY` | Contact form. Without them the form opens the mail client (`mailto:`) |
+| `TURSO_DATABASE_URL` · `TURSO_AUTH_TOKEN` | Database of the contact form; `file:local.db` (no token) works on your machine. Without it the form shows an error with my email address. Create the table with `npm run db:migrate` |
+| `RESEND_API_KEY` | Email for each message. Without it messages are only saved |
 | `PUBLIC_GA_MEASUREMENT_ID` | Overrides the GA4 ID in `src/core/config/seo/site.ts` |
 | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Overrides the Search Console token in the same file |
 
@@ -140,18 +143,19 @@ No `any`, no non-null assertions (`!`), no `@ts-expect-error` without a written 
 | --- | --- |
 | `npm run test:unit` | Helpers and utilities, in `*.test.ts` files next to the code they test |
 | `npm run test:integration` | One production build, then jsdom on every page: SEO tags, structured data, accessibility, links, content |
-| `npm run test:e2e` | Production build + Playwright on Chromium: hero, About grid, reduced motion, navigation, mobile menu, keyboard access, cookie consent, contact form validation, 404, axe (WCAG 2.2 AA) on every type of page |
+| `npm run test:e2e` | Production build + Playwright on Chromium: hero, About grid, reduced motion, navigation, mobile menu, keyboard access, cookie consent, contact form (through the real action, on a local database), 404, axe (WCAG 2.2 AA) on every type of page |
 
 ```text
 src/**/*.test.ts            # unit tests
 tests/
 ├── integration/
 │   ├── setup/buildSite.ts  # a single `astro build` for the whole suite
-│   ├── utils/dist.ts       # reads and parses the pages in dist/
+│   ├── utils/dist.ts       # reads and parses the pages in dist/client/
 │   └── *.test.ts           # seo, structuredData, accessibility, links, content
 └── e2e/
     ├── fixtures.ts         # blocks every request to Google: tests never reach GA4
-    ├── server.mjs          # serves dist/ for Playwright
+    ├── build.mjs           # production build with the Node adapter, so the contact action runs locally
+    ├── server.mjs          # serves it for Playwright, with a throwaway database and no emails
     └── *.spec.ts
 ```
 

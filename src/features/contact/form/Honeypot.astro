@@ -1,0 +1,10 @@
+---
+import { HONEYPOT_FIELD } from "../../../core/schemas/contactSchema";
+
+// Hidden from sight, keyboard and screen readers, so what fills it in is a bot. Not `display: none`:
+// many bots skip those fields.
+---
+
+<div class="sr-only" aria-hidden="true">
+	<input type="text" name={HONEYPOT_FIELD} aria-label={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
+</div>
