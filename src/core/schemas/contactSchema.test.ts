@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ui } from "../config/i18n/ui";
-import { contactSchema } from "./contactSchema";
+import { contactSchema, contactSubmissionSchema } from "./contactSchema";
 
 const validMessage = {
 	name: "Ada Lovelace",
@@ -61,5 +61,11 @@ describe("contactSchema", () => {
 
 		expect(texts).toHaveLength(6);
 		for (const [, text] of texts) expect(text).toMatch(/^Error: /);
+	});
+});
+
+describe("contactSubmissionSchema", () => {
+	it.each([undefined, null, "https://spam.example"])("never rejects the honeypot (%j)", (website) => {
+		expect(contactSubmissionSchema.safeParse({ ...validMessage, website }).success).toBe(true);
 	});
 });

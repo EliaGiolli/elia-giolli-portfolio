@@ -15,8 +15,8 @@ export type ContactError = (typeof CONTACT_ERRORS)[number];
 
 const error = (key: ContactError): ContactError => key;
 
-// A message from the contact form. The same schema checks it in the browser and, from phase 7,
-// again on the server: a request can reach the server without going through the form.
+// A message from the contact form. The same schema checks it in the browser and again in the Astro
+// Action: a request can reach the server without going through the form.
 // z.string() repeats the "empty" message because Astro Actions turn an empty field into null.
 export const contactSchema = z.object({
 	name: z.string(error("contact.error.name")).trim().min(1, error("contact.error.name")).max(100, error("contact.error.nameLong")),
@@ -28,3 +28,11 @@ export const contactSchema = z.object({
 });
 
 export type ContactMessage = z.infer<typeof contactSchema>;
+
+// A field visitors never see or reach: only a bot fills it in.
+export const HONEYPOT_FIELD = "website";
+
+// What the form sends to the server. The honeypot never fails the check: an error would give it away.
+export const contactSubmissionSchema = contactSchema.extend({ [HONEYPOT_FIELD]: z.string().nullish() });
+
+export type ContactSubmission = z.infer<typeof contactSubmissionSchema>;

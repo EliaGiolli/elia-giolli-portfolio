@@ -8,7 +8,7 @@ import tseslint from "typescript-eslint";
 export default defineConfig(
 	{
 		// Build output, generated types and third-party agent skills are not ours to lint.
-		ignores: ["dist/", ".astro/", ".claude/", "test-results/", "playwright-report/", ".playwright-mcp/"],
+		ignores: ["dist/", ".vercel/", ".astro/", ".claude/", "test-results/", "playwright-report/", ".playwright-mcp/"],
 	},
 	js.configs.recommended,
 	// `strict` = recommended + rules that catch likely bugs (non-null assertions, extraneous classes, ...).

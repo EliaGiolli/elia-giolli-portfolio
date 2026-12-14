@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { JSDOM } from "jsdom";
 
-export const distDir = resolve(import.meta.dirname, "../../../dist");
+// The static part of the build: dist/server holds the contact action.
+export const distDir = resolve(import.meta.dirname, "../../../dist/client");
 export const SITE = "https://elia-giolli-portfolio.vercel.app";
 
 export interface Page {
