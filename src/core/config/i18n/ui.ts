@@ -177,6 +177,14 @@ export const ui = {
 		"contact.statusSuccess": "Thanks, I'll get back to you within 48 hours. In the meantime, let's connect on LinkedIn.",
 		"contact.statusError": "Something went wrong. Please write me at {email} or on LinkedIn.",
 
+		// Errors of contactSchema (core/schemas/contactSchema.ts), which uses these keys as messages
+		"contact.error.name": "Error: enter your name.",
+		"contact.error.nameLong": "Error: use 100 characters or fewer for your name.",
+		"contact.error.email": "Error: enter a complete email address, like name@company.com.",
+		"contact.error.message": "Error: write a message.",
+		"contact.error.messageLong": "Error: use 5000 characters or fewer for your message.",
+		"contact.error.privacy": "Error: confirm that you have read the privacy notice.",
+
 		// 404
 		"notFound.title": "Page not found",
 		"notFound.description": "The page you are looking for doesn't exist or has moved.",
