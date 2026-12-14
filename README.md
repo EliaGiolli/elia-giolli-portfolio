@@ -15,8 +15,7 @@ My portfolio: the projects I built with Angular, React and Next.js, presented on
 </div>
 
 > [!NOTE]
-> **Work in progress.** The site is in English and presents me as a front-end developer. The rest of the new design and the Italian / Spanish / Russian versions land in the next pull requests.
-> `/privacy` is still in Italian until then.
+> **Work in progress.** The site is live in English. Still to come: the first case study and the Italian, Spanish and Russian versions. `/privacy` is only in Italian for now.
 
 ---
 
@@ -25,6 +24,7 @@ My portfolio: the projects I built with Angular, React and Next.js, presented on
 - [Stack](#stack)
 - [Getting started](#getting-started)
 - [Environment variables](#environment-variables)
+- [Contact form](#contact-form)
 - [Interface text](#interface-text)
 - [Quality checks and CI](#quality-checks-and-ci)
 - [Tests](#tests)
@@ -39,8 +39,8 @@ My portfolio: the projects I built with Angular, React and Next.js, presented on
 | --- | --- |
 | [Astro 7](https://astro.build/) | Static rendering, routing, content collections, image optimisation |
 | [Tailwind CSS 4](https://tailwindcss.com/) | Design tokens (`@theme` in `src/styles/global.css`) and utilities |
-| [Alpine.js](https://alpinejs.dev/) | The little interactivity the site needs (index, mobile menu, cookie banner) |
-| [Astro Actions](https://docs.astro.build/en/guides/actions/) | The contact form: server-side validation, honeypot, rate limit |
+| [Alpine.js](https://alpinejs.dev/) | The little interactivity the site needs (index, mobile menu, project filter, contact form, cookie banner) |
+| [Astro Actions](https://docs.astro.build/en/guides/actions/) | Server side of the contact form |
 | [Turso](https://turso.tech/) + [Drizzle ORM](https://orm.drizzle.team/) | Database of the contact messages |
 | [Resend](https://resend.com/) | Emails each message to me |
 | TypeScript | Helpers, content schemas, component props: `strictest` mode |
@@ -65,6 +65,7 @@ npx astro dev --background   # http://localhost:4321
 | `npx astro dev --background` · `stop` · `status` · `logs` | Dev server in the background |
 | `npm run build` | Production build in `dist/` and `.vercel/output/` |
 | `npm run db:generate` · `npm run db:migrate` | Writes a migration after a change to the contact table · applies the pending ones |
+| `npm run build:e2e` | The build Playwright tests, with the Node adapter. Run it before a single e2e spec |
 | `npm run lint` · `npm run lint:fix` | `astro sync` (generated types), then ESLint, with or without automatic fixes |
 | `npm run typecheck` | `astro check` |
 | `npm run check` | Lint + typecheck + unit tests: run it before every commit |
@@ -80,12 +81,24 @@ Copy [`.env.example`](.env.example) to `.env`. Every variable is optional: the s
 
 | Variable | Used for |
 | --- | --- |
-| `TURSO_DATABASE_URL` · `TURSO_AUTH_TOKEN` | Database of the contact form; `file:local.db` (no token) works on your machine. Without it the form shows an error with my email address. Create the table with `npm run db:migrate` |
+| `TURSO_DATABASE_URL` · `TURSO_AUTH_TOKEN` | Database of the contact form; `file:local.db` (no token) works on your machine. Create the table with `npm run db:migrate`. Without a database the form shows an error with my email address |
 | `RESEND_API_KEY` | Email for each message. Without it messages are only saved |
 | `PUBLIC_GA_MEASUREMENT_ID` | Overrides the GA4 ID in `src/core/config/seo/site.ts` |
 | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Overrides the Search Console token in the same file |
 
 Google Analytics loads only in production builds and only after the visitor accepts the cookie banner.
+
+---
+
+## Contact form
+
+Every page is prerendered; the form is the only part of the site that runs on a server, as a Vercel function. The code is in [`src/features/contact/server/`](src/features/contact/server/).
+
+1. **Check:** the same Zod schema validates the fields in the browser and on the server.
+2. **Stop spam:** a hidden field catches bots, and each IP can send 5 messages per hour. Only a keyed hash of the IP is saved.
+3. **Save, then email:** the message goes to Turso first and to my inbox second, so a failed email loses nothing.
+
+Production and Preview use two separate databases: a new migration has to be applied to both.
 
 ---
 
@@ -183,24 +196,28 @@ Feature-based: each area of the site has its own folder with the code, logic and
 ```text
 ├── .claude/skills/         # agent skills (see above)
 ├── .github/workflows/      # CI
+├── drizzle/                # SQL migrations, generated from the contact table
 ├── astro.config.mjs
+├── drizzle.config.ts
 ├── eslint.config.js
 ├── playwright.config.ts
 ├── vitest.config.ts        # "unit" and "integration" projects
 ├── public/
 ├── src/
+│   ├── actions.ts          # re-exports core/actions/: Astro looks for the actions here
 │   ├── content/            # Markdown content (projects, case studies)
 │   ├── content.config.ts   # the collections; their Zod schemas are in core/schemas/
 │   ├── core/
-│   │   ├── config/         # seo/ (site constants, analytics ID), i18n/ (UI dictionary)
-│   │   ├── schemas/        # Zod schemas of the content
+│   │   ├── actions/        # the Astro Actions of the site
+│   │   ├── config/         # seo/ (site constants, analytics ID), i18n/ (UI dictionary), env.ts (server secrets)
+│   │   ├── schemas/        # Zod schemas of the content and of the contact form
 │   │   └── layouts/
-│   ├── features/           # one folder per site section: about, projects, experience, case-studies, ...
+│   ├── features/           # one folder per site section: about, projects, experience, contact, ...
 │   ├── pages/              # routes, robots.txt
 │   ├── shared/             # components (layout, navigation, profile, seo), ui, lib (Alpine bootstrap, class merging)
 │   │   └── helpers/        # pure logic by topic + *.test.ts
 │   ├── styles/global.css   # Tailwind and design tokens
-│   └── env.d.ts            # types of the environment variables
+│   └── env.d.ts            # types of the public environment variables
 └── tests/                  # integration and e2e
 ```
 
