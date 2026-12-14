@@ -175,7 +175,6 @@ export const ui = {
 		"contact.submit": "Send message",
 		"contact.submitting": "Sending…",
 		"contact.statusSending": "Sending your message…",
-		"contact.statusMailto": "Your email client will open to finish sending.",
 		"contact.sentTitle": "Thanks, I'll get back to you within 48 hours.",
 		"contact.sentText": "In the meantime, let's connect on LinkedIn.",
 		"contact.statusError": "Something went wrong. Please write me at {email} or on LinkedIn.",

@@ -1,18 +1,9 @@
 import type { Locator, Page } from "@playwright/test";
 
-/**
- * The homepage contact form. The EmailJS keys come from the build, so a machine may or may not
- * have them: each test says which case it wants.
- */
-export async function openContactForm(page: Page, { emailJs = false } = {}): Promise<Locator> {
+/** The homepage contact form. */
+export async function openContactForm(page: Page): Promise<Locator> {
 	await page.goto("/#contact");
-	const form = page.locator("#contact-form");
-	await form.evaluate((element: HTMLFormElement, key) => {
-		element.dataset.serviceId = key;
-		element.dataset.templateId = key;
-		element.dataset.publicKey = key;
-	}, emailJs ? "test" : "");
-	return form;
+	return page.locator("#contact-form");
 }
 
 export async function fillContactForm(form: Locator): Promise<void> {

@@ -22,15 +22,3 @@ export function readContactForm(data: FormData): ContactResult {
 	}
 	return { valid: false, errors };
 }
-
-/** The variables of the EmailJS template, with the names it was written with. */
-export function toEmailJsParams({ name, email, message }: ContactMessage, subject: string): Record<string, string> {
-	return { from_name: name, reply_to: email, subject, message };
-}
-
-/** A ready-to-send draft for the visitor's own mail client, used when EmailJS has no keys. */
-export function contactMailto({ name, message }: ContactMessage, to: string, subject: string): string {
-	// Mail clients expect CRLF line breaks (RFC 6068).
-	const body = `${message}\n\n${name}`.replace(/\r?\n/g, "\r\n");
-	return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}

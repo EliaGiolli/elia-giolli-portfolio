@@ -26,7 +26,11 @@ import { AUTHOR_NAME, CONTACT_EMAIL } from "../core/config/seo/site";
 
 			<h2>Modulo di contatto</h2>
 			<p>
-				I dati inseriti nel modulo (nome, email, messaggio) vengono inviati tramite il servizio EmailJS al solo scopo di rispondere alla tua richiesta e non vengono usati per altre finalità.
+				I dati inseriti nel modulo (nome, email, messaggio) servono solo a rispondere alla tua richiesta e non vengono usati per altre finalità.
+				Il modulo è gestito dal server del sito, ospitato da Vercel: il messaggio viene salvato in un database di Turso e mi arriva per email tramite il servizio Resend.
+			</p>
+			<p>
+				Insieme al messaggio viene salvato un codice ricavato dal tuo indirizzo IP, mai l'indirizzo stesso: serve solo a limitare gli invii ripetuti (spam).
 			</p>
 
 			<h2>Memorizzazione locale</h2>

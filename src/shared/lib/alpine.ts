@@ -7,7 +7,7 @@ import { isScrolledToBottom } from "../helpers/navigation/indexNav";
 import { fillPlaceholders } from "../helpers/i18n/translations";
 import { matchesTech, parseTechParam, techNames, techPath, techUrl, toggleTech } from "../helpers/projects/techFilter";
 import type { CoreTech } from "../../core/config/projects";
-import { CONSENT_STORAGE_KEY, CONTACT_EMAIL } from "../../core/config/seo/site";
+import { CONSENT_STORAGE_KEY } from "../../core/config/seo/site";
 
 // Every component imports this module; the bundler evaluates it once, so Alpine starts once.
 // x-intersect drives the active entry of the homepage index.
@@ -156,21 +156,24 @@ Alpine.data("projectFilter", (projectTechs: CoreTech[]) => ({
 	},
 }));
 
-// Zod and EmailJS are loaded only for who uses the form: the homepage does not pay for them.
-const loadContactForm = () => import("../helpers/contact/contactForm");
+// Zod and the client of the Astro Actions are loaded only for who uses the form: the homepage
+// does not pay for them.
+const loadContactForm = async () => {
+	const [{ readContactForm }, { actions }] = await Promise.all([import("../helpers/contact/contactForm"), import("astro:actions")]);
+	return { readContactForm, send: actions.contact };
+};
 
 // From the dictionary, through the data-texts attribute of the form (features/contact/form/ContactForm.astro).
 export interface ContactTexts {
-	subject: string;
 	submit: string;
 	submitting: string;
-	status: Record<"sending" | "mailto" | "failed", string>;
+	status: Record<"sending" | "failed", string>;
 	// By error key of contactSchema.
 	errors: Record<string, string>;
 }
 
 interface ContactFormState {
-	status: "idle" | "sending" | "mailto" | "failed" | "sent";
+	status: "idle" | "sending" | "failed" | "sent";
 	errors: ContactErrors;
 	// From the click to the answer, so a second click never sends the message twice.
 	busy: boolean;
@@ -179,8 +182,8 @@ interface ContactFormState {
 
 const idleContactForm = (): ContactFormState => ({ status: "idle", errors: {}, busy: false, texts: null });
 
-// The contact form: checks the fields with contactSchema, then sends the message through EmailJS,
-// or opens a draft in the mail client when EmailJS has no keys.
+// The contact form: checks the fields with contactSchema, then sends the message to the contact
+// action (features/contact/server/action.ts).
 Alpine.data("contactForm", () => ({
 	...idleContactForm(),
 
@@ -215,9 +218,9 @@ Alpine.data("contactForm", () => ({
 		this.busy = true;
 		this.status = "idle";
 		try {
-			const subject = this.texts?.subject ?? "";
-			const { contactMailto, readContactForm, toEmailJsParams } = await loadContactForm();
-			const result = readContactForm(new FormData(form));
+			const { readContactForm, send } = await loadContactForm();
+			const data = new FormData(form);
+			const result = readContactForm(data);
 			this.errors = result.valid ? {} : result.errors;
 			if (!result.valid) {
 				await this.$nextTick();
@@ -225,16 +228,8 @@ Alpine.data("contactForm", () => ({
 				return;
 			}
 
-			const { serviceId, templateId, publicKey } = form.dataset;
-			if (!serviceId || !templateId || !publicKey) {
-				this.status = "mailto";
-				window.location.href = contactMailto(result.message, CONTACT_EMAIL, subject);
-				return;
-			}
-
 			this.status = "sending";
-			const { default: emailjs } = await import("@emailjs/browser");
-			await emailjs.send(serviceId, templateId, toEmailJsParams(result.message, subject), { publicKey });
+			await send.orThrow(data);
 			form.reset();
 			this.status = "sent";
 			// The form is gone, and the focus with it: take it to the confirmation.

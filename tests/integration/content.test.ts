@@ -234,11 +234,19 @@ describe("homepage", () => {
 	});
 
 	it("asks for name, email, message and privacy consent, all required and labelled in English", () => {
-		const fields = [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("#contact-form :is(input, textarea)")];
+		const fields = [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("#contact-form :is(input, textarea)")].filter((field) => !field.closest("[aria-hidden=true]"));
 
 		expect(fields.map((field) => text(field.labels?.[0]))).toEqual(["Name", "Email", "Message", "I have read the privacy notice (opens in a new tab)."]);
 		expect(fields.every((field) => field.required)).toBe(true);
 		expect(document.querySelector('#contact-form label a')?.getAttribute("href")).toBe("/privacy/");
+	});
+
+	it("keeps the honeypot away from keyboard, autofill and screen readers", () => {
+		const honeypot = document.querySelector('#contact-form [aria-hidden="true"] input[name="website"]');
+
+		expect(honeypot?.getAttribute("tabindex")).toBe("-1");
+		expect(honeypot?.getAttribute("autocomplete")).toBe("off");
+		expect(honeypot?.hasAttribute("required")).toBe(false);
 	});
 });
 
