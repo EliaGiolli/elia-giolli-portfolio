@@ -8,12 +8,14 @@ interface Props {
 	label: string;
 	href: string;
 	detail?: boolean;
+	// Read only by screen readers, after the label: tells apart links that share the same label.
+	context?: string;
 	class?: string;
 	// Anything else (e.g. an Alpine x-bind:href) goes on the <a>.
 	[key: string]: unknown;
 }
 
-const { label, href, detail = false, class: extraClass, ...attributes } = Astro.props;
+const { label, href, detail = false, context, class: extraClass, ...attributes } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 const arrow = linkArrow(href, { detail });
 const externalAttributes = externalLinkAttributes(href);
@@ -26,6 +28,7 @@ const externalAttributes = externalLinkAttributes(href);
 	{...attributes}
 >
 	{label}
+	{context && <>{" "}<span class="sr-only">({context})</span></>}
 	{arrow && <span aria-hidden="true">{arrow}</span>}
 	{externalAttributes.target && <span class="sr-only">{t("link.newTab")}</span>}
 </a>

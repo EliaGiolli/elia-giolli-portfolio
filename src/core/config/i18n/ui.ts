@@ -154,6 +154,10 @@ export const ui = {
 		"caseStudies.liveSite": "Live site",
 		"caseStudies.repository": "GitHub repository",
 
+		// Certifications
+		"certificates.proof": "Certificate",
+		"certificates.builtWith": "Built with it: {project}",
+
 		// Contact (copy from the marketing note)
 		"contact.title": "Let's connect",
 		"contact.intro":

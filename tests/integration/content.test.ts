@@ -174,14 +174,31 @@ describe("homepage", () => {
 		expect(text(document.querySelector("#about"))).not.toMatch(/analytics|Google|SEO specialist/i);
 	});
 
-	it("lists only the Cisco certificates, each one linking to its proof", () => {
-		const titles = [...document.querySelectorAll("#certifications h3")].map(text);
+	it("lists the certificates in order, each one with its proof and the project built with it", () => {
+		const cards = [...document.querySelectorAll("#certifications li")];
+		const projectOf = (card: Element) => card.querySelector('a[href^="/projects/"]')?.getAttribute("href") ?? null;
 
-		expect(titles).toHaveLength(3);
-		expect(titles.some((title) => /SEO|Marketing/.test(title))).toBe(false);
-		for (const link of document.querySelectorAll("#certifications h3 a")) {
-			expect(link.getAttribute("href")).toMatch(/^(https:\/\/|\/_astro\/.+\.webp$)/);
+		expect(cards.map((card) => [text(card.querySelector("p")), text(card.querySelector("h3")), projectOf(card)])).toEqual([
+			["2025", "React", "/projects/clockwise/"],
+			["2025", "TypeScript", "/projects/shelfspot/"],
+			["2026", "Next.js", "/projects/nexcoin/"],
+			["2026", "Angular", "/projects/zenith-dashboard/"],
+			["2026", "Claude Code", "/projects/jobtracker/"],
+			["2026", "Network Technician Career Path", null],
+			["2025", "Introduction to Cybersecurity", null],
+		]);
+		for (const card of cards) {
+			const proof = card.querySelector("a");
+			expect(title(proof)).toBe(`Certificate (${text(card.querySelector("h3"))})`);
+			expect(proof?.getAttribute("href")).toMatch(/^(https:\/\/|\/_astro\/.+\.webp$)/);
 		}
+	});
+
+	it("presents the Cisco courses as courses, not as the exam certification", () => {
+		const section = text(document.querySelector("#certifications"));
+
+		expect(section).toContain("Cisco Networking Academy · course");
+		expect(section).not.toMatch(/Cisco Certified|CCST/i);
 	});
 
 	it("looks for front-end roles in the contact section, with no SEO left", () => {

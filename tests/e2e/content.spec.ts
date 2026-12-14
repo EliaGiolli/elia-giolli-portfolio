@@ -10,18 +10,20 @@ test.describe("case studies", () => {
 });
 
 test.describe("certificates", () => {
-	test("lists the Cisco certificates, each with a link to its proof", async ({ page }) => {
+	test("opens the proof of a certificate", async ({ page }) => {
 		await page.goto("/#certifications");
-		const titles = page.locator("#certifications h3");
 
-		await expect(titles).toHaveCount(3);
-		await expect(titles.first()).toContainText("Network Support and Security");
-
-		const proof = page.getByRole("link", { name: /^Network Support and Security/ });
-		const href = await proof.getAttribute("href");
+		const href = await page.getByRole("link", { name: "Certificate (Angular)", exact: true }).getAttribute("href");
 		const response = await page.request.get(href ?? "");
 		expect(response.ok()).toBe(true);
 		expect(response.headers()["content-type"]).toContain("image/webp");
+	});
+
+	test("leads to the project built with it", async ({ page }) => {
+		await page.goto("/#certifications");
+
+		await page.getByRole("link", { name: "Built with it: Zenith Dashboard" }).click();
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zenith Dashboard");
 	});
 });
 
