@@ -1,26 +1,27 @@
 ---
 import { useTranslations } from "../../../shared/helpers";
+import type { ContactField } from "../../../shared/helpers/contact/contactForm";
+import { fieldBindings, fieldId } from "./fieldBindings";
+import FieldError from "./FieldError.astro";
 
 // The notice opens in a new tab, so reading it never loses what is already written in the form.
-interface Props {
-	name: string;
-}
-
-const { name } = Astro.props;
+const name: ContactField = "privacy";
 const t = useTranslations(Astro.currentLocale);
-const inputId = `contact-${name}`;
 // The sentence marks where the link goes, so every language can put it in its own place.
 const [before, after] = t("contact.privacy").split("{link}");
 ---
 
-<div class="flex min-h-11 items-center gap-3">
-	<input id={inputId} name={name} type="checkbox" required class="size-5 shrink-0 cursor-pointer accent-accent" />
-	<label for={inputId} class="cursor-pointer py-2.5 text-small font-semibold text-text">
-		{before}<a
-			href="/privacy/"
-			target="_blank"
-			rel="noopener"
-			class="underline underline-offset-4 transition-colors duration-200 hover:text-accent"
-		>{t("contact.privacyLink")}<span class="sr-only">{" "}{t("link.newTab")}</span></a>{after}
-	</label>
+<div>
+	<div class="flex min-h-11 items-center">
+		<input id={fieldId(name)} name={name} type="checkbox" required class="size-5 shrink-0 cursor-pointer accent-accent" {...fieldBindings(name)} />
+		<label for={fieldId(name)} class="cursor-pointer py-2.5 pl-3 text-small font-semibold text-text">
+			{before}<a
+				href="/privacy/"
+				target="_blank"
+				rel="noopener"
+				class="underline underline-offset-4 transition-colors duration-200 hover:text-accent"
+			>{t("contact.privacyLink")}<span class="sr-only">{" "}{t("link.newTab")}</span></a>{after}
+		</label>
+	</div>
+	<FieldError name={name} />
 </div>

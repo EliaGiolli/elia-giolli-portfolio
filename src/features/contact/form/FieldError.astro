@@ -1,0 +1,13 @@
+---
+import type { ContactField } from "../../../shared/helpers/contact/contactForm";
+import { errorId } from "./fieldBindings";
+
+// The text starts with "Error:": the state is never told by the border alone.
+interface Props {
+	name: ContactField;
+}
+
+const { name } = Astro.props;
+---
+
+<p id={errorId(name)} x-cloak x-show={`errors.${name}`} x-text={`errorText('${name}')`} class="text-small font-medium text-text"></p>

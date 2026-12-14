@@ -1,4 +1,5 @@
 export * from './analytics/analyticsConsent';
+export * from './contact/contactForm';
 export * from './content/formatDate';
 export * from './content/publishedEntries';
 export * from './i18n/translations';

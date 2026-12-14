@@ -173,10 +173,11 @@ export const ui = {
 		"contact.privacyLink": "privacy notice",
 		"contact.emailSubject": "New message from the portfolio",
 		"contact.submit": "Send message",
-		"contact.submitting": "Sending...",
-		"contact.statusSending": "Sending your message...",
+		"contact.submitting": "Sending…",
+		"contact.statusSending": "Sending your message…",
 		"contact.statusMailto": "Your email client will open to finish sending.",
-		"contact.statusSuccess": "Thanks, I'll get back to you within 48 hours. In the meantime, let's connect on LinkedIn.",
+		"contact.sentTitle": "Thanks, I'll get back to you within 48 hours.",
+		"contact.sentText": "In the meantime, let's connect on LinkedIn.",
 		"contact.statusError": "Something went wrong. Please write me at {email} or on LinkedIn.",
 
 		// Errors of contactSchema (core/schemas/contactSchema.ts), which uses these keys as messages

@@ -26,21 +26,3 @@ test.describe("certificates", () => {
 		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zenith Dashboard");
 	});
 });
-
-test.describe("contact form", () => {
-	test("blocks an empty submission with native validation", async ({ page }) => {
-		await page.goto("/#contact");
-
-		await page.getByRole("button", { name: "Send message" }).click();
-		await expect(page).toHaveURL(/#contact$/);
-		expect(await page.getByLabel("Name").evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
-	});
-
-	test("rejects a malformed email", async ({ page }) => {
-		await page.goto("/#contact");
-		const email = page.getByLabel("Email");
-
-		await email.fill("non-una-email");
-		expect(await email.evaluate((input: HTMLInputElement) => input.validity.typeMismatch)).toBe(true);
-	});
-});

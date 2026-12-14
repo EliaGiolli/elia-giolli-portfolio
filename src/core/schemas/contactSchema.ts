@@ -2,7 +2,18 @@ import { z } from "astro/zod";
 import type { UiKey } from "../config/i18n/ui";
 
 // Error messages are dictionary keys: whoever shows them translates them with t().
-const error = (key: UiKey): UiKey => key;
+export const CONTACT_ERRORS = [
+	"contact.error.name",
+	"contact.error.nameLong",
+	"contact.error.email",
+	"contact.error.message",
+	"contact.error.messageLong",
+	"contact.error.privacy",
+] as const satisfies readonly UiKey[];
+
+export type ContactError = (typeof CONTACT_ERRORS)[number];
+
+const error = (key: ContactError): ContactError => key;
 
 // A message from the contact form. The same schema checks it in the browser and, from phase 7,
 // again on the server: a request can reach the server without going through the form.

@@ -1,0 +1,71 @@
+---
+import { CONTACT_EMAIL } from "../../../core/config/seo/site";
+import { CONTACT_ERRORS } from "../../../core/schemas/contactSchema";
+import { buttonClass } from "../../../shared/components/ui/buttonClass";
+import { useTranslations } from "../../../shared/helpers";
+import type { ContactTexts } from "../../../shared/lib/alpine";
+import ContactSuccess from "./ContactSuccess.astro";
+import Input from "./Input.astro";
+import PrivacyCheckbox from "./PrivacyCheckbox.astro";
+import Textarea from "./Textarea.astro";
+
+// The contactForm Alpine component checks and sends the message. Without JavaScript the browser
+// validates the fields and opens the mail client.
+const t = useTranslations(Astro.currentLocale);
+
+const emailJs = {
+	serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+	templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
+	publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY,
+};
+
+// The client script has no access to the dictionary: it gets its texts from here.
+const texts: ContactTexts = {
+	subject: t("contact.emailSubject"),
+	submit: t("contact.submit"),
+	submitting: t("contact.submitting"),
+	status: {
+		sending: t("contact.statusSending"),
+		mailto: t("contact.statusMailto"),
+		failed: t("contact.statusError", { email: CONTACT_EMAIL }),
+	},
+	errors: Object.fromEntries(CONTACT_ERRORS.map((key) => [key, t(key)])),
+};
+---
+
+<div x-data="contactForm" data-texts={JSON.stringify(texts)}>
+	<form
+		id="contact-form"
+		action={`mailto:${CONTACT_EMAIL}`}
+		method="post"
+		enctype="text/plain"
+		class="mt-8 grid gap-5"
+		data-service-id={emailJs.serviceId}
+		data-template-id={emailJs.templateId}
+		data-public-key={emailJs.publicKey}
+		x-bind:novalidate="true"
+		x-show="status !== 'sent'"
+		x-on:focusin.once="preload()"
+		x-on:submit.prevent="submit($event.target)"
+	>
+		<div class="grid gap-5 sm:grid-cols-2">
+			<Input name="name" label={t("contact.name")} placeholder={t("contact.namePlaceholder")} autocomplete="name" />
+			<Input name="email" label={t("contact.email")} type="email" placeholder={t("contact.emailPlaceholder")} autocomplete="email" />
+		</div>
+		<Textarea name="message" label={t("contact.message")} placeholder={t("contact.messagePlaceholder")} />
+		<PrivacyCheckbox />
+		<div class="flex flex-wrap items-center gap-4">
+			{/* aria-disabled, not disabled: a disabled button would lose the keyboard focus while sending. */}
+			<button
+				type="submit"
+				class={buttonClass("secondary", "cursor-pointer max-sm:w-full max-sm:justify-center aria-disabled:cursor-wait aria-disabled:opacity-70")}
+				x-bind:aria-disabled="busy"
+			>
+				<span x-text="submitText">{t("contact.submit")}</span>{" "}
+				<span aria-hidden="true">→</span>
+			</button>
+			<p class="text-small text-text" role="status" x-text="statusText"></p>
+		</div>
+	</form>
+	<ContactSuccess />
+</div>
