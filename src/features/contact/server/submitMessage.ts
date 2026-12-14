@@ -7,8 +7,8 @@ export const RATE_LIMIT = { messages: 5, seconds: 60 * 60 } as const;
 
 /** Emails a saved message; false, or an error, when it did not go out. */
 export type SendNotification = (row: ContactMessageRow) => Promise<boolean>;
-/** "ignored" is a bot caught by the honeypot, "limited" a sender over the rate limit. */
-export type SubmitOutcome = "saved" | "ignored" | "limited";
+/** "ignored" is a bot caught by the honeypot, "limited" a sender over the rate limit, "failed" a database error. */
+export type SubmitOutcome = "saved" | "ignored" | "limited" | "failed";
 
 /**
  * Saves a message, then emails it. The database comes first: if the email fails the message is not
@@ -17,6 +17,16 @@ export type SubmitOutcome = "saved" | "ignored" | "limited";
 export async function submitMessage(db: Database, submission: ContactSubmission, ipHash: string, send?: SendNotification): Promise<SubmitOutcome> {
 	if (submission[HONEYPOT_FIELD]?.trim()) return "ignored";
 
+	try {
+		return await saveAndSend(db, submission, ipHash, send);
+	} catch (error) {
+		// Drizzle puts the query and its values, so the visitor's data, in the message: log only the cause.
+		console.error("Contact form: message not saved.", error instanceof Error ? (error.cause ?? error.name) : "Unknown error");
+		return "failed";
+	}
+}
+
+async function saveAndSend(db: Database, submission: ContactSubmission, ipHash: string, send?: SendNotification): Promise<SubmitOutcome> {
 	const recent = await db.$count(
 		contactMessages,
 		and(eq(contactMessages.ipHash, ipHash), gt(contactMessages.createdAt, sql`unixepoch() - ${RATE_LIMIT.seconds}`)),

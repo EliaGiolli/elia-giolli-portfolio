@@ -1,3 +1,4 @@
+import { inspect } from "node:util";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createDatabase, type Database } from "./database";
@@ -46,6 +47,20 @@ describe("submitMessage", () => {
 		expect(await submitMessage(db, { ...submission, website: "https://spam.example" }, "hash", send)).toBe("ignored");
 		expect(await rows()).toEqual([]);
 		expect(send).not.toHaveBeenCalled();
+	});
+
+	it("reports a database error without the visitor's data in the logs", async () => {
+		const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+		const send = vi.fn(() => Promise.resolve(true));
+
+		// No migrations: the table is missing.
+		expect(await submitMessage(createDatabase(":memory:"), submission, "secret-hash", send)).toBe("failed");
+		expect(send).not.toHaveBeenCalled();
+
+		const logged = inspect(log.mock.calls, { depth: null });
+		expect(logged).toContain("no such table");
+		for (const secret of ["secret-hash", submission.name, submission.email]) expect(logged).not.toContain(secret);
+		log.mockRestore();
 	});
 
 	describe("rate limit", () => {

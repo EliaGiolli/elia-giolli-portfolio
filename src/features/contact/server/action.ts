@@ -24,6 +24,7 @@ export const contact = defineAction({
 
 		const outcome = await submitMessage(db, submission, ipHash, send);
 		if (outcome === "limited") throw new ActionError({ code: "TOO_MANY_REQUESTS" });
+		if (outcome === "failed") throw new ActionError({ code: "INTERNAL_SERVER_ERROR" });
 		// A message dropped by the honeypot gets the same answer: the bot must not learn it was caught.
 	},
 });
