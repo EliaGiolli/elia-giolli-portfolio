@@ -157,6 +157,7 @@ export const ui = {
 		// Certifications
 		"certificates.proof": "Certificate",
 		"certificates.builtWith": "Built with it: {project}",
+		"certificates.appliedIn": "Put into practice: {caseStudy}",
 
 		// Contact (copy from the marketing note)
 		"contact.title": "Let's connect",

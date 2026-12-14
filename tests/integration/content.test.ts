@@ -109,11 +109,12 @@ describe("homepage", () => {
 		expect(cards.map((card) => card?.querySelectorAll("ul li").length)).toEqual([3, 2]);
 	});
 
-	it("shows the empty state while there is no case study, without a link to the list", () => {
+	it("shows the case study and links to the full list", () => {
 		const section = document.getElementById("case-studies");
 
-		expect(text(section)).toContain("The first case study is in progress: I'll publish it as soon as I have the data to tell it.");
-		expect(section?.querySelector('a[href="/case-studies/"]')).toBeNull();
+		expect([...(section?.querySelectorAll("h3") ?? [])].map(text)).toEqual(["From EmailJS to Astro Actions ↗"]);
+		expect(section?.querySelector('h3 a[href="/case-studies/from-emailjs-to-astro-actions/"]')).not.toBeNull();
+		expect(section?.querySelector('a[href="/case-studies/"]')).not.toBeNull();
 	});
 
 	it("opens the About grid with the Who I am card, labelled by its h3", () => {
@@ -195,6 +196,14 @@ describe("homepage", () => {
 		}
 	});
 
+	it("links the networking course to the case study that uses it", () => {
+		const links = [...document.querySelectorAll('#certifications a[href^="/case-studies/"]')];
+
+		expect(links.map((link) => [text(link.closest("li")?.querySelector("h3")), link.getAttribute("href")])).toEqual([
+			["Network Technician Career Path", "/case-studies/from-emailjs-to-astro-actions/"],
+		]);
+	});
+
 	it("presents the Cisco courses as courses, not as the exam certification", () => {
 		const section = text(document.querySelector("#certifications"));
 
@@ -273,8 +282,16 @@ describe("analytics and GDPR", () => {
 });
 
 describe("case studies page", () => {
-	it("shows the empty state while there is no case study", () => {
-		expect(text(loadPage("/case-studies/").document.querySelector("main"))).toContain("The first case study is in progress: I'll publish it as soon as I have the data to tell it.");
+	it("lists the case studies", () => {
+		const titles = [...loadPage("/case-studies/").document.querySelectorAll("main li h2")].map(text);
+
+		expect(titles).toEqual(["From EmailJS to Astro Actions ↗"]);
+	});
+
+	it("tells a case study in three steps, then in full", () => {
+		const headings = [...loadPage("/case-studies/from-emailjs-to-astro-actions/").document.querySelectorAll("main h2")].map(text);
+
+		expect(headings).toEqual(["Challenge", "Approach", "Result", "The full case study"]);
 	});
 });
 

@@ -7,17 +7,19 @@ import ListCard from "../../shared/components/ui/ListCard.astro";
 import type { Certificate } from "./certificates";
 
 // One certificate with its proof: the official verification page when there is one, otherwise the
-// optimized image of the certificate, then the project built with what the course teaches.
+// optimized image of the certificate, then the project or the case study that uses what it teaches.
 interface Props {
 	certificate: Certificate;
 }
 
-const { title, year, course, issuer, covers, project: projectId, image, verifyUrl } = Astro.props.certificate;
+const { title, year, course, issuer, covers, project: projectId, caseStudy: caseStudyId, image, verifyUrl } = Astro.props.certificate;
 const t = useTranslations(Astro.currentLocale);
 
 const proofHref = verifyUrl ?? (await getImage({ src: image, format: "webp" })).src;
 const project = projectId ? await getEntry("projects", projectId) : undefined;
 if (projectId && !project) throw new Error(`Certificate "${title}": no project "${projectId}" in src/content/projects.`);
+const caseStudy = caseStudyId ? await getEntry("caseStudies", caseStudyId) : undefined;
+if (caseStudyId && !caseStudy) throw new Error(`Certificate "${title}": no case study "${caseStudyId}" in src/content/case-studies.`);
 
 const linkClass = "mt-0 text-small";
 ---
@@ -28,5 +30,6 @@ const linkClass = "mt-0 text-small";
 	<div class="mt-1 flex flex-wrap gap-x-5">
 		<ArrowLink label={t("certificates.proof")} context={title} href={proofHref} detail class={linkClass} />
 		{project && <ArrowLink label={t("certificates.builtWith", { project: project.data.title })} href={`/projects/${project.id}/`} class={linkClass} />}
+		{caseStudy && <ArrowLink label={t("certificates.appliedIn", { caseStudy: caseStudy.data.title })} href={`/case-studies/${caseStudy.id}/`} class={linkClass} />}
 	</div>
 </ListCard>
