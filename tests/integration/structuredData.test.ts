@@ -84,6 +84,7 @@ describe.each([
 	["/projects/", ["Home", "Projects"]],
 	["/projects/nexcoin/", ["Home", "Projects", "NexCoin"]],
 	["/case-studies/", ["Home", "Case studies"]],
+	["/case-studies/from-emailjs-to-astro-actions/", ["Home", "Case studies", "From EmailJS to Astro Actions"]],
 	["/privacy/", ["Home", "Privacy e cookie"]],
 ])("BreadcrumbList on %s", (route, names) => {
 	const breadcrumb = byType(route, "BreadcrumbList");

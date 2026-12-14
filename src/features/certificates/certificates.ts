@@ -19,6 +19,8 @@ export interface Certificate {
 	covers?: string;
 	// Id of the project built with it (src/content/projects/<id>.md).
 	project?: string;
+	// Id of the case study that puts it into practice (src/content/case-studies/<id>.md).
+	caseStudy?: string;
 	image: ImageMetadata;
 	// Official verification page: it wins over the image.
 	verifyUrl?: string;
@@ -75,6 +77,7 @@ export const certificates: readonly Certificate[] = [
 		year: 2026,
 		issuer: NETACAD,
 		covers: "IPv4 and IPv6, transport protocols, DNS and DHCP, network troubleshooting.",
+		caseStudy: "from-emailjs-to-astro-actions",
 		image: networkTechnician,
 	},
 	{

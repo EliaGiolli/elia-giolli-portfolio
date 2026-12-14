@@ -5,7 +5,7 @@ import { CONTACT_ACTION, expect, test } from "./fixtures";
 
 // axe on every type of page, on a phone and on a desktop: WCAG 2.2 A and AA plus axe's best practices.
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
-const ROUTES = ["/", "/projects/", "/projects/nexcoin/", "/case-studies/", "/privacy/", "/404.html"];
+const ROUTES = ["/", "/projects/", "/projects/nexcoin/", "/case-studies/", "/case-studies/from-emailjs-to-astro-actions/", "/privacy/", "/404.html"];
 const VIEWPORTS = [
 	{ width: 375, height: 812 },
 	{ width: 1440, height: 900 },
