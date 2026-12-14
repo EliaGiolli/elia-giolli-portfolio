@@ -35,6 +35,8 @@ const elements = [
 	"prose-a:font-semibold prose-a:underline-offset-[0.2em] hover:prose-a:text-text",
 	// Inline code as a soft chip, without the plugin's backticks.
 	"prose-code:rounded-[0.35rem] prose-code:bg-surface-2 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:font-normal prose-code:before:content-none prose-code:after:content-none",
+	// A header or a status code never breaks at its hyphens; blocks keep their own lines.
+	"[&_:not(pre)>code]:whitespace-nowrap",
 	"prose-pre:rounded-tile prose-pre:shadow-card print:prose-pre:shadow-none [&_pre_code]:bg-transparent [&_pre_code]:p-0",
 	"prose-img:rounded-tile prose-img:shadow-logo print:prose-img:shadow-none",
 	"prose-table:block prose-table:overflow-x-auto prose-th:bg-surface prose-th:px-3 prose-td:px-3",

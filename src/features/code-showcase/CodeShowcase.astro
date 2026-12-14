@@ -6,7 +6,8 @@ import source from "../../core/schemas/projectSchema.ts?raw";
 import ArrowLink from "../../shared/components/ui/ArrowLink.astro";
 import { useTranslations } from "../../shared/helpers";
 import { codeExcerpt, propertyLines } from "./codeExcerpt";
-import { codeRows, codeTheme } from "./codeTheme";
+import { codeTheme } from "../../core/config/codeTheme";
+import { codeRows } from "./codeRows";
 
 // Code window at the top of the homepage content, from 768px up. Shiki highlights it at build time:
 // no JavaScript reaches the browser.

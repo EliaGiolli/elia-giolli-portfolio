@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import node from "@astrojs/node";
 import vercel from "@astrojs/vercel";
+import { codeTheme } from "./src/core/config/codeTheme.ts";
 import { envSchema } from "./src/core/config/env.ts";
 
 // https://astro.build/config
@@ -17,6 +18,8 @@ export default defineConfig({
   // Vercel functions (tests/e2e/build.mjs).
   adapter: process.env.E2E ? node({ mode: "standalone" }) : vercel(),
   env: { schema: envSchema },
+
+  markdown: { shikiConfig: { theme: codeTheme } },
 
   // Prefetches internal links on hover, so navigating between pages feels instant.
   prefetch: true,
