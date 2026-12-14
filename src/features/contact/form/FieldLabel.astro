@@ -1,14 +1,11 @@
 ---
+// No asterisk: every field of the form is required, and `required` already says it.
 interface Props {
 	for: string;
 	label: string;
-	required?: boolean;
 }
 
-const { for: fieldId, label, required = false } = Astro.props;
+const { for: fieldId, label } = Astro.props;
 ---
 
-<label for={fieldId} class="text-small font-semibold text-text">
-	{label}{required && <span class="ml-1 text-accent" aria-hidden="true">*</span>}
-	{required && <span class="sr-only"> obbligatorio</span>}
-</label>
+<label for={fieldId} class="text-small font-semibold text-text">{label}</label>

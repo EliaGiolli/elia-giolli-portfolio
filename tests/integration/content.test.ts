@@ -215,10 +215,21 @@ describe("homepage", () => {
 		expect(messages.error).toBe("Something went wrong. Please write me at eliagiolli22@gmail.com or on LinkedIn.");
 	});
 
-	it("keeps the contact form with its required fields", () => {
-		for (const name of ["from_name", "reply_to", "subject", "message"]) {
-			expect(document.querySelector(`#contact-form [name="${name}"]`)?.hasAttribute("required"), name).toBe(true);
-		}
+	it("puts LinkedIn first in Contact, as the only filled button, with the email address in sight", () => {
+		const controls = [...document.querySelectorAll("#contact a, #contact button")];
+		const filled = controls.filter((control) => control.classList.contains("bg-accent"));
+
+		expect(filled.map((control) => control.getAttribute("href"))).toEqual(["https://www.linkedin.com/in/eliagiolli/"]);
+		expect(text(document.querySelector('#contact a[href^="mailto:"]'))).toBe("eliagiolli22@gmail.com");
+		expect(text(document.querySelector('#contact button[type="submit"]'))).toBe("Send message →");
+	});
+
+	it("asks for name, email, message and privacy consent, all required and labelled in English", () => {
+		const fields = [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("#contact-form :is(input, textarea):not([type=hidden])")];
+
+		expect(fields.map((field) => text(field.labels?.[0]))).toEqual(["Name", "Email", "Message", "I have read the privacy notice (opens in a new tab)."]);
+		expect(fields.every((field) => field.required)).toBe(true);
+		expect(document.querySelector('#contact-form label a')?.getAttribute("href")).toBe("/privacy/");
 	});
 });
 

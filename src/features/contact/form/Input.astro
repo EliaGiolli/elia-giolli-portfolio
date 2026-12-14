@@ -17,7 +17,7 @@ const inputId = `contact-${name}`;
 ---
 
 <div class:list={["grid gap-2", extraClass]}>
-	<FieldLabel for={inputId} label={label} required={required} />
+	<FieldLabel for={inputId} label={label} />
 	<input
 		id={inputId}
 		name={name}
@@ -25,6 +25,6 @@ const inputId = `contact-${name}`;
 		placeholder={placeholder}
 		required={required}
 		autocomplete={autocomplete}
-		class:list={[fieldClass, "min-h-11"]}
+		class:list={[fieldClass, "min-h-12"]}
 	/>
 </div>
