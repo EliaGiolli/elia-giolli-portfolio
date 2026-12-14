@@ -2,11 +2,12 @@ import Alpine from "alpinejs";
 import intersect from "@alpinejs/intersect";
 
 import { loadGoogleAnalytics, readConsent, saveConsent, type ConsentChoice } from "../helpers/analytics/analyticsConsent";
+import type { ContactErrors, ContactField } from "../helpers/contact/contactForm";
 import { isScrolledToBottom } from "../helpers/navigation/indexNav";
 import { fillPlaceholders } from "../helpers/i18n/translations";
 import { matchesTech, parseTechParam, techNames, techPath, techUrl, toggleTech } from "../helpers/projects/techFilter";
 import type { CoreTech } from "../../core/config/projects";
-import { CONSENT_STORAGE_KEY } from "../../core/config/seo/site";
+import { CONSENT_STORAGE_KEY, CONTACT_EMAIL } from "../../core/config/seo/site";
 
 // Every component imports this module; the bundler evaluates it once, so Alpine starts once.
 // x-intersect drives the active entry of the homepage index.
@@ -152,6 +153,98 @@ Alpine.data("projectFilter", (projectTechs: CoreTech[]) => ({
 	// The link to the full list keeps the selection.
 	listHref(path: string) {
 		return techPath(path, this.selected);
+	},
+}));
+
+// Zod and EmailJS are loaded only for who uses the form: the homepage does not pay for them.
+const loadContactForm = () => import("../helpers/contact/contactForm");
+
+// From the dictionary, through the data-texts attribute of the form (features/contact/form/ContactForm.astro).
+export interface ContactTexts {
+	subject: string;
+	submit: string;
+	submitting: string;
+	status: Record<"sending" | "mailto" | "failed", string>;
+	// By error key of contactSchema.
+	errors: Record<string, string>;
+}
+
+interface ContactFormState {
+	status: "idle" | "sending" | "mailto" | "failed" | "sent";
+	errors: ContactErrors;
+	// From the click to the answer, so a second click never sends the message twice.
+	busy: boolean;
+	texts: ContactTexts | null;
+}
+
+const idleContactForm = (): ContactFormState => ({ status: "idle", errors: {}, busy: false, texts: null });
+
+// The contact form: checks the fields with contactSchema, then sends the message through EmailJS,
+// or opens a draft in the mail client when EmailJS has no keys.
+Alpine.data("contactForm", () => ({
+	...idleContactForm(),
+
+	init() {
+		this.texts = JSON.parse(this.$root.dataset["texts"] ?? "null") as ContactTexts | null;
+	},
+
+	get submitText(): string {
+		return (this.status === "sending" ? this.texts?.submitting : this.texts?.submit) ?? "";
+	},
+
+	get statusText(): string {
+		return this.status === "idle" || this.status === "sent" ? "" : (this.texts?.status[this.status] ?? "");
+	},
+
+	errorText(field: ContactField): string {
+		return this.texts?.errors[this.errors[field] ?? ""] ?? "";
+	},
+
+	clearError(field: ContactField) {
+		this.errors[field] = undefined;
+	},
+
+	// On the first focus, so the check is ready by the time the visitor sends. If it fails,
+	// submit() tries again and reports the problem.
+	preload() {
+		loadContactForm().catch(() => undefined);
+	},
+
+	async submit(form: HTMLFormElement): Promise<void> {
+		if (this.busy) return;
+		this.busy = true;
+		this.status = "idle";
+		try {
+			const subject = this.texts?.subject ?? "";
+			const { contactMailto, readContactForm, toEmailJsParams } = await loadContactForm();
+			const result = readContactForm(new FormData(form));
+			this.errors = result.valid ? {} : result.errors;
+			if (!result.valid) {
+				await this.$nextTick();
+				form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+				return;
+			}
+
+			const { serviceId, templateId, publicKey } = form.dataset;
+			if (!serviceId || !templateId || !publicKey) {
+				this.status = "mailto";
+				window.location.href = contactMailto(result.message, CONTACT_EMAIL, subject);
+				return;
+			}
+
+			this.status = "sending";
+			const { default: emailjs } = await import("@emailjs/browser");
+			await emailjs.send(serviceId, templateId, toEmailJsParams(result.message, subject), { publicKey });
+			form.reset();
+			this.status = "sent";
+			// The form is gone, and the focus with it: take it to the confirmation.
+			await this.$nextTick();
+			this.$refs["success"]?.focus();
+		} catch {
+			this.status = "failed";
+		} finally {
+			this.busy = false;
+		}
 	},
 }));
 

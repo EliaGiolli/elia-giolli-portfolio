@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { fillContactForm, openContactForm } from "./contactForm";
+import { EMAILJS_API, expect, test } from "./fixtures";
 
 // axe on every type of page, on a phone and on a desktop: WCAG 2.2 A and AA plus axe's best practices.
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
@@ -35,6 +36,24 @@ test.describe("axe finds no violations", () => {
 			test("with the projects filtered and none left", async ({ page }) => {
 				await page.goto("/?tech=astro#projects");
 				await expect(page.getByText("No featured project uses Astro yet.")).toBeVisible();
+
+				expect(await violations(page)).toEqual([]);
+			});
+
+			test("with errors in the contact form", async ({ page }) => {
+				const form = await openContactForm(page);
+				await form.getByRole("button", { name: "Send message" }).click();
+				await expect(form.getByText("Error: enter your name.")).toBeVisible();
+
+				expect(await violations(page)).toEqual([]);
+			});
+
+			test("with the contact message sent", async ({ page }) => {
+				await page.route(EMAILJS_API, (route) => route.fulfill({ body: "OK" }));
+				const form = await openContactForm(page, { emailJs: true });
+				await fillContactForm(form);
+				await form.getByRole("button", { name: "Send message" }).click();
+				await expect(page.getByText("Thanks, I'll get back to you within 48 hours.")).toBeVisible();
 
 				expect(await violations(page)).toEqual([]);
 			});

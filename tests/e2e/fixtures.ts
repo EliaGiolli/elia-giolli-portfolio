@@ -1,6 +1,7 @@
 import { test as base, expect, type Request } from "@playwright/test";
 
 export const CONSENT_KEY = "analytics-consent";
+export const EMAILJS_API = "https://api.emailjs.com/**";
 const GOOGLE_TAG = /googletagmanager\.com|google-analytics\.com/;
 
 interface Fixtures {
@@ -30,6 +31,8 @@ export const test = base.extend<Fixtures>({
 	],
 
 	page: async ({ page, consent }, use) => {
+		// No test ever sends a real email: the contact form specs answer these requests themselves.
+		await page.route(EMAILJS_API, (route) => route.abort());
 		if (consent) {
 			await page.addInitScript(([key, value]) => {
 				localStorage.setItem(key, value);

@@ -1,0 +1,24 @@
+---
+import { LINKEDIN_URL } from "../../../core/config/seo/site";
+import ArrowLink from "../../../shared/components/ui/ArrowLink.astro";
+import { useTranslations } from "../../../shared/helpers";
+
+// Takes the place of the form once the message is sent. The live region is always in the page:
+// screen readers announce only what changes inside a region they already know.
+// `hidden`, not x-show: x-show reveals the element a moment later, too late to take the focus.
+const t = useTranslations(Astro.currentLocale);
+---
+
+<div role="status">
+	<div
+		hidden
+		x-bind:hidden="status !== 'sent'"
+		x-ref="success"
+		tabindex="-1"
+		class="mt-8 flex scroll-mt-24 flex-col gap-2 rounded-card bg-surface p-6 shadow-highlight"
+	>
+		<p class="text-lead font-semibold text-text">{t("contact.sentTitle")}</p>
+		<p class="text-card-body">{t("contact.sentText")}</p>
+		<ArrowLink label={t("contact.linkedin")} href={LINKEDIN_URL} class="mt-0 self-start" />
+	</div>
+</div>

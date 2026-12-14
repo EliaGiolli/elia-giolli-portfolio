@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import type { ContactTexts } from "../../src/shared/lib/alpine";
 import { existsInDist, loadPage, pages, readDist } from "./utils/dist";
 
 const text = (element: Element | null | undefined) => element?.textContent.replace(/\s+/g, " ").trim() ?? "";
@@ -174,14 +175,31 @@ describe("homepage", () => {
 		expect(text(document.querySelector("#about"))).not.toMatch(/analytics|Google|SEO specialist/i);
 	});
 
-	it("lists only the Cisco certificates, each one linking to its proof", () => {
-		const titles = [...document.querySelectorAll("#certifications h3")].map(text);
+	it("lists the certificates in order, each one with its proof and the project built with it", () => {
+		const cards = [...document.querySelectorAll("#certifications li")];
+		const projectOf = (card: Element) => card.querySelector('a[href^="/projects/"]')?.getAttribute("href") ?? null;
 
-		expect(titles).toHaveLength(3);
-		expect(titles.some((title) => /SEO|Marketing/.test(title))).toBe(false);
-		for (const link of document.querySelectorAll("#certifications h3 a")) {
-			expect(link.getAttribute("href")).toMatch(/^(https:\/\/|\/_astro\/.+\.webp$)/);
+		expect(cards.map((card) => [text(card.querySelector("p")), text(card.querySelector("h3")), projectOf(card)])).toEqual([
+			["2025", "React", "/projects/clockwise/"],
+			["2025", "TypeScript", "/projects/shelfspot/"],
+			["2026", "Next.js", "/projects/nexcoin/"],
+			["2026", "Angular", "/projects/zenith-dashboard/"],
+			["2026", "Claude Code", "/projects/jobtracker/"],
+			["2026", "Network Technician Career Path", null],
+			["2025", "Introduction to Cybersecurity", null],
+		]);
+		for (const card of cards) {
+			const proof = card.querySelector("a");
+			expect(title(proof)).toBe(`Certificate (${text(card.querySelector("h3"))})`);
+			expect(proof?.getAttribute("href")).toMatch(/^(https:\/\/|\/_astro\/.+\.webp$)/);
 		}
+	});
+
+	it("presents the Cisco courses as courses, not as the exam certification", () => {
+		const section = text(document.querySelector("#certifications"));
+
+		expect(section).toContain("Cisco Networking Academy · course");
+		expect(section).not.toMatch(/Cisco Certified|CCST/i);
 	});
 
 	it("looks for front-end roles in the contact section, with no SEO left", () => {
@@ -191,17 +209,36 @@ describe("homepage", () => {
 		expect(intro).not.toMatch(/SEO|analyst/i);
 	});
 
-	it("hands the form status texts to the client script from the dictionary", () => {
-		const messages = JSON.parse(document.querySelector<HTMLElement>("#contact-form")?.dataset.messages ?? "{}") as Record<string, string>;
+	it("hands the form its status and error texts from the dictionary", () => {
+		const texts = JSON.parse(document.querySelector("#contact-form")?.parentElement?.dataset["texts"] ?? "{}") as ContactTexts;
 
-		expect(messages.success).toBe("Thanks, I'll get back to you within 48 hours. In the meantime, let's connect on LinkedIn.");
-		expect(messages.error).toBe("Something went wrong. Please write me at eliagiolli22@gmail.com or on LinkedIn.");
+		expect(texts.status.failed).toBe("Something went wrong. Please write me at eliagiolli22@gmail.com or on LinkedIn.");
+		expect(texts.errors["contact.error.email"]).toBe("Error: enter a complete email address, like name@company.com.");
+		expect(Object.values(texts.errors).every((error) => error.startsWith("Error: "))).toBe(true);
 	});
 
-	it("keeps the contact form with its required fields", () => {
-		for (const name of ["from_name", "reply_to", "subject", "message"]) {
-			expect(document.querySelector(`#contact-form [name="${name}"]`)?.hasAttribute("required"), name).toBe(true);
-		}
+	it("keeps the confirmation in a live region, with LinkedIn as the next step", () => {
+		const region = document.querySelector("#contact-form + [role=status]");
+
+		expect([...(region?.querySelectorAll("p") ?? [])].map(text)).toEqual(["Thanks, I'll get back to you within 48 hours.", "In the meantime, let's connect on LinkedIn."]);
+		expect(region?.querySelector("a")?.getAttribute("href")).toBe("https://www.linkedin.com/in/eliagiolli/");
+	});
+
+	it("puts LinkedIn first in Contact, as the only filled button, with the email address in sight", () => {
+		const controls = [...document.querySelectorAll("#contact a, #contact button")];
+		const filled = controls.filter((control) => control.classList.contains("bg-accent"));
+
+		expect(filled.map((control) => control.getAttribute("href"))).toEqual(["https://www.linkedin.com/in/eliagiolli/"]);
+		expect(text(document.querySelector('#contact a[href^="mailto:"]'))).toBe("eliagiolli22@gmail.com");
+		expect(text(document.querySelector('#contact button[type="submit"]'))).toBe("Send message →");
+	});
+
+	it("asks for name, email, message and privacy consent, all required and labelled in English", () => {
+		const fields = [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("#contact-form :is(input, textarea)")];
+
+		expect(fields.map((field) => text(field.labels?.[0]))).toEqual(["Name", "Email", "Message", "I have read the privacy notice (opens in a new tab)."]);
+		expect(fields.every((field) => field.required)).toBe(true);
+		expect(document.querySelector('#contact-form label a')?.getAttribute("href")).toBe("/privacy/");
 	});
 });
 

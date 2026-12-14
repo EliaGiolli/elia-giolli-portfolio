@@ -154,24 +154,39 @@ export const ui = {
 		"caseStudies.liveSite": "Live site",
 		"caseStudies.repository": "GitHub repository",
 
+		// Certifications
+		"certificates.proof": "Certificate",
+		"certificates.builtWith": "Built with it: {project}",
+
 		// Contact (copy from the marketing note)
 		"contact.title": "Let's connect",
 		"contact.intro":
 			"I'm looking for <strong>front-end developer</strong> roles (Angular, React or Next.js), anywhere in Italy or the EU, and I'm <strong>available now</strong>. The fastest way to reach me is LinkedIn: send me a connection request with a short note. You can also write me an email or use the form below.",
+		"contact.linkedin": "Connect on LinkedIn",
 		"contact.name": "Name",
 		"contact.namePlaceholder": "Your name",
 		"contact.email": "Email",
 		"contact.emailPlaceholder": "name@company.com",
-		"contact.subject": "Subject",
-		"contact.subjectPlaceholder": "Job opportunity, collaboration...",
 		"contact.message": "Message",
-		"contact.messagePlaceholder": "Briefly describe the context...",
+		"contact.messagePlaceholder": "A few lines about the role or the project",
+		"contact.privacy": "I have read the {link}.",
+		"contact.privacyLink": "privacy notice",
+		"contact.emailSubject": "New message from the portfolio",
 		"contact.submit": "Send message",
-		"contact.submitting": "Sending...",
-		"contact.statusSending": "Sending your message...",
+		"contact.submitting": "Sending…",
+		"contact.statusSending": "Sending your message…",
 		"contact.statusMailto": "Your email client will open to finish sending.",
-		"contact.statusSuccess": "Thanks, I'll get back to you within 48 hours. In the meantime, let's connect on LinkedIn.",
+		"contact.sentTitle": "Thanks, I'll get back to you within 48 hours.",
+		"contact.sentText": "In the meantime, let's connect on LinkedIn.",
 		"contact.statusError": "Something went wrong. Please write me at {email} or on LinkedIn.",
+
+		// Errors of contactSchema (core/schemas/contactSchema.ts), which uses these keys as messages
+		"contact.error.name": "Error: enter your name.",
+		"contact.error.nameLong": "Error: use 100 characters or fewer for your name.",
+		"contact.error.email": "Error: enter a complete email address, like name@company.com.",
+		"contact.error.message": "Error: write a message.",
+		"contact.error.messageLong": "Error: use 5000 characters or fewer for your message.",
+		"contact.error.privacy": "Error: confirm that you have read the privacy notice.",
 
 		// 404
 		"notFound.title": "Page not found",

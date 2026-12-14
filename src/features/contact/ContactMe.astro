@@ -1,105 +1,19 @@
 ---
-import Form from "./form/Form.astro";
-import Input from "./form/Input.astro";
-import Textarea from "./form/Textarea.astro";
-import ArrowLink from "../../shared/components/ui/ArrowLink.astro";
-import { CONTACT_EMAIL } from "../../core/config/seo/site";
-import { useTranslations } from "../../shared/helpers";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../../core/config/seo/site";
 import HomeSection from "../../shared/components/layout/HomeSection.astro";
+import ArrowLink from "../../shared/components/ui/ArrowLink.astro";
+import ButtonLink from "../../shared/components/ui/ButtonLink.astro";
+import { useTranslations } from "../../shared/helpers";
+import ContactForm from "./form/ContactForm.astro";
 
 const t = useTranslations(Astro.currentLocale);
-
-// The client script below only swaps these texts in: they come from the dictionary like every other.
-const messages = JSON.stringify({
-	submit: t("contact.submit"),
-	submitting: t("contact.submitting"),
-	sending: t("contact.statusSending"),
-	mailto: t("contact.statusMailto"),
-	success: t("contact.statusSuccess"),
-	error: t("contact.statusError", { email: CONTACT_EMAIL }),
-});
-
-const emailJs = {
-	serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID ?? "",
-	templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID ?? "",
-	publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY ?? "",
-};
 ---
 
 <HomeSection id="contact" title={t("contact.title")}>
-	<div class="text-lead [&_strong]:font-medium [&_strong]:text-text">
-		<p set:html={t("contact.intro")} />
-		<ArrowLink label={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} />
+	<p class="text-lead [&_strong]:font-medium [&_strong]:text-text" set:html={t("contact.intro")} />
+	<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+		<ButtonLink label={t("contact.linkedin")} href={LINKEDIN_URL} variant="primary" class="max-sm:w-full max-sm:justify-center" />
+		<ArrowLink label={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} class="mt-0" />
 	</div>
-
-	<Form id="contact-form" serviceId={emailJs.serviceId} templateId={emailJs.templateId} publicKey={emailJs.publicKey} messages={messages} class="mt-8 grid gap-5">
-		<div class="grid gap-5 sm:grid-cols-2">
-			<Input name="from_name" label={t("contact.name")} placeholder={t("contact.namePlaceholder")} autocomplete="name" required />
-			<Input name="reply_to" label={t("contact.email")} type="email" placeholder={t("contact.emailPlaceholder")} autocomplete="email" required />
-		</div>
-		<Input name="subject" label={t("contact.subject")} placeholder={t("contact.subjectPlaceholder")} required />
-		<Textarea name="message" label={t("contact.message")} placeholder={t("contact.messagePlaceholder")} required />
-		<div class="flex flex-wrap items-center gap-4">
-			<button
-				type="submit"
-				class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill bg-accent px-6 font-semibold text-bg transition-colors duration-200 hover:bg-text disabled:cursor-wait disabled:opacity-70"
-			>
-				<span data-submit-label>{t("contact.submit")}</span>
-				<span aria-hidden="true">→</span>
-			</button>
-			<p id="contact-status" class="text-small text-text-muted" role="status" aria-live="polite"></p>
-		</div>
-	</Form>
+	<ContactForm />
 </HomeSection>
-
-<script>
-	import emailjs from "@emailjs/browser";
-
-	interface ContactMessages {
-		submit?: string;
-		submitting?: string;
-		sending?: string;
-		mailto?: string;
-		success?: string;
-		error?: string;
-	}
-
-	const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
-
-	forms.forEach((form) => {
-		const messages = JSON.parse(form.dataset.messages ?? "{}") as ContactMessages;
-
-		form.addEventListener("submit", async (event) => {
-			const serviceId = form.dataset.serviceId;
-			const templateId = form.dataset.templateId;
-			const publicKey = form.dataset.publicKey;
-			const status = document.querySelector<HTMLElement>("#contact-status");
-			const submitLabel = form.querySelector<HTMLElement>("[data-submit-label]");
-			const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-
-			if (!serviceId || !templateId || !publicKey) {
-				if (status) status.textContent = messages.mailto ?? "";
-				return;
-			}
-
-			event.preventDefault();
-			// With EmailJS on, native validation is off (novalidate): check the fields before sending.
-			if (!form.reportValidity()) return;
-
-			if (status) status.textContent = messages.sending ?? "";
-			if (submitLabel) submitLabel.textContent = messages.submitting ?? "";
-			if (submitButton) submitButton.disabled = true;
-
-			try {
-				await emailjs.sendForm(serviceId, templateId, form, { publicKey });
-				form.reset();
-				if (status) status.textContent = messages.success ?? "";
-			} catch {
-				if (status) status.textContent = messages.error ?? "";
-			} finally {
-				if (submitLabel) submitLabel.textContent = messages.submit ?? "";
-				if (submitButton) submitButton.disabled = false;
-			}
-		});
-	});
-</script>

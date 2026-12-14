@@ -1,14 +1,13 @@
 ---
 import { externalLinkAttributes, linkArrow } from "../../helpers/navigation/links";
 import { useTranslations } from "../../helpers";
-import { cn } from "../../lib/cn";
+import { buttonClass, type ButtonVariant } from "./buttonClass";
 
-// A link that looks like the design-system Button. "primary" is filled: one per view
-// (Download CV, Connect on LinkedIn, Live demo). "secondary" is the outline one.
+// A link that looks like the design-system Button.
 interface Props {
 	href: string;
 	label: string;
-	variant?: "primary" | "secondary";
+	variant?: ButtonVariant;
 	// Short note after the label, in place of the arrow: the format of a file ("PDF").
 	note?: string;
 	class?: string;
@@ -20,19 +19,11 @@ const { href, label, variant = "secondary", note, class: extraClass, ...attribut
 const t = useTranslations(Astro.currentLocale);
 const arrow = note ? "" : linkArrow(href);
 const externalAttributes = externalLinkAttributes(href);
-const variants = {
-	primary: "bg-accent text-bg hover:bg-text",
-	secondary: "border border-text-muted text-text hover:border-text",
-};
 ---
 
 <a
 	href={href}
-	class={cn(
-		"inline-flex min-h-11 items-center gap-2 rounded-pill px-[22px] text-[15px] font-semibold transition-colors duration-200",
-		variants[variant],
-		extraClass,
-	)}
+	class={buttonClass(variant, extraClass)}
 	{...externalAttributes}
 	{...attributes}
 >
